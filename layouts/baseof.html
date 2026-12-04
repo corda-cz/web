@@ -29,7 +29,8 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "paticka.html" . }}
-  {{- if eq .Section "varianty" }}{{ partial "prepinac-variant.html" . }}{{ end }}
+  {{- /* Variant switcher: on /varianty/ pages, and on every page of non-production (preview) builds. */}}
+  {{- if or (eq .Section "varianty") (ne hugo.Environment "production") }}{{ partial "prepinac-variant.html" . }}{{ end }}
   {{ partial "skript.html" . }}
 </body>
 </html>
