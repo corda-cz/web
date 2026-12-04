@@ -24,12 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: Europe/Prague
-      HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Hugo (version pinned in scripts/install-hugo.sh)
-        run: scripts/install-hugo.sh
+        run: |
+          scripts/install-hugo.sh
+          echo "HUGO_CACHEDIR=$RUNNER_TEMP/hugo_cache" >> "$GITHUB_ENV"
 
       - name: Build for corda.skauting.cz
         run: .tools/hugo --gc --minify --environment production --destination public
