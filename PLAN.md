@@ -1,6 +1,8 @@
 # ČLK Corda – new website: implementation plan
 
-Status: implementation started (visual variants) · Last updated: 2026-12-03
+Status: preview live at https://corda-cz.github.io/web/ (repo corda-cz/web) · Last updated: 2026-12-04
+
+For how the code works and current TODOs see `AGENTS.md`; this file keeps the plan and decisions.
 
 ## 0. Decisions after review (2026-12-03)
 
@@ -28,6 +30,10 @@ These override the sections below where they conflict. Details: `research/plan-r
 - **Instructor stories** are kept verbatim from the 2022/2023 site (`pribeh` in `data/tym.yaml`),
   shown in a popup card ("Kdo to je?").
 - **New logo** (WIP, red heart + lily, matches SGM palette 3) replaces the old badge.
+- **Hosting now**: public repo `corda-cz/web`; GitHub Actions builds every push and deploys a
+  noindex preview to GitHub Pages; the FTP job is ready but off until secrets are set.
+- **Editor conflicts**: rely on Sveltia's built-in checks (warns before overwriting a changed
+  file; GitHub rejects stale commits). Team stays in one file – accepted.
 - **FTP**: see `research/lebeda-ftp.md` (host `lebedahosting.cz`, port 21, credentials managed in
   the Lebeda admin, not in WordPress).
 

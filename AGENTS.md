@@ -1,0 +1,216 @@
+# AGENTS.md – guide for agents (and humans) working on this repo
+
+Website of **VLK Corda** (vůdcovský lesní kurz, Junák – český skaut), to be served at
+`corda.skauting.cz`. Static site: **Hugo** + **Sveltia CMS** (`/admin/`) + **GitHub Actions**
+(GitHub Pages preview now, FTP to Lebeda Hosting later).
+
+- Repo: https://github.com/corda-cz/web (public, branch `main`)
+- Preview: https://corda-cz.github.io/web/ (not indexed; variant switcher at the bottom)
+- Editor: https://corda-cz.github.io/web/admin/
+- Plan and decision history: `PLAN.md` (§0 has the current decisions; the rest is the original plan)
+
+Read this file fully before editing. Keep it up to date when you change how things work.
+
+---
+
+## 1. Ground rules
+
+1. **Never invent facts.** Dates, prices, conditions, names and roles come from the official
+   course listing (kurzy.skaut.cz, event **3672**, see §8) or from the team. If you need a fact
+   you don't have, leave a `TODO` and ask. (A made-up "pre-course tasks" step and a team intro
+   claiming instructors are graduates were already removed once.)
+2. **Each fact has exactly one home on the page** (the owner asked for no duplication):
+   - numbers (age, boys only, price, capacity, year) → block `fakta` (data from `rocnik.yaml`)
+   - dates of the course parts → block `rocnik`
+   - sign-up state, countdown, conditions → block `prihlaska`
+   - e-mail, Instagram, Facebook, photo strip → block `spojeni`
+   - footer → logos only
+3. **Instructor stories (`pribeh` in `data/tym.yaml`) are verbatim** from the 2022/2023 site.
+   Do not edit, shorten or "fix" them. New stories come only from the team.
+4. **Czech copy must sound human.** Short, concrete, no marketing filler or AI-ish phrases
+   (e.g. "Připrav si přístup a buď u toho hned na začátku" was rejected). No urgency claims
+   ("places fill up fast") unless the team confirms them. Corda is a course with a long tradition
+   (since 1998); from 2027 it runs as a *vůdcovský* course under the new education model – never
+   word it as if the course were new.
+5. **Skautský vizuální styl (SVS):** fonts SKAUT Bold (headings, uppercase) + TheMix (text) from
+   `cdn.skauting.cz`; muted SGM palettes (base: palette 3 "Přírodní", which matches the new logo);
+   rounded/organic shapes; **no text over photos**; skaut logo in the footer, separate from the
+   Corda logo; no per-block colour/shape pickers for editors.
+6. **Personal data:** the repo is public. `research/` (old participant lists, profiles, contacts)
+   is git-ignored and must stay out of the repo. Team members' consent to publication is not yet
+   verified (see TODOs).
+7. Keep it simple: no npm, no CSS framework, no JS beyond `layouts/_partials/skript.html`.
+
+## 2. Layout of the repo
+
+```
+hugo.toml                     site config (default variant: params.varianta)
+content/_index.md             homepage = ordered list of blocks (front matter `bloky`)
+content/varianty/*.md         one page per visual variant (A les, B ohen, C mozaika)
+data/rocnik.yaml              current year: parts, sign-up, conditions, price…
+data/tym.yaml                 team (ordered list; `pribeh` = verbatim story)
+data/nastaveni.yaml           site settings: name, logos, contacts
+assets/css/base.css           all components + design tokens (CSS custom properties)
+assets/css/varianty/*.css     per-variant tokens and overrides
+assets/media/{foto,tym,logo}  images (processed by Hugo; CMS uploads land here)
+layouts/baseof.html           page shell (fonts, CSS, sign-up data attributes, switcher)
+layouts/home.html             homepage → partial bloky.html
+layouts/varianty/*.html       variant pages + overview
+layouts/_partials/bloky.html  renders the block list (see §3)
+layouts/_partials/bloky/*.html one template per block type
+layouts/_partials/*.html      helpers: obr (images), termin/datum-cas (Czech dates),
+                              stav-prihlasovani + skript (sign-up state), hlavicka, paticka,
+                              tlacitko-prihlasky, prepinac-variant
+static/admin/                 Sveltia CMS (index.html + config.yml)
+.github/workflows/web.yml     build + Pages + FTP
+scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
+```
+
+## 3. How the homepage works
+
+- `content/_index.md` → `bloky:` list. Each item has `typ` (= template name in
+  `layouts/_partials/bloky/<typ>.html`) and block-specific fields.
+- Common optional fields: `kotva` (anchor id), `menu` (text in the main menu – the menu is
+  generated from blocks that have it), `skryt: true` (hide), `pozadi: tmave` (emphasised background).
+- Backgrounds alternate automatically `svetle`/`tonovane` (hero excluded); templates receive
+  `dict "b" <block> "ton" <tone>`.
+- Blocks `fakta`, `rocnik`, `prihlaska`, `tym` render data from `data/*.yaml`; the block itself
+  only holds the heading/anchor.
+- Current block types: `uvod`, `fakta`, `zamereni`, `rocnik`, `prihlaska`, `tym`, `text_foto`,
+  `faq` (currently hidden, no questions yet), `spojeni`.
+
+### Adding or changing a block type (3 places, keep in sync)
+1. Template `layouts/_partials/bloky/<typ>.html` (use `.b` and `.ton`).
+2. CMS: add a `types:` entry under singleton `uvodni` → field `bloky` in `static/admin/config.yml`
+   (reuse YAML anchors `*kotva *menu *nadpis *skryt *fotky`).
+3. Content: add the block to `content/_index.md` if it should appear. Styles go to `base.css`
+   (+ variant overrides if needed).
+
+### Sign-up state
+- `data/rocnik.yaml` → `prihlasovani`: `rezim` (`auto` | `otevreno` | `naplneno` | `uzavreno`),
+  `od`, `do` (ISO date-time with offset, Europe/Prague), `odkaz` (kurzy.skaut.cz link, used everywhere).
+- `stav-prihlasovani.html` computes the state at build time; `skript.html` recomputes it every
+  second in the browser and runs the countdown. Elements with `data-kdyz="<state>"` are shown only
+  in that state (CSS in `base.css`). Manual `rezim` wins over dates.
+- The daily scheduled build keeps the build-time state current.
+
+### Images
+- Always render through `partial "obr.html" (dict "src" … "alt" … "pomer" "1:1" "sirky" (slice …) "sizes" …)`.
+  It resizes to WebP with `srcset`, lazy-loads, and **fails the build if the file is missing**.
+- Paths in data are relative to `assets/` (`media/foto/x.jpg`). The CMS writes them with a
+  leading slash (`/media/…`); `obr.html` strips it, so both forms work. Use
+  `strings.TrimPrefix "/"` if you call `resources.Get` yourself.
+- Logo: `media/logo/vlk-corda.png` (full, WIP design), `vlk-corda-srdce.png` (heart only, for
+  header/favicon), `vlk-corda-original.png` (as received). Final logo should be SVG.
+
+### Team cards
+- Members with `pribeh` are `<button popovertarget>` cards opening a native `popover` dialog
+  (no JS); a small "+" badge on the photo is the only hint. Others show `zamereni` instead.
+
+## 4. Visual variants
+
+- A `les` (cream, green, brick red – closest to SVS and the new logo), B `ohen` (dark brown,
+  ochre, orange), C `mozaika` (white/blue, tilted tiles). Default for the homepage:
+  `hugo.toml` → `params.varianta`. The owner leans towards **A**, no final decision yet.
+- Tokens (colours, radii, blob shapes) are CSS custom properties at the top of `base.css`;
+  variant files override them and add layout tweaks. Team photo shape per card is `--tvar`.
+- The switcher bar shows on `/varianty/*` and on every page of non-production builds.
+- When a variant is chosen: set it as default, delete the other variant CSS/pages, the switcher
+  and `content/varianty/`.
+
+## 5. Build, preview, screenshots
+
+```sh
+scripts/install-hugo.sh          # pinned Hugo extended (v0.171.0) → .tools/hugo
+.tools/hugo server               # http://localhost:1313/ (development env)
+.tools/hugo --gc --minify        # production build → public/
+scripts/nahledy.sh               # build + desktop/mobile screenshots → nahledy/
+```
+
+Environments: `production` (corda.skauting.cz, indexed), `nahled` (Pages preview, baseURL
+`/web/`, noindex, switcher), `development` (`hugo server`, noindex). Anything not `production`
+gets `noindex`.
+
+Hugo notes: use `hugo.Data` (not `site.Data`, removed in v0.156); per-format image quality is in
+`[imaging.webp]`. Always test the preview base path:
+`.tools/hugo --environment nahled --baseURL https://corda-cz.github.io/web/ --destination <dir>`
+and check that no root-relative URL lacks `/web/`.
+
+Screenshots need Playwright in `.tools/venv` and Chromium in `.tools/pw` (see README); in a
+minimal container the missing system libraries are extracted to `.tools/sysroot`.
+
+## 6. CMS (Sveltia)
+
+- `static/admin/index.html` loads `@sveltia/cms@5.3.0` from unpkg (TODO: vendor the file).
+- `static/admin/config.yml`: backend `github`, repo `corda-cz/web`, branch `main`; singletons
+  ordered by task (Ročník a přihlašování, Tým, Úvodní stránka, Nastavení webu); Czech labels and
+  hints; uploads go to `assets/media/…`, resized in the browser to WebP ≤ 2400 px.
+- UI language follows the browser (Czech browser → Czech UI); it can't be forced in config.
+- **Keep config.yml in sync with templates and data.** After changing it, load `/admin/` in a
+  headless browser and check the console for configuration warnings (an unquoted `:` inside a
+  hint once broke the YAML). Snippet: see `scripts/nahledy.py` for the server setup, then
+  `page.goto(".../admin/index.html")` and collect `console` messages of type warning/error.
+- Login today: **personal access token** only ("Přihlásit se pomocí přístupového tokenu";
+  fine-grained token for `corda-cz/web`, Contents read/write). The GitHub OAuth button needs an
+  auth service – TODO. skautIS login is postponed (see PLAN §10).
+- Conflicts: Sveltia re-checks the branch when an entry is opened, every minute and on save,
+  warns when someone else changed the file, and GitHub rejects a commit if `main` moved. Unit of
+  conflict = whole file (e.g. the whole team in `data/tym.yaml` – accepted by the owner).
+- Local editing without GitHub: "Pracovat s lokálním repozitářem" in a Chromium browser. A
+  Flatpak Chromium refuses the folder ("system files", `/run/user/…/doc` path is blocked) unless
+  given `--filesystem` access to the project (see README).
+- CMS saves commit straight to `main`: always `git pull --rebase` before pushing.
+
+## 7. CI / deployment
+
+`.github/workflows/web.yml` (triggers: push to `main`, pull requests, manual, daily 04:15 UTC):
+- `build`: installs pinned Hugo, builds production (`public/`) and preview (`public-pages/`).
+- `pages`: deploys the preview to GitHub Pages (main only).
+- `ftp`: uploads `public/` to Lebeda over FTPS (main only, and only when repo variable
+  `DEPLOY_ENABLED == 'true'`). Needs secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and
+  variable `FTP_DIR`. **Not configured yet.** The owner enters secrets himself – never handle the
+  FTP password in chat or in files.
+- Actions are pinned to full commit SHAs (comment = version); Dependabot (monthly) proposes
+  bumps. Verify a SHA matches the tag (`gh api repos/<owner>/<repo>/tags`).
+- Gotcha: `runner.*` context is not available in job-level `env` (caused an "invalid workflow
+  file" failure); set such values in a step (`>> "$GITHUB_ENV"`).
+
+Lebeda (see `research/lebeda-ftp.md`, local only): FTP host `lebedahosting.cz`, port 21, web root
+`/www` (WordPress still lives there – deploy to a test folder first). FTP credentials are
+(re)generated by the hosting "správce" in the Lebeda admin (skautIS login), not in WordPress.
+
+## 8. Data sources
+
+- Official course data: skautIS public WebApi used by kurzy.skaut.cz
+  (`https://is.skaut.cz/WebApi`, app ID `cdb05684-3943-41e9-81d6-c1fb99599110` from their JS bundle):
+  - `EventEducationCourse/Detail?ID=3672&ID_Application=…` – terms, places, price, conditions
+  - `EventEducation/Detail?ID_EventEducationCourse=3672&ID_Application=…` – e-mail, team, exams
+  - `Document/GetImage?ID=<doc>&ID_Application=…` – base64 images (logo, illustrative photos)
+- Old content: Wayback captures of the 2022/2023 WordPress homepage (team stories), the old
+  frame site www.corda.cz (≈2007–2021), live WordPress REST API. Extracts are in `research/`
+  (local only, personal data).
+
+## 9. Working in the Zed agent sandbox
+
+- Writes to `.git` (commit, push, init) need an **unsandboxed** command; so do `gh` calls (the
+  token lives in the system keyring over D-Bus). Ask the user before pushing.
+- `/tmp` is cleared between terminal calls; `~/.cache` is read-only → export
+  `HUGO_CACHEDIR=$PWD/.tools/hugo_cache` (the screenshot script does this).
+- The GitHub MCP server is also authorised (user `lachmanfrantisek`, admin of org `corda-cz`).
+
+## 10. Open TODOs
+
+- [ ] Choose the visual variant, then remove the others (§4).
+- [ ] FTP access to Lebeda → secrets/variables → test folder → cutover (PLAN §15).
+- [ ] GitHub OAuth for the CMS login button (auth service); later possibly skautIS.
+- [ ] Vendor Sveltia into `static/admin/` instead of loading from unpkg.
+- [ ] Team for 2027: confirm members/roles (skautIS 2027 listing differs: no Frantáre, no
+      zástupce, Vitouš = stálý instruktor), consent to publication, better photos (Vilda 169 px,
+      Pepe/Jirásek < 500 px), stories for members without one (from the team only).
+- [ ] FAQ questions not answered elsewhere on the page (block `faq` is hidden until then).
+- [ ] Pořadatel (organising unit) – unknown; `nastaveni.yaml` → `poradatel`.
+- [ ] Final logo as SVG; official skaut logo as SVG.
+- [ ] Organisation safety: second owner of `corda-cz`, require 2FA.
+- [ ] skautIS 2027 listing still links the gallery to the old `@clkcorda` Instagram (fix in skautIS).
+- [ ] Editor guide in Czech (`docs/navod-pro-editory.md`), PLAN §14 usability test.
+- [ ] Optional later: Instagram feed (build-time, see `research/instagram.md`), Historie page.
