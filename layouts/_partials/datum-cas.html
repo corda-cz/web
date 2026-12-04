@@ -1,0 +1,8 @@
+{{- /* "ve čtvrtek 17. 12. 2026 v 18:00" (dlouze) or "17. 12. v 18:00" (kratce). */ -}}
+{{- $t := time.AsTime .t -}}
+{{- $dny := dict "Monday" "v pondělí" "Tuesday" "v úterý" "Wednesday" "ve středu" "Thursday" "ve čtvrtek" "Friday" "v pátek" "Saturday" "v sobotu" "Sunday" "v neděli" -}}
+{{- if .kratce -}}
+  {{ $t.Format "2. 1." }} v {{ $t.Format "15:04" }}
+{{- else -}}
+  {{ index $dny ($t.Format "Monday") }} {{ $t.Format "2. 1. 2006" }} v {{ $t.Format "15:04" }}
+{{- end -}}

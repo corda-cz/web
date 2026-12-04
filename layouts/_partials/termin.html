@@ -1,0 +1,8 @@
+{{- /* Date range in Czech format: "26.–28. 11. 2027" or "30. 7. – 8. 8. 2027". */ -}}
+{{- $od := time.AsTime .od -}}
+{{- $do := time.AsTime .do -}}
+{{- if eq ($od.Format "2006-01") ($do.Format "2006-01") -}}
+  {{ $od.Format "2" }}.–{{ $do.Format "2. 1. 2006" }}
+{{- else -}}
+  {{ $od.Format "2. 1." }} – {{ $do.Format "2. 1. 2006" }}
+{{- end -}}

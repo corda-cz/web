@@ -1,0 +1,45 @@
+{{- /* Team grid. Members with a story ("pribeh") are clickable cards opening a native popover;
+  a small "+" badge on the photo signals it. */ -}}
+{{- $b := .b -}}
+<section class="blok blok--tym" data-ton="{{ .ton }}"{{ with $b.kotva }} id="{{ . }}"{{ end }}>
+  <div class="kontejner">
+    <header class="hlava-sekce">
+      <h2 class="nadpis-sekce">{{ $b.nadpis }}</h2>
+      {{- with $b.text }}<p>{{ . }}</p>{{ end }}
+    </header>
+    <ul class="tym">
+      {{- range $i, $c := hugo.Data.tym.clenove }}{{ with $c }}{{ if ne .zobrazit false }}
+      {{- $id := printf "pribeh-%d" $i }}
+      {{- $foto := partial "obr.html" (dict "src" .foto "alt" "" "pomer" "1:1" "sirky" (slice 240 480) "sizes" "(min-width: 64rem) 12rem, 45vw") }}
+      <li class="tym__clen">
+        {{- if .pribeh }}
+        <button class="tym__karta" type="button" popovertarget="{{ $id }}" aria-haspopup="dialog">
+          <span class="tym__foto">{{ $foto }}<span class="tym__odznak" aria-hidden="true"></span></span>
+          <span class="tym__prezdivka">{{ .prezdivka }}</span>
+          <span class="tym__role">{{ .role }}</span>
+          <span class="tym__jmeno">{{ .jmeno }}</span>
+          <span class="visually-hidden">– zobrazit medailonek</span>
+        </button>
+        <div class="pribeh" id="{{ $id }}" popover role="dialog" aria-label="{{ .prezdivka }}">
+          <figure class="pribeh__foto">{{ $foto }}</figure>
+          <div>
+            <p class="pribeh__jmeno">{{ .prezdivka }}</p>
+            <p class="pribeh__role">{{ .role }} · {{ .jmeno }}</p>
+            <p>{{ .pribeh }}</p>
+          </div>
+          <button class="pribeh__zavrit" type="button" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Zavřít">×</button>
+        </div>
+        {{- else }}
+        <div class="tym__karta">
+          <span class="tym__foto">{{ $foto }}</span>
+          <span class="tym__prezdivka">{{ .prezdivka }}</span>
+          <span class="tym__role">{{ .role }}</span>
+          <span class="tym__jmeno">{{ .jmeno }}</span>
+          {{- with .zamereni }}<span class="tym__zamereni">{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </li>
+      {{- end }}{{ end }}{{ end }}
+    </ul>
+  </div>
+</section>

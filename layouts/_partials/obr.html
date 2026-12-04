@@ -1,0 +1,28 @@
+{{- /* Responsive image from assets/.
+  Params: src (path in assets), alt, pomer ("1:1", "4:3"…; empty = keep ratio),
+  sirky (slice of widths), sizes, eager (bool), class. */ -}}
+{{- $img := resources.Get (strings.TrimPrefix "/" .src) -}}
+{{- if not $img }}{{ errorf "Obrázek nenalezen: %s" .src }}{{ end -}}
+{{- $sirky := .sirky | default (slice 400 800 1200) -}}
+{{- $pomer := .pomer | default "" -}}
+{{- $srcset := slice -}}
+{{- $prvni := false -}}
+{{- range $sirky -}}
+  {{- $w := . -}}
+  {{- if gt $w $img.Width }}{{ $w = $img.Width }}{{ end -}}
+  {{- $r := false -}}
+  {{- if $pomer -}}
+    {{- $c := split $pomer ":" -}}
+    {{- $h := div (mul $w (int (index $c 1))) (int (index $c 0)) -}}
+    {{- $r = $img.Fill (printf "%dx%d webp Smart" $w $h) -}}
+  {{- else -}}
+    {{- $r = $img.Resize (printf "%dx webp" $w) -}}
+  {{- end -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+  {{- if not $prvni }}{{ $prvni = $r }}{{ end -}}
+{{- end -}}
+<img src="{{ $prvni.RelPermalink }}" srcset="{{ delimit (uniq $srcset) ", " }}" sizes="{{ .sizes | default "100vw" }}"
+  width="{{ $prvni.Width }}" height="{{ $prvni.Height }}" alt="{{ .alt }}"
+  {{- with .class }} class="{{ . }}"{{ end }}
+  {{- if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- /**/ -}}

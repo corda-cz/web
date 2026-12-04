@@ -1,0 +1,22 @@
+{{- /* Contact + Instagram in one place (Gemini-style strip of own photos ending with an Instagram tile). */ -}}
+{{- $b := .b -}}
+{{- $n := hugo.Data.nastaveni -}}
+<section class="blok blok--spojeni" data-ton="{{ .ton }}"{{ with $b.kotva }} id="{{ . }}"{{ end }}>
+  <div class="kontejner spojeni">
+    <div class="spojeni__text">
+      <h2 class="nadpis-sekce">{{ $b.nadpis }}</h2>
+      {{- with $b.text }}<p>{{ . }}</p>{{ end }}
+      <ul class="spojeni__kanaly">
+        <li><span>E-mail</span><a href="mailto:{{ $n.email }}">{{ $n.email }}</a></li>
+        <li><span>Instagram</span><a href="{{ $n.instagram }}">{{ $n.instagram_jmeno }}</a></li>
+        <li><span>Facebook</span><a href="{{ $n.facebook }}">Corda</a></li>
+      </ul>
+    </div>
+    <ul class="instagram__fotky">
+      {{- range $b.fotky }}
+      <li><a href="{{ $n.instagram }}">{{ partial "obr.html" (dict "src" .src "alt" .alt "pomer" "1:1" "sirky" (slice 240 480) "sizes" "(min-width: 64rem) 12rem, 30vw") }}</a></li>
+      {{- end }}
+      <li><a class="instagram__dalsi" href="{{ $n.instagram }}"><span>Další fotky na Instagramu</span><strong>{{ $n.instagram_jmeno }} →</strong></a></li>
+    </ul>
+  </div>
+</section>

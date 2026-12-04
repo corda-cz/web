@@ -1,0 +1,12 @@
+{{- $r := hugo.Data.rocnik -}}
+<section class="blok blok--fakta" data-ton="{{ .ton }}" aria-label="Rychlá fakta">
+  <div class="kontejner">
+    <ul class="fakta">
+      <li><strong>{{ $r.pro_koho.vek }}</strong><span>věk účastníků</span></li>
+      <li><strong>{{ $r.pro_koho.kdo }}</strong><span>{{ $r.pro_koho.kdo_popis }}</span></li>
+      <li><strong>{{ if ge $r.cena 1000 }}{{ printf "%d %03d" (div $r.cena 1000) (mod $r.cena 1000) }}{{ else }}{{ $r.cena }}{{ end }} Kč</strong><span>účastnický poplatek</span></li>
+      <li><strong>{{ $r.kapacita }} míst</strong><span>+ {{ $r.nahradnici }} náhradníků</span></li>
+      <li><strong>{{ $r.rocnik }}. ročník</strong><span>Corda běží od {{ $r.zalozeno }}</span></li>
+    </ul>
+  </div>
+</section>

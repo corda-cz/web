@@ -1,0 +1,62 @@
+/* Variant B – Oheň: dark "evening by the fire". Deep brown derived from SGM palette 3,
+   ochre headings, orange buttons, full-width photo, big type, round photos. The emphasised
+   section is light (inverted). */
+:root {
+  --bg: #2a2216;
+  --bg-ton: #362b1c;
+  --bg-tma: #ecdfc0;
+  --text: #f3eada;
+  --text-slaby: #cfc2a6;
+  --nadpis: #d4b66d;
+  --linka: rgb(255 255 255 / 0.14);
+  --text-tma: #2a2216;
+  --text-tma-slaby: #5d4716;
+  --nadpis-tma: #732813;
+  --linka-tma: rgb(0 0 0 / 0.15);
+  --akcent: #ee8027;
+  --akcent-text: #1f1a11;
+  --akcent-tma: #732813;
+  --akcent-tma-text: #fff;
+  --zaobleni: 1.25rem;
+}
+
+/* Split hero: text left, photo pair right inside the page grid, warm "fire" glow behind.
+   No text over photos. The logo lives in the header here (red on dark needs an underlay). */
+.uvod {
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+  background:
+    radial-gradient(ellipse 55% 60% at 78% 45%, rgb(238 128 39 / 0.22), transparent 70%),
+    var(--bg);
+}
+.uvod__logo { display: none; }
+.uvod__nadpis { font-size: clamp(2.8rem, 1.6rem + 4.5vw, 5.5rem); }
+.uvod__nadtitul { color: var(--akcent); }
+/* One photo, plain rounded rectangle – same corner radius as every other photo in this variant. */
+.uvod__foto--1 { aspect-ratio: 4 / 3; border-radius: var(--zaobleni); }
+.uvod__foto--1 img { object-position: 60% 50%; }
+@media (min-width: 64rem) {
+  .uvod__in { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 6vw, 6rem); }
+}
+@media (max-width: 40rem) {
+  .uvod__fotky { order: -1; }
+}
+.hlavicka__logo, .paticka__logo { background: #f6ebd8; border-radius: 50%; padding: 0.3rem; }
+
+.hlavicka { --hlavicka-bg: #1f1910; }
+
+.fakta strong { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); }
+
+.dlazdice { text-align: center; }
+.dlazdice__foto, .dlazdice__polozka:nth-child(n) .dlazdice__foto { border-radius: 50%; max-width: 15rem; margin-inline: auto; }
+
+.tym__clen:nth-child(n) { --tvar: 50%; }
+.tym__foto { max-width: 10.5rem; }
+.tym__foto img { outline: 3px solid var(--nadpis); outline-offset: 5px; }
+.tym__odznak { box-shadow: 0 0 0 3px var(--bg); }
+
+.text-foto__foto { border-radius: var(--zaobleni); }
+.casti__polozka { background: var(--bg-ton); border-color: transparent; }
+.blok[data-ton="tonovane"] .casti__polozka,
+.blok[data-ton="tonovane"] .podminky__sloupec { background: var(--bg); }
+
+.paticka { background: #1f1910; }

@@ -1,0 +1,35 @@
+{{- $varianta := .Params.varianta | default site.Params.varianta -}}
+{{- $n := hugo.Data.nastaveni -}}
+{{- $p := hugo.Data.rocnik.prihlasovani -}}
+<!doctype html>
+<html lang="cs" data-varianta="{{ $varianta }}"
+  data-prihlasovani="{{ partial "stav-prihlasovani.html" . }}"
+  data-prihlasovani-rezim="{{ $p.rezim }}" data-prihlasovani-od="{{ $p.od }}" data-prihlasovani-do="{{ $p.do }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ $n.nazev }} – {{ $n.podtitul }}{{ else }}{{ .Title }} · {{ $n.nazev }}{{ end }}</title>
+  <meta name="description" content="{{ $n.popis }}">
+  {{- if or (eq .Section "varianty") (ne hugo.Environment "production") }}
+  <meta name="robots" content="noindex">
+  {{- end }}
+  <link rel="preload" href="https://cdn.skauting.cz/fonts/skaut-bold-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn.skauting.cz/fonts/TheMix_LT_400.woff2" as="font" type="font/woff2" crossorigin>
+  {{- $css := slice (resources.Get "css/base.css") (resources.Get (printf "css/varianty/%s.css" $varianta)) | resources.Concat (printf "css/%s.css" $varianta) | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- with resources.Get (strings.TrimPrefix "/" $n.logo_znak) }}
+  {{- with .Resize "64x png" }}<link rel="icon" href="{{ .RelPermalink }}">{{ end }}
+  {{- with .Resize "180x png" }}<link rel="apple-touch-icon" href="{{ .RelPermalink }}">{{ end }}
+  {{- end }}
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Přejít k obsahu</a>
+  {{ partial "hlavicka.html" . }}
+  <main id="obsah">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "paticka.html" . }}
+  {{- if eq .Section "varianty" }}{{ partial "prepinac-variant.html" . }}{{ end }}
+  {{ partial "skript.html" . }}
+</body>
+</html>

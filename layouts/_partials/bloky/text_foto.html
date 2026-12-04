@@ -1,0 +1,12 @@
+{{- $b := .b -}}
+<section class="blok blok--text-foto" data-ton="{{ .ton }}"{{ with $b.kotva }} id="{{ . }}"{{ end }}>
+  <div class="kontejner text-foto{{ if eq $b.strana "vpravo" }} text-foto--vpravo{{ end }}">
+    <figure class="text-foto__foto">
+      {{ partial "obr.html" (dict "src" $b.foto "alt" $b.alt "pomer" "4:3" "sirky" (slice 480 800 1200) "sizes" "(min-width: 64rem) 45vw, 100vw") }}
+    </figure>
+    <div class="text-foto__text">
+      <h2 class="nadpis-sekce">{{ $b.nadpis }}</h2>
+      {{ $b.text | markdownify }}
+    </div>
+  </div>
+</section>

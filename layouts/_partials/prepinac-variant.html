@@ -1,0 +1,8 @@
+{{- with site.GetPage "/varianty" -}}
+<nav class="prepinac" aria-label="Přepínač vizuálních variant">
+  <a href="{{ .RelPermalink }}">Varianty:</a>
+  {{- range .Pages.ByWeight }}
+  <a href="{{ .RelPermalink }}"{{ if eq .Params.varianta $.Params.varianta }} aria-current="page"{{ end }}>{{ .Title }}</a>
+  {{- end }}
+</nav>
+{{- end -}}

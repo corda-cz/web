@@ -1,0 +1,28 @@
+{{- $n := hugo.Data.nastaveni -}}
+{{- $polozky := where site.Home.Params.bloky "menu" "!=" nil -}}
+<header class="hlavicka">
+  <div class="kontejner hlavicka__in">
+    <a class="hlavicka__znacka" href="{{ .RelPermalink }}">
+      {{ partial "obr.html" (dict "src" $n.logo_znak "alt" "" "sirky" (slice 56 112) "sizes" "56px" "eager" true "class" "hlavicka__logo") }}
+      <span class="hlavicka__nazev">{{ $n.nazev }}</span>
+    </a>
+    {{- $odkazy := slice -}}
+    {{- range $polozky }}{{ if not .skryt }}{{ $odkazy = $odkazy | append (dict "kotva" .kotva "text" .menu) }}{{ end }}{{ end }}
+    <nav class="menu" aria-label="Hlavní menu">
+      <ul class="menu__seznam menu__seznam--siroke">
+        {{- range $odkazy }}
+        <li><a href="#{{ .kotva }}">{{ .text }}</a></li>
+        {{- end }}
+      </ul>
+      <details class="menu__rozbalit">
+        <summary class="menu__tlacitko">Menu</summary>
+        <ul class="menu__seznam">
+          {{- range $odkazy }}
+          <li><a href="#{{ .kotva }}">{{ .text }}</a></li>
+          {{- end }}
+        </ul>
+      </details>
+    </nav>
+    <div class="hlavicka__akce">{{ partial "tlacitko-prihlasky.html" (dict "trida" "btn--male") }}</div>
+  </div>
+</header>

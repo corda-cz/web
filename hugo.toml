@@ -1,0 +1,24 @@
+baseURL = "https://corda.skauting.cz/"
+locale = "cs"
+title = "VLK Corda"
+timeZone = "Europe/Prague"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  # Default visual variant for the homepage; see content/varianty/.
+  varianta = "les"
+
+[imaging]
+  resampleFilter = "Lanczos"
+  anchor = "Smart"
+  [imaging.webp]
+    quality = 78
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.goldmark.extensions.typographer]
+  disable = true
+
+[build]
+  noJSConfigInAssets = true

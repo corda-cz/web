@@ -1,0 +1,16 @@
+{{- $n := hugo.Data.nastaveni -}}
+<footer class="paticka">
+  <div class="kontejner paticka__in">
+    <div class="paticka__corda">
+      {{ partial "obr.html" (dict "src" $n.logo "alt" "Logo VLK Corda" "sirky" (slice 96 192) "sizes" "96px" "class" "paticka__logo") }}
+      <div>
+        <p class="paticka__nazev">{{ $n.nazev }}</p>
+        <p>{{ $n.podtitul }}</p>
+        {{- with $n.poradatel }}<p>Pořádá {{ . }}</p>{{ end }}
+      </div>
+    </div>
+    <a class="paticka__skaut" href="https://www.skaut.cz/">
+      {{ partial "obr.html" (dict "src" $n.skaut_logo "alt" "Junák – český skaut" "sirky" (slice 120 240) "sizes" "120px" "class" "paticka__skaut-logo") }}
+    </a>
+  </div>
+</footer>

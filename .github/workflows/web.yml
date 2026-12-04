@@ -1,0 +1,91 @@
+name: Web
+
+# Every push / pull request: build the site.
+# main: publish a preview to GitHub Pages (https://corda-cz.github.io/web/, not indexed),
+#       and – once DEPLOY_ENABLED is "true" – upload the production build to Lebeda via FTPS.
+#
+# Repository secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Repository variables: DEPLOY_ENABLED ("true"), FTP_DIR (target folder on the server, e.g. "/www/")
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Daily rebuild (04:15 UTC) so date-based content stays current.
+    - cron: "15 4 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Prague
+      HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Hugo (version pinned in scripts/install-hugo.sh)
+        run: scripts/install-hugo.sh
+
+      - name: Build for corda.skauting.cz
+        run: .tools/hugo --gc --minify --environment production --destination public
+
+      - name: Build GitHub Pages preview
+        run: .tools/hugo --gc --minify --environment nahled --baseURL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" --destination public-pages
+
+      - name: Keep production build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public
+          path: public/
+          retention-days: 7
+
+      - name: Keep Pages build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public-pages/
+
+  pages:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.nasazeni.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: nasazeni
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  ftp:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ftp-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public
+          path: public/
+
+      - name: Upload to Lebeda (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: ${{ vars.FTP_DIR }}

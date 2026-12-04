@@ -1,0 +1,14 @@
+# Build output and caches
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+__pycache__/
+
+# Local tools (Hugo binary, Playwright, extracted libraries) and screenshots
+/.tools/
+/nahledy/
+
+# Research notes contain personal data (old team profiles, participant lists).
+# Keep them out of the site repository.
+/research/

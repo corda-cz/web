@@ -1,0 +1,31 @@
+{{- /* The only JavaScript on the site: live sign-up state and the countdown. */ -}}
+<script>
+(function () {
+  var html = document.documentElement, d = html.dataset;
+  var od = d.prihlasovaniOd ? Date.parse(d.prihlasovaniOd) : NaN;
+  var dO = d.prihlasovaniDo ? Date.parse(d.prihlasovaniDo) : NaN;
+  function stav(now) {
+    if (d.prihlasovaniRezim && d.prihlasovaniRezim !== "auto") return d.prihlasovaniRezim;
+    var s = "pred";
+    if (!isNaN(od) && now >= od) s = "otevreno";
+    if (!isNaN(dO) && now >= dO) s = "uzavreno";
+    return s;
+  }
+  function tik() {
+    var now = Date.now();
+    html.dataset.prihlasovani = stav(now);
+    var zbyva = Math.max(0, od - now);
+    var hodnoty = {
+      d: Math.floor(zbyva / 864e5),
+      h: Math.floor(zbyva / 36e5) % 24,
+      m: Math.floor(zbyva / 6e4) % 60,
+      s: Math.floor(zbyva / 1e3) % 60
+    };
+    document.querySelectorAll("[data-odpocet] [data-jednotka]").forEach(function (el) {
+      el.textContent = hodnoty[el.dataset.jednotka];
+    });
+  }
+  tik();
+  setInterval(tik, 1000);
+})();
+</script>

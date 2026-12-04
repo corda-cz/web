@@ -1,0 +1,71 @@
+# Tým (v CMS: "Tým"). Pořadí = pořadí na webu.
+# Zatím tým 2026 (kurzy.skaut.cz 3441), vůdcem kurzu je nově Kubík.
+# "zamereni" = údaje ze skautISu. "pribeh" = původní texty z webu (2022/2023), beze změn.
+# Souhlas se zveřejněním zatím nemáme ověřený.
+clenove:
+  - prezdivka: Kubík
+    jmeno: Jakub Regner
+    role: vůdce kurzu
+    zamereni: metodika, osobnost čekatele, hry, červená nit kurzu
+    foto: media/tym/kubik.jpg
+    pribeh: "Červenokostelecká kvalita, která se vždy vyskytuje v okolí červenokostelecké legendy. Smíšek, druhý Mendělejev, akční, reakční, výbušný a nebezpěčný, laborant i kolaborant. Hvězda na stejdži, majitel basových rytmů, několika zjevených pravd, i Ježkovy největší obavy. Rozený bavič. Aspiruje na doktorát v oblasti chemie, rád si skočí na JUMP, zahrát s kapelou, zameditovat, obnovit jak duchovně, tak fyzicky. Podržtaška, která vždy s radostí podpoří svůj domovský oddíl (a Pepeho). Na kurzu prosazuje růžovou barvu, naštěstí zatím neúspěšně. Kubík nechybí při žádné zábavě a nepleše a potkáte ho na roverských a metodických programech."
+  - prezdivka: Vilda
+    jmeno: Jan Baláš
+    role: zástupce vůdce
+    zamereni: metodika, bezpečnost, hospodaření, myšlenkové základy skautingu
+    foto: media/tym/vilda.jpg
+    pribeh: "Mistr z Mistrovic. Mistr přes ruční práce, štípání, řezání, drcení a škrcení. Sportovec na olympiádě, voják, velitel, krizový manažer, přítel filosofů, vítaný komparzista dramaturgie kurzu, herní stratég, drakobijec, defender, postrach teoretiků a záchrana Sudet. Svůj život zasvětil bitvám. Umí velet vojsku, odzbrojit svého protivníka, útočníka na trávníku, i nejvyšší šajby v Junáku. Nebojí se ničeho. S prstem v nose navrhne výrobní linku na salámy, stejně jako odvede program pro světlušky. Po večerech vypráví matematické pohádky a ze spaní integruje. Umí slavit vítězství, vyrobit kroužkovku, hecovat a má velkou výdrž. Na hrotu při těžbě v dolu zahanbí i zkušené horníky. Okresní přeborník. Nestárne…"
+  - prezdivka: Pepe
+    jmeno: Josef Matyska
+    role: instruktor
+    zamereni: vedení skautů, komunikace
+    foto: media/tym/pepe.jpg
+    pribeh: "Červenokostelecká legenda, čárař, kreslíř, písař, počtář, milovník, služebník, varhaník, spánkový generál, postava důležitá v týmu, skoro jako kněz ve farnosti. Neoddělitelné dvojče Kubíka, které bezmezně podporuje růžovou sílu, a veškerou srandu, speciálně pokud je jejím předmětem Ježek. Na ČVUT má slíbeno vysoké křeslo na Fakultě architektury i slibnou kariéru. Dokáže poradit, pokecat, naslouchat, i chlapsky rozplakat. Má srdce na dlani, které by nejradši dal úplně všem okolo. Vůdce věhlasné K4. Student života s úsměvem od ucha k uchu, kterého zastihnete nejčastěji na fitkách, či projektu a vždy Vás tím úsměvem zcela infikuje."
+  - prezdivka: Frantáre
+    jmeno: František Lachman
+    role: instruktor
+    zamereni: pedagogika, vedení oddílu, metodika, lanové překážky
+    foto: media/tym/frantare.jpg
+    pribeh: "Rudý gentleman z Olomouce. IT specialista. Tamtamuje, scriptuje, teepeeuje, hackuje, skalpuje v neuvěřitelném sledu. Ve světě bledých tváří denně odkládá svůj tomahawk, aby bojoval s klávesnicí proti nedozírné přesile jedniček a nul. Čistá duše a jasná mysl. Následovník Vinnetouův. Šlachovité paže mu zdobí jizvy z vlčáckých soubojů. Nezasvěcený nepozná jestli právě rozdělává oheň třením dřev nebo pořádá nadnárodní hackathon. S oblibou relaxuje alespoň 45 stop nad zemí, kde ho ve spleti lan od náruče Manitouovy často dělí jen 10,5 mm."
+  - prezdivka: Myšák
+    jmeno: Jan Stárek
+    role: tajemník a zdravotník
+    zamereni: komunikace s účastníky, PR, hry
+    foto: media/tym/mysak.jpg
+  - prezdivka: Rys
+    jmeno: Jakub Hájek
+    role: hospodář
+    zamereni: ""
+    foto: media/tym/rys.jpg
+    pribeh: "Chotěbořský gentleman. Znalec diplomacie, politiky a tajů časů minulých. Precizní tvůrce precizních materiálů. Synovec Balúa. Aktivní činovník, účastník Jamboree, člen řady organizačních týmů velkých skautských akcí (z poslední doby například Intercamp a Mikulášský víkend). Projektový manažer, střední záložník a chytač nápadů."
+  - prezdivka: Vitouš
+    jmeno: Vojtěch Baláš
+    role: instruktor
+    zamereni: vedení, zážitkové programy, sporty
+    foto: media/tym/vitous.jpg
+  - prezdivka: Jirásek
+    jmeno: Martin Baumann
+    role: elév
+    zamereni: komunikace s frekventanty, vedení skautů
+    foto: media/tym/jirasek.jpg
+  - prezdivka: Bery
+    jmeno: David Beran
+    role: elév
+    zamereni: plánování, metodika vlčat, bezpečnost, hry
+    foto: media/tym/bery.jpg
+  - prezdivka: Strejda
+    jmeno: Jan Pekárek
+    role: elév
+    zamereni: osobnost čekatele
+    foto: media/tym/strejda.jpg
+  - prezdivka: Momo
+    jmeno: Mojmír Peška
+    role: elév
+    zamereni: ""
+    foto: media/tym/momo.jpg
+  - prezdivka: Venda
+    jmeno: Václav Spudil
+    role: elév
+    zamereni: vedení družiny, skautská praxe, hry
+    foto: media/tym/venda.jpg
+    pribeh: "Je to střelec. Zbraně z jeho dílny, to jsou hotové zázraky. Obávaný a nečekaný. Umí zacílit šíp, vrhací nůž i perfektní vlčácký program. Kdo chce zažít potupu, vyzve ho na páku, kdo újmu na zdraví, vyzve ho k boji muže proti muži. Mnoho lidí se již spálilo při snaze ho přemoci. A víš jak…Očekávej ho na úsvitu pátého dne, za úsvitu, se dívej na východ."

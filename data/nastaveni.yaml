@@ -1,0 +1,16 @@
+# Nastavení webu (v CMS: "Nastavení webu")
+nazev: VLK Corda
+podtitul: Vůdcovský lesní kurz pro rovery
+popis: >-
+  VLK Corda je výzva pro rovery hledající inspiraci, trochu duchovna, ale i zážitky
+  a hranice svých možností. Prakticky pojatý kurz obohacující nejen tělo, ale i duši.
+# Logo (pracovní verze 2026-12, zároveň bez textu pro malé velikosti). Finální verzi ideálně jako SVG.
+logo: media/logo/vlk-corda.png
+logo_znak: media/logo/vlk-corda-srdce.png
+skaut_logo: media/logo/skaut-logo.png
+email: corda@skaut.cz
+instagram: https://www.instagram.com/vlkcorda/
+instagram_jmeno: "@vlkcorda"
+facebook: https://www.facebook.com/corda.cz
+# TODO: doplnit pořadatelskou jednotku (název, adresa) – zatím neznámé.
+poradatel: ""

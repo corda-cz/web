@@ -1,0 +1,278 @@
+# Sveltia CMS configuration – https://sveltiacms.app/en/docs
+# The editor UI language follows the browser (Czech browsers get Czech UI).
+
+backend:
+  name: github
+  repo: corda-cz/web
+  branch: main
+  commit_messages:
+    create: 'Nové: {{collection}} „{{slug}}“ ({{author-name}})'
+    update: 'Úprava: {{collection}} „{{slug}}“ ({{author-name}})'
+    delete: 'Smazáno: {{collection}} „{{slug}}“ ({{author-name}})'
+    uploadMedia: 'Nahráno: {{path}} ({{author-name}})'
+    deleteMedia: 'Smazáno: {{path}} ({{author-name}})'
+
+site_url: https://corda.skauting.cz
+
+# Images live in assets/ so Hugo can resize them; templates reference them as "/media/…".
+media_folder: /assets/media
+public_folder: /media
+media_libraries:
+  default:
+    config:
+      # Resize big phone photos (incl. HEIC) in the browser before upload.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+editor:
+  preview: false
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+singletons:
+  # ---------------------------------------------------------------- Ročník
+  - name: rocnik
+    label: Ročník a přihlašování
+    icon: event
+    file: data/rocnik.yaml
+    fields:
+      - { name: rok, label: Rok, widget: number, value_type: int }
+      - { name: rocnik, label: Kolikátý ročník, widget: number, value_type: int }
+      - { name: nazev_akce, label: Název akce, hint: 'Např. „VLK Corda 2027“.' }
+      - { name: typ, label: Typ kurzu, hint: 'Např. „Vůdcovský lesní kurz“.' }
+      - { name: zalozeno, label: Rok založení Cordy, widget: number, value_type: int }
+      - name: prihlasovani
+        label: Přihlašování
+        widget: object
+        fields:
+          - name: rezim
+            label: Stav přihlašování
+            widget: select
+            default: auto
+            hint: >-
+              „Automaticky“ přepne tlačítka samo v čase otevření (a uzavření).
+              Ruční stav platí hned a má přednost před daty.
+            options:
+              - { label: Automaticky podle data a času, value: auto }
+              - { label: Otevřeno, value: otevreno }
+              - { label: Plno – jen náhradníci, value: naplneno }
+              - { label: Uzavřeno, value: uzavreno }
+          - name: od
+            label: Přihlašování se otevírá
+            widget: datetime
+            input_timezone: Europe/Prague
+          - name: do
+            label: Přihlašování se uzavírá
+            widget: datetime
+            input_timezone: Europe/Prague
+            required: false
+            hint: Nepovinné. Když je prázdné, přihlašování se samo neuzavře.
+          - name: odkaz
+            label: Odkaz na přihlášku
+            hint: Odkaz na akci na kurzy.skaut.cz. Používá se všude na webu.
+            pattern: ['^https://', 'Odkaz musí začínat https://']
+      - name: pro_koho
+        label: Pro koho
+        widget: object
+        fields:
+          - { name: vek, label: Věk, hint: 'Např. „17–22 let“.' }
+          - { name: kdo, label: Kdo, hint: 'Např. „jen kluci“.' }
+          - { name: kdo_popis, label: Upřesnění, hint: 'Např. „nekoedukovaný kurz“.' }
+      - { name: cena, label: Účastnický poplatek (Kč), widget: number, value_type: int }
+      - { name: kapacita, label: Počet míst, widget: number, value_type: int }
+      - { name: nahradnici, label: Počet náhradníků, widget: number, value_type: int }
+      - name: casti
+        label: Části kurzu
+        label_singular: Část kurzu
+        widget: list
+        summary: '{{nazev}} – {{misto}}'
+        fields:
+          - { name: nazev, label: Název, hint: 'Např. „Letní běh“.' }
+          - { name: od, label: Od, widget: datetime, type: date }
+          - { name: do, label: Do, widget: datetime, type: date }
+          - { name: misto, label: Místo }
+          - { name: poznamka, label: Poznámka, required: false }
+      - name: podminky_prijeti
+        label: Podmínky přijetí
+        widget: list
+        hint: Věk a „jen kluci“ sem nepiš – zobrazují se v rychlých faktech.
+      - { name: podminky_absolvovani, label: Podmínky absolvování, widget: list }
+
+  # ---------------------------------------------------------------- Tým
+  - name: tym
+    label: Tým
+    icon: group
+    file: data/tym.yaml
+    fields:
+      - name: clenove
+        label: Členové týmu
+        label_singular: Člen týmu
+        widget: list
+        summary: '{{prezdivka}} – {{role}}'
+        thumbnail: foto
+        collapsed: true
+        hint: Pořadí v seznamu = pořadí na webu. Přetáhni za úchyt.
+        fields:
+          - { name: prezdivka, label: Přezdívka }
+          - { name: jmeno, label: Jméno a příjmení }
+          - name: role
+            label: Role na kurzu
+            hint: 'Např. „vůdce kurzu“, „instruktor“, „elév“, „hospodář“.'
+          - name: foto
+            label: Fotka
+            widget: image
+            media_folder: /assets/media/tym
+            public_folder: /media/tym
+            hint: Portrét, ideálně čtvercový a aspoň 800 × 800 px. Obličej uprostřed.
+          - name: zamereni
+            label: Zaměření
+            required: false
+            hint: Krátce, čím se na kurzu zabývá. Zobrazí se, když není vyplněný medailonek.
+          - name: pribeh
+            label: Medailonek
+            widget: text
+            required: false
+            hint: Vtipný popis, který se otevře po kliknutí na kartičku.
+          - name: zobrazit
+            label: Zobrazit na webu
+            widget: boolean
+            default: true
+            required: false
+
+  # ---------------------------------------------------------------- Úvodní stránka
+  - name: uvodni
+    label: Úvodní stránka
+    icon: home
+    file: content/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Titulek, widget: hidden }
+      - name: bloky
+        label: Bloky stránky
+        label_singular: Blok
+        widget: list
+        collapsed: true
+        typeKey: typ
+        hint: Pořadí bloků = pořadí na stránce. Blok skryješ přepínačem „Skrýt“ (nemaž ho).
+        types:
+          - name: uvod
+            label: Úvod (velký nadpis s fotkou)
+            fields:
+              - { name: nadpis, label: Nadpis }
+              - { name: text, label: Podnadpis, widget: text }
+              - name: druhe_tlacitko
+                label: Druhé tlačítko
+                widget: object
+                required: false
+                fields:
+                  - { name: text, label: Text }
+                  - { name: odkaz, label: Odkaz, hint: 'Např. „#o-kurzu“.' }
+              - &fotky
+                name: fotky
+                label: Fotky
+                label_singular: Fotka
+                widget: list
+                thumbnail: src
+                fields:
+                  - { name: src, label: Fotka, widget: image, media_folder: /assets/media/foto, public_folder: /media/foto }
+                  - { name: alt, label: Popis fotky, hint: Co je na fotce (pro nevidomé a vyhledávače). }
+              - &skryt { name: skryt, label: Skrýt, widget: boolean, required: false, default: false }
+          - name: fakta
+            label: Rychlá fakta (z Ročníku)
+            fields:
+              - *skryt
+          - name: zamereni
+            label: Co je Corda (dlaždice)
+            fields:
+              - &kotva { name: kotva, label: Kotva v adrese, required: false, hint: 'Např. „o-kurzu“. Odkaz pak vede na #o-kurzu.' }
+              - &menu { name: menu, label: Text v menu, required: false, hint: 'Když je vyplněné, blok je v hlavním menu.' }
+              - &nadpis { name: nadpis, label: Nadpis }
+              - { name: text, label: Úvodní text, widget: text, required: false }
+              - name: dlazdice
+                label: Dlaždice
+                label_singular: Dlaždice
+                widget: list
+                summary: '{{nazev}}'
+                thumbnail: foto
+                fields:
+                  - { name: nazev, label: Název }
+                  - { name: text, label: Text, widget: text }
+                  - { name: foto, label: Fotka, widget: image, media_folder: /assets/media/foto, public_folder: /media/foto }
+                  - { name: alt, label: Popis fotky }
+              - *skryt
+          - name: rocnik
+            label: Termíny (z Ročníku)
+            fields: [*kotva, *menu, *nadpis, *skryt]
+          - name: prihlaska
+            label: Přihláška (z Ročníku)
+            fields:
+              - *kotva
+              - *menu
+              - { name: pozadi, label: Zvýraznit, widget: select, required: false, options: [{ label: Ano, value: tmave }] }
+              - *skryt
+          - name: tym
+            label: Tým (ze sekce Tým)
+            fields: [*kotva, *menu, *nadpis, { name: text, label: Úvodní text, required: false }, *skryt]
+          - name: text_foto
+            label: Text a fotka
+            fields:
+              - *kotva
+              - *menu
+              - *nadpis
+              - { name: text, label: Text, widget: markdown }
+              - { name: foto, label: Fotka, widget: image, media_folder: /assets/media/foto, public_folder: /media/foto }
+              - { name: alt, label: Popis fotky }
+              - name: strana
+                label: Fotka
+                widget: select
+                default: vlevo
+                options: [{ label: Vlevo, value: vlevo }, { label: Vpravo, value: vpravo }]
+              - *skryt
+          - name: faq
+            label: Časté otázky
+            fields:
+              - *kotva
+              - *menu
+              - *nadpis
+              - name: otazky
+                label: Otázky
+                label_singular: Otázka
+                widget: list
+                summary: '{{otazka}}'
+                fields:
+                  - { name: otazka, label: Otázka }
+                  - { name: odpoved, label: Odpověď, widget: markdown }
+              - *skryt
+          - name: spojeni
+            label: Kontakt a Instagram
+            fields:
+              - *kotva
+              - *menu
+              - *nadpis
+              - { name: text, label: Text, widget: text, required: false }
+              - *fotky
+              - *skryt
+
+  # ---------------------------------------------------------------- Nastavení
+  - name: nastaveni
+    label: Nastavení webu
+    icon: settings
+    file: data/nastaveni.yaml
+    fields:
+      - { name: nazev, label: Název webu }
+      - { name: podtitul, label: Podtitul }
+      - { name: popis, label: Popis pro vyhledávače, widget: text, hint: Zhruba 150 znaků. }
+      - { name: logo, label: Logo, widget: image, media_folder: /assets/media/logo, public_folder: /media/logo }
+      - { name: logo_znak, label: Logo bez textu (malé velikosti), widget: image, media_folder: /assets/media/logo, public_folder: /media/logo }
+      - { name: skaut_logo, label: Logo Junáka, widget: image, media_folder: /assets/media/logo, public_folder: /media/logo }
+      - { name: email, label: Kontaktní e-mail }
+      - { name: instagram, label: Instagram (odkaz) }
+      - { name: instagram_jmeno, label: Instagram (jméno účtu), hint: 'Např. „@vlkcorda“.' }
+      - { name: facebook, label: Facebook (odkaz), required: false }
+      - { name: poradatel, label: Pořadatel (jednotka), required: false }

@@ -1,0 +1,20 @@
+{{- $b := .b -}}
+<section class="blok blok--zamereni" data-ton="{{ .ton }}"{{ with $b.kotva }} id="{{ . }}"{{ end }}>
+  <div class="kontejner">
+    <header class="hlava-sekce">
+      <h2 class="nadpis-sekce">{{ $b.nadpis }}</h2>
+      {{- with $b.text }}<p>{{ . }}</p>{{ end }}
+    </header>
+    <ul class="dlazdice">
+      {{- range $b.dlazdice }}
+      <li class="dlazdice__polozka">
+        <figure class="dlazdice__foto">
+          {{ partial "obr.html" (dict "src" .foto "alt" .alt "pomer" "1:1" "sirky" (slice 320 640) "sizes" "(min-width: 64rem) 22vw, 45vw") }}
+        </figure>
+        <h3>{{ .nazev }}</h3>
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+/* Variant C – Mozaika: airy white and light blue (SGM palette 1 tints), blue headings
+   (palette 2), warm buttons; photos "scattered" as slightly rotated rounded tiles. */
+:root {
+  --bg: #ffffff;
+  --bg-ton: #eef4f7;
+  --bg-tma: #1e3a52;
+  --text: #1f2f3a;
+  --text-slaby: #4f6270;
+  --nadpis: #20649b;
+  --linka: #d5e2ea;
+  --text-tma: #f2f7fa;
+  --text-tma-slaby: #c9d8e2;
+  --nadpis-tma: #bdd4df;
+  --linka-tma: rgb(255 255 255 / 0.2);
+  --akcent: #c94a35;
+  --akcent-text: #fff;
+  --akcent-tma: #eca038;
+  --akcent-tma-text: #1e3a52;
+  --zaobleni: 1.5rem;
+}
+
+.uvod { background: var(--bg); }
+.uvod__fotky {
+  display: grid; gap: 0.9rem;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  aspect-ratio: 1.05;
+}
+.uvod__foto { display: block !important; overflow: hidden; border-radius: var(--zaobleni); }
+.uvod__foto--1 { grid-area: 1 / 1 / 5 / 5; aspect-ratio: auto; border-radius: 2.25rem; transform: rotate(-2deg); }
+.uvod__foto--2 { grid-area: 1 / 5 / 4 / 7; transform: rotate(3deg); border-radius: 1.5rem 2.5rem 1.5rem 2rem; }
+.uvod__foto--3 { grid-area: 4 / 5 / 7 / 7; transform: rotate(-1.5deg); border-radius: 2.5rem 1.5rem 2rem 1.5rem; }
+.uvod__foto--4 { grid-area: 5 / 1 / 7 / 5; transform: rotate(1.5deg); border-radius: 1.75rem; }
+
+.dlazdice__foto, .dlazdice__polozka:nth-child(n) .dlazdice__foto { border-radius: var(--zaobleni); }
+.dlazdice__polozka:nth-child(odd) .dlazdice__foto { transform: rotate(-1.5deg); }
+.dlazdice__polozka:nth-child(even) .dlazdice__foto { transform: rotate(1.5deg); }
+.dlazdice h3 { color: var(--nadpis); }
+
+.tym__clen:nth-child(n) { --tvar: 1.75rem; }
+.tym__clen:nth-child(3n+1) .tym__foto { transform: rotate(-2deg); }
+.tym__clen:nth-child(3n+2) .tym__foto { transform: rotate(1.5deg); }
+.tym__clen:nth-child(3n) .tym__foto { transform: rotate(-0.5deg); }
+
+.text-foto__foto { border-radius: 2rem; transform: rotate(1.5deg); }
+.casti__polozka { border-radius: 1.5rem; }
+.casti__polozka:nth-child(odd) { transform: rotate(-0.6deg); }
+.casti__polozka:nth-child(even) { transform: rotate(0.6deg); }
+.casti__cislo { border-radius: 0.9rem; }
+
+.instagram__fotky li:nth-child(odd) a { transform: rotate(-1.5deg); }
+.instagram__fotky li:nth-child(even) a { transform: rotate(1.5deg); }
+.instagram__dalsi { background: var(--nadpis); color: #fff; }
+.paticka { background: var(--bg-ton); border-top: 0; }

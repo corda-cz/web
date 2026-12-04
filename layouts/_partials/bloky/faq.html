@@ -1,0 +1,16 @@
+{{- $b := .b -}}
+<section class="blok blok--faq" data-ton="{{ .ton }}"{{ with $b.kotva }} id="{{ . }}"{{ end }}>
+  <div class="kontejner kontejner--uzky">
+    <header class="hlava-sekce">
+      <h2 class="nadpis-sekce">{{ $b.nadpis }}</h2>
+    </header>
+    <div class="faq">
+      {{- range $b.otazky }}
+      <details class="faq__polozka">
+        <summary>{{ .otazka }}</summary>
+        <div class="faq__odpoved">{{ .odpoved | markdownify }}</div>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>

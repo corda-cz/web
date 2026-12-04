@@ -1,0 +1,51 @@
+{{- /* Sign-up: the current state (countdown / open / full / closed) and the conditions.
+  This is the only place with sign-up details; other blocks just link here. */ -}}
+{{- $b := .b -}}
+{{- $r := hugo.Data.rocnik -}}
+{{- $p := $r.prihlasovani -}}
+<section class="blok blok--prihlaska" data-ton="{{ .ton }}" id="{{ $b.kotva | default "prihlaska" }}">
+  <div class="kontejner">
+    <div class="prihlasovani">
+      <div data-kdyz="pred">
+        <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Spouštíme {{ partial "datum-cas.html" (dict "t" $p.od) }}</h2>
+        <div class="odpocet" data-odpocet aria-hidden="true">
+          <div><span data-jednotka="d">–</span><small>dní</small></div>
+          <div><span data-jednotka="h">–</span><small>hodin</small></div>
+          <div><span data-jednotka="m">–</span><small>minut</small></div>
+          <div><span data-jednotka="s">–</span><small>sekund</small></div>
+        </div>
+        <p>Přihláška se podává přes skautIS na kurzy.skaut.cz.</p>
+        <a class="btn btn--hlavni" href="{{ $p.odkaz }}">Kurz na kurzy.skaut.cz</a>
+      </div>
+      <div data-kdyz="otevreno">
+        <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Přihlašování je otevřené</h2>
+        <p>Přihlas se přes skautIS na kurzy.skaut.cz.{{ with $p.do }} Přihlášky přijímáme do {{ partial "datum-cas.html" (dict "t" .) }}.{{ end }}</p>
+        <a class="btn btn--hlavni btn--velke" href="{{ $p.odkaz }}">Přihlas se ve skautISu</a>
+      </div>
+      <div data-kdyz="naplneno">
+        <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Kurz je plný</h2>
+        <p>Stále se můžeš přihlásit jako náhradník – místa se občas uvolní.</p>
+        <a class="btn btn--hlavni" href="{{ $p.odkaz }}">Přihlásit se jako náhradník</a>
+      </div>
+      <div data-kdyz="uzavreno">
+        <p class="nadtitul">{{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Přihlašování je uzavřené</h2>
+        <p>Novinky o dalším ročníku najdeš na Instagramu.</p>
+        <a class="btn btn--hlavni" href="{{ hugo.Data.nastaveni.instagram }}">Sleduj {{ hugo.Data.nastaveni.instagram_jmeno }}</a>
+      </div>
+    </div>
+    <div class="podminky">
+      <div class="podminky__sloupec">
+        <h3>Podmínky přijetí</h3>
+        <ul>{{ range $r.podminky_prijeti }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      <div class="podminky__sloupec">
+        <h3>Podmínky absolvování</h3>
+        <ul>{{ range $r.podminky_absolvovani }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="blok" data-ton="svetle">
+  <div class="kontejner prehled-variant">
+    <h1 class="nadpis-sekce">{{ .Title }}</h1>
+    <div class="prehled-variant__uvod">{{ .Content }}</div>
+    <ul class="prehled-variant__seznam">
+      {{- range .Pages.ByWeight }}
+      <li>
+        <a class="prehled-variant__karta" href="{{ .RelPermalink }}">
+          <span class="prehled-variant__nazev">{{ .Title }}</span>
+          <span></span>{{ .Params.popis }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

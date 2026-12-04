@@ -1,0 +1,42 @@
+rok: 2027
+rocnik: 30
+nazev_akce: VLK Corda 2027
+typ: Vůdcovský lesní kurz
+zalozeno: 1998
+prihlasovani:
+  rezim: auto
+  od: 2026-12-17T18:00:00+01:00
+  do: ''
+  odkaz: https://kurzy.skaut.cz/event-educations/3672
+pro_koho:
+  vek: 17–22 let
+  kdo: jen kluci
+  kdo_popis: nekoedukovaný kurz
+cena: 4200
+kapacita: 28
+nahradnici: 5
+casti:
+  - nazev: Letní běh
+    od: 2027-07-30
+    do: 2027-08-08
+    misto: Proseč
+    poznamka: ''
+  - nazev: Podzimní setkání
+    od: 2027-10-27
+    do: 2027-10-31
+    misto: Stěžery
+    poznamka: ''
+  - nazev: Závěrečný víkend
+    od: 2027-11-26
+    do: 2027-11-28
+    misto: Lanškroun
+    poznamka: ''
+podminky_prijeti:
+  - odevzdání předkurzovních úkolů
+  - max. 2 účastníci z jednoho oddílu
+  - nepřijímáme absolventy ČLK Corda
+  - dále dle Řádu pro vzdělávání činovníků a činovnic
+podminky_absolvovani:
+  - 100% účast na všech částech kurzu (výjimky v odůvodněných případech uděluje vůdce kurzu)
+  - příprava a realizace projektu a úkolů
+  - úspěšné složení zkoušky

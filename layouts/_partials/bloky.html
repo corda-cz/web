@@ -1,0 +1,14 @@
+{{- /* Renders homepage blocks. Backgrounds alternate automatically; a block can force "tmave". */ -}}
+{{- $tony := slice "svetle" "tonovane" -}}
+{{- $k := 0 -}}
+{{- range site.Home.Params.bloky -}}
+  {{- if not .skryt -}}
+    {{- $ton := "" -}}
+    {{- if ne .typ "uvod" -}}
+      {{- $ton = index $tony (mod $k 2) -}}
+      {{- $k = add $k 1 -}}
+    {{- end -}}
+    {{- with .pozadi }}{{ $ton = . }}{{ end -}}
+    {{ partial (printf "bloky/%s.html" .typ) (dict "b" . "ton" $ton) }}
+  {{- end -}}
+{{- end -}}

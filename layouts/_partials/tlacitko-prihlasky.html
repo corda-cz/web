@@ -1,0 +1,8 @@
+{{- /* Main call to action; the visible variant follows the sign-up state (see data-kdyz in CSS). */ -}}
+{{- $p := hugo.Data.rocnik.prihlasovani -}}
+{{- $trida := printf "btn btn--hlavni %s" (.trida | default "") -}}
+<a class="{{ $trida }}" data-kdyz="pred" href="#prihlaska">Přihlašování od {{ partial "datum-cas.html" (dict "t" $p.od "kratce" true) }}</a>
+<a class="{{ $trida }}" data-kdyz="otevreno" href="{{ $p.odkaz }}">Přihlas se ve skautISu</a>
+<a class="{{ $trida }}" data-kdyz="naplneno" href="{{ $p.odkaz }}">Přihlas se jako náhradník</a>
+<a class="{{ $trida }}" data-kdyz="uzavreno" href="{{ hugo.Data.nastaveni.instagram }}">Sleduj nás na Instagramu</a>
+{{- /**/ -}}

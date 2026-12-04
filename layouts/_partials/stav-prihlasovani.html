@@ -1,0 +1,11 @@
+{{- /* Sign-up state at build time: pred / otevreno / naplneno / uzavreno.
+  The inline script recomputes it in the browser, so the switch happens on the minute. */ -}}
+{{- $p := hugo.Data.rocnik.prihlasovani -}}
+{{- $stav := "pred" -}}
+{{- if and $p.rezim (ne $p.rezim "auto") -}}
+  {{- $stav = $p.rezim -}}
+{{- else -}}
+  {{- with $p.od }}{{ if not (now.Before (time.AsTime .)) }}{{ $stav = "otevreno" }}{{ end }}{{ end -}}
+  {{- with $p.do }}{{ if not (now.Before (time.AsTime .)) }}{{ $stav = "uzavreno" }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $stav -}}
