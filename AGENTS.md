@@ -242,6 +242,12 @@ State on 2026-12-07 – **cutover done**:
   requests to `wp-login.php`/`xmlrpc.php`/`wp-config.php`. Probably an automatic ban. Don't probe such URLs
   repeatedly; verify from the GitHub runner (the `ftp` job does) or from a phone. A hung `gvfsd-ftp` helper
   on the laptop may need `kill`.
+- CI → FTP (2026-12-07): the `ftp` job logs in with the environment secrets and starts uploading, but the data
+  connection is reset (`ECONNRESET (data socket)` right after `creating folder "admin/"`), twice in a row.
+  `DEPLOY_ENABLED` was therefore set back to `false` (repo variable); set it to `true` again once fixed.
+  Ideas, untested: the action option `security: loose`; a different FTP client in CI (e.g. lftp with
+  `set ftp:ssl-force true`, `ssl:verify-certificate no`); ask podpora@skaut.cz about FTPS passive mode / TLS
+  session reuse. The site is deployed by hand from the GVFS mount until then.
 - Historie page: rebuildable from `research/wp/pages/historie.md` + the file backup (not done).
 
 ## 8. Data sources
