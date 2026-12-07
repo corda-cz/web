@@ -4,7 +4,7 @@ name: Web
 # main: publish a preview to GitHub Pages (https://corda-cz.github.io/web/, not indexed),
 #       and – once DEPLOY_ENABLED is "true" – upload the production build to Lebeda via FTPS.
 #
-# Repository secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Secrets (environment "github-pages", deployments limited to main): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 # Repository variables: DEPLOY_ENABLED ("true"), FTP_DIR (target folder on the server, e.g. "/www/")
 
 on:
@@ -72,6 +72,8 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
+    # Needed to read the FTP secrets (they live in this environment, not in the repository).
+    environment: github-pages
     concurrency:
       group: ftp-production
       cancel-in-progress: false
@@ -90,3 +92,8 @@ jobs:
           protocol: ftps
           local-dir: ./public/
           server-dir: ${{ vars.FTP_DIR }}
+
+      - name: Check the live site
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 --retry-all-errors \
+            --output /dev/null --write-out 'https://corda.skauting.cz/ -> %{http_code}\n' https://corda.skauting.cz/
