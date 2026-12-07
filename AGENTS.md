@@ -242,12 +242,13 @@ State on 2026-12-07 – **cutover done**:
   requests to `wp-login.php`/`xmlrpc.php`/`wp-config.php`. Probably an automatic ban. Don't probe such URLs
   repeatedly; verify from the GitHub runner (the `ftp` job does) or from a phone. A hung `gvfsd-ftp` helper
   on the laptop may need `kill`.
-- CI → FTP (2026-12-07): the `ftp` job logs in with the environment secrets and starts uploading, but the data
-  connection is reset (`ECONNRESET (data socket)` right after `creating folder "admin/"`), twice in a row.
-  `DEPLOY_ENABLED` was therefore set back to `false` (repo variable); set it to `true` again once fixed.
-  Ideas, untested: the action option `security: loose`; a different FTP client in CI (e.g. lftp with
-  `set ftp:ssl-force true`, `ssl:verify-certificate no`); ask podpora@skaut.cz about FTPS passive mode / TLS
-  session reuse. The site is deployed by hand from the GVFS mount until then.
+- CI → FTP (2026-12-07): **works.** The first runs failed with `ECONNRESET (data socket)` right after
+  `creating folder "admin/"` (known FTP-Deploy-Action issues #489, #508, #153: when the server has no sync-state
+  file, the action's failed download of it breaks the next command). Fix: the `ftp` job first seeds a valid, empty
+  `/www/.ftp-deploy-sync-state.json` with curl (only if missing). Run 47942830168 then uploaded 191 files and
+  the live check returned 200. The action only deletes files that are listed in its state file, i.e. files it
+  uploaded itself – `wordpress-old/`, `novy/` and anything else on the server are never touched. Deleting the
+  state file on the server just causes a full re-upload.
 - Historie page: rebuildable from `research/wp/pages/historie.md` + the file backup (not done).
 
 ## 8. Data sources
@@ -275,6 +276,7 @@ State on 2026-12-07 – **cutover done**:
 - [x] FTP access to Lebeda, file backup, test deploy to `/www/novy/` (2026-12-05).
 - [x] Cutover to `/www`, WordPress moved to `/www/wordpress-old/` (2026-12-07); CI secrets set (environment `github-pages`).
 - [ ] Database backup (optional, Lebeda admin → Zálohy; only needed to revive WordPress), HTTPS redirect, delete `/www/novy/`.
+- [x] CI → FTP upload works (sync-state seed, 2026-12-07); `DEPLOY_ENABLED` is `true`.
 - [ ] GitHub OAuth for the CMS login button (auth service); later possibly skautIS.
 - [ ] Vendor Sveltia into `static/admin/` instead of loading from unpkg.
 - [ ] Medailonky: `Instruktorské medailonky.md` (repo root, from the team) is the source of the guest stories. Pepe, Venda, Rys
