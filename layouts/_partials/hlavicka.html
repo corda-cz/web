@@ -1,6 +1,6 @@
 {{- $n := hugo.Data.nastaveni -}}
-{{- /* Variants "mysak" and "cervena" have no logo for now (the logo is still work in progress). */ -}}
-{{- $logo := not (in (slice "mysak" "cervena") (.Params.varianta | default site.Params.varianta)) -}}
+{{- /* No logo for now (the logo is still work in progress): set $logo to true to show the heart again. */ -}}
+{{- $logo := false -}}
 {{- $polozky := where site.Home.Params.bloky "menu" "!=" nil -}}
 <header class="hlavicka">
   <div class="kontejner hlavicka__in">

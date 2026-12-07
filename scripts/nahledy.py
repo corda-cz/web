@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render screenshots of the visual variants from the built site in ./public.
+"""Render screenshots of the homepage from the built site in ./public.
 
 Usage: scripts/nahledy.sh   (builds the site first, then runs this script)
 Output: nahledy/<varianta>-{desktop,mobil}[-cela].png
@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 OUT = ROOT / "nahledy"
-VARIANTY = ["les", "ohen", "mozaika", "stezka", "srdcari", "mysak", "cervena"]
+VARIANTY = ["cervena"]
 VIEWPORTS = {"desktop": (1440, 900), "mobil": (390, 844)}
 HIDE = ".prepinac { display: none !important; }"
 
@@ -45,7 +45,7 @@ def main() -> None:
         for nazev, (w, h) in VIEWPORTS.items():
             page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
             for v in VARIANTY:
-                page.goto(f"{base}/varianty/{v}/", wait_until="networkidle")
+                page.goto(f"{base}/", wait_until="networkidle")
                 page.add_style_tag(content=HIDE)
                 page.evaluate(SCROLL)
                 page.wait_for_load_state("networkidle")

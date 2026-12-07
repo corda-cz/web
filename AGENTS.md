@@ -5,7 +5,7 @@ Website of **VLK Corda** (vůdcovský lesní kurz, Junák – český skaut), to
 (GitHub Pages preview now, FTP to Lebeda Hosting later).
 
 - Repo: https://github.com/corda-cz/web (public, branch `main`)
-- Preview: https://corda-cz.github.io/web/ (not indexed; variant switcher at the bottom)
+- Preview: https://corda-cz.github.io/web/ (not indexed)
 - Editor: https://corda-cz.github.io/web/admin/
 - Plan and decision history: `PLAN.md` (§0 has the current decisions; the rest is the original plan)
 
@@ -44,24 +44,22 @@ Read this file fully before editing. Keep it up to date when you change how thin
 ## 2. Layout of the repo
 
 ```
-hugo.toml                     site config (default variant: params.varianta)
+hugo.toml                     site config (the visual variant: params.varianta = cervena)
 content/_index.md             homepage = ordered list of blocks (front matter `bloky`)
-content/varianty/*.md         one page per visual variant (A les, B ohen, C mozaika, D stezka, E srdcari, F mysak, G cervena)
 data/rocnik.yaml              current year: parts, sign-up, conditions, price…
 data/tym.yaml                 team (ordered list; `pribeh` = verbatim story)
 data/nastaveni.yaml           site settings: name, logos, contacts
 assets/css/base.css           all components + design tokens (CSS custom properties)
-assets/css/varianty/*.css     per-variant tokens and overrides
+assets/css/varianty/cervena.css  the one visual variant (tokens + overrides on top of base.css)
 assets/media/{foto,tym,logo}  images (processed by Hugo; CMS uploads land here)
-layouts/baseof.html           page shell (fonts, CSS, sign-up data attributes, switcher)
+layouts/baseof.html           page shell (fonts, CSS, sign-up data attributes)
 layouts/home.html             homepage → partial bloky.html
-layouts/varianty/*.html       variant pages + overview
 layouts/_partials/bloky.html  renders the block list (see §3)
-layouts/_partials/bloky/*.html one template per block type (shared by all variants)
-layouts/_partials/bloky-<varianta>/*.html  optional per-variant replacement of a block template
+layouts/_partials/bloky/*.html one template per block type (the defaults)
+layouts/_partials/bloky-cervena/*.html  replacements of block templates for the variant
 layouts/_partials/*.html      helpers: obr (images), termin/datum-cas (Czech dates),
                               stav-prihlasovani + skript (sign-up state), hlavicka, paticka,
-                              tlacitko-prihlasky, prepinac-variant
+                              tlacitko-prihlasky
 static/admin/                 Sveltia CMS (index.html + config.yml)
 .github/workflows/web.yml     build + Pages + FTP
 scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
@@ -81,14 +79,12 @@ scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
   `faq` (currently hidden, no questions yet), `spojeni`.
 
 ### Variant-specific block markup
-`bloky.html` uses `bloky-<varianta>/<typ>.html` when it exists, otherwise `bloky/<typ>.html`
-(variant B `ohen` replaces `uvod`; variant E `srdcari` replaces `uvod`, `rocnik`; variant G `cervena` replaces `uvod`, `fakta`, `rocnik` (renders nothing), `prihlaska` (dates + sign-up in one red section, no countdown), `text_foto` (on red), `spojeni` (on white); variant F `mysak` replaces `uvod`, `fakta`, `rocnik` (reuses E's); variant D `stezka` replaces `uvod`, `zamereni`, `rocnik`, `tym`, `text_foto`). The data and the
-CMS are the same for every variant, so a variant is a pure presentation choice. Use
+`bloky.html` uses `bloky-cervena/<typ>.html` when it exists, otherwise `bloky/<typ>.html`. Use
 `templates.Exists "_partials/…"` (not `partials/…`) for such checks in Hugo ≥ 0.146.
 
 ### Anchors and the sticky header
 `html { scroll-padding-top: var(--hlavicka-v) }` (base.css) must equal the sticky header height, so a
-menu click lands flush under it. Variant D sets it to 0 on desktop (side rail, no top bar).
+menu click lands flush under it.
 Change the token when you change the header height.
 
 ### Adding or changing a block type (3 places, keep in sync)
@@ -129,32 +125,23 @@ Change the token when you change the header height.
 - Members with `pribeh` are `<button popovertarget>` cards opening a native `popover` dialog
   (no JS); a small "+" badge on the photo is the only hint. Others show `zamereni` instead.
 
-## 4. Visual variants
+## 4. Visual variant
 
-- A `les` (cream, green, brick red – closest to SVS and the new logo), B `ohen` (dark brown,
-  ochre, orange; headline across the page + row of four organic-shaped photos, terracotta-bar facts, photo-on-top
-  focus cards, team as a roster of rows), C `mozaika` (white/blue, tilted tiles). A and C share one
-  composition and differ in colours/shapes. **D `stezka`** differs in composition: fixed light side rail (logo, menu,
-  sign-up button; top bar on phones), typographic opening + staggered photo strip, focus areas as
-  large photos in a staggered two-column mosaic, dates as stops on a dotted trail, team as a "chronicle"
-  with every description printed in full (no popup). Palette 3, green dominant, ochre colour
-  blocks. Its layouts inside `<main>` use container queries (`container: strana`), because the
-  rail takes viewport width. **E `srdcari`** follows the Instagram visuals of @vlkcorda: brick red
-  `#a3201a` + white only, centred poster-style opening on red, photos in white organic frames,
-  wavy edges around red sections, facts as outlined cards, dates as white cards with a red header band.
-  **F `mysak`** = mix of A and E, following the team's sketch: beige opening (`#f6ebd8`, the light tone of A) in the order
-  small line "Pilotující vůdcovský lesní kurz" / big CORDA / "Rok 2027 | 30. ročník" / 4 photos / claim, then a red facts
-  band, white Co je Corda, beige Termíny, red sign-up, white team, beige Sursum, white contact, red footer. Only white,
-  beige and ONE red (`#a21f16`) as backgrounds; dark red `#732813` for text. No logo for now (header/footer templates skip it
-  for `mysak`; the sketch showed it, so ask before re-enabling), wavy edges between all sections.
-  **G `cervena`** = F with a stricter rule: every photo on white, ONE red (`#a21f16`) as the only background
-  (facts band with gentle asymmetric waves, sign-up, Sursum corda, footer; the opening is all white and has no sign-up button (the header button and the red section carry it); the Sursum photo gets a white frame; "Termíny" is merged into the sign-up section – the `rocnik` block only supplies its heading/anchor); `#732813` only for text. Default for the homepage:
-  `hugo.toml` → `params.varianta`. **G `cervena` is now the homepage** (2026-12-07); the other variants stay under `/varianty/` for comparison.
+Only **G `cervena`** is left (chosen 2026-12-07). The other six variants (A les, B ohen, C mozaika, D stezka,
+E srdcari, F mysak), the `/varianty/` pages and the preview switcher were removed in the commit "Remove the
+other visual variants". They are recoverable from git history (commit `1d36b53` has all of them).
+
+- Palette: ONE red `#a21f16` as the only background colour (facts band with gentle asymmetric waves, sign-up,
+  Sursum corda, footer), white elsewhere, beige never; dark red `#732813` only for text; photos on white (the
+  Sursum photo on red gets a white frame). Opening: all white, "Vůdcovský lesní kurz" / big CORDA / "Rok 2027 | 30.
+  ročník" / 4 photos / claim; no sign-up button there (header button + red section). "Termíny" is merged into the
+  sign-up section (the `rocnik` block renders nothing, its heading/anchor feed the section), no countdown. No logo for
+  now (`hlavicka.html`: `$logo := false`; the footer shows only the skaut logo).
 - Tokens (colours, radii, blob shapes) are CSS custom properties at the top of `base.css`;
-  variant files override them and add layout tweaks. Team photo shape per card is `--tvar`.
-- The switcher bar shows on `/varianty/*` and on every page of non-production builds.
-- When a variant is chosen: set it as default, delete the other variant CSS/pages, the switcher
-  and `content/varianty/`.
+  `cervena.css` overrides them and adds layout tweaks. Team photo shape per card is `--tvar`.
+- The block markup that differs from the defaults lives in `layouts/_partials/bloky-cervena/` (`uvod`, `fakta`,
+  `rocnik`, `prihlaska`, `spojeni`, `text_foto` – see §3, "Variant-specific block markup").
+- Non-production builds (`hugo server`, GitHub Pages preview) get `noindex`; there is no switcher any more.
 
 ## 5. Build, preview, screenshots
 
@@ -166,7 +153,7 @@ scripts/nahledy.sh               # build + desktop/mobile screenshots → nahled
 ```
 
 Environments: `production` (corda.skauting.cz, indexed), `nahled` (Pages preview, baseURL
-`/web/`, noindex, switcher), `development` (`hugo server`, noindex). Anything not `production`
+`/web/`, noindex), `development` (`hugo server`, noindex). Anything not `production`
 gets `noindex`.
 
 Hugo notes: use `hugo.Data` (not `site.Data`, removed in v0.156); per-format image quality is in
@@ -234,7 +221,7 @@ State on 2026-12-07 – **cutover done**:
 - The whole old WordPress (incl. hidden `.htaccess`, saved as `htaccess-wordpress-original.txt`) was moved to
   `/www/wordpress-old/`, which has a deny-all `.htaccess` (remove it to make the archive reachable; WordPress
   will not work from that folder, because its address in the database is the web root). The new production
-  build is in `/www/` (`index.html`, `css/`, `media/`, `admin/`, `varianty/`, `sitemap.xml`); `/www/novy/` is
+  build is in `/www/` (`index.html`, `css/`, `media/`, `admin/`, `sitemap.xml`); `/www/novy/` is
   the old preview copy and can be deleted. Old WordPress URLs (e.g. `/historie/`) now return 404.
 - http→https is **not** forced yet. Lebeda's FAQ describes `.htaccess` for aliases/redirects; an own rule
   untested – a wrong one makes a redirect loop (not committed; draft in `.tools/pending/`).
@@ -272,7 +259,7 @@ State on 2026-12-07 – **cutover done**:
 
 ## 10. Open TODOs
 
-- [ ] Choose the visual variant, then remove the others (§4).
+- [x] Visual variant chosen (G Červená); the others removed (§4).
 - [x] FTP access to Lebeda, file backup, test deploy to `/www/novy/` (2026-12-05).
 - [x] Cutover to `/www`, WordPress moved to `/www/wordpress-old/` (2026-12-07); CI secrets set (environment `github-pages`).
 - [ ] Database backup (optional, Lebeda admin → Zálohy; only needed to revive WordPress), HTTPS redirect, delete `/www/novy/`.

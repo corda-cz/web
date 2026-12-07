@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ $n.nazev }} – {{ $n.podtitul }}{{ else }}{{ .Title }} · {{ $n.nazev }}{{ end }}</title>
   <meta name="description" content="{{ $n.popis }}">
-  {{- if or (eq .Section "varianty") (ne hugo.Environment "production") }}
+  {{- if ne hugo.Environment "production" }}
   <meta name="robots" content="noindex">
   {{- end }}
   <link rel="preload" href="https://cdn.skauting.cz/fonts/skaut-bold-webfont.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,8 +29,6 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "paticka.html" . }}
-  {{- /* Variant switcher: on /varianty/ pages, and on every page of non-production (preview) builds. */}}
-  {{- if or (eq .Section "varianty") (ne hugo.Environment "production") }}{{ partial "prepinac-variant.html" . }}{{ end }}
   {{ partial "skript.html" . }}
 </body>
 </html>

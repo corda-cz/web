@@ -5,7 +5,7 @@ timeZone = "Europe/Prague"
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-  # Default visual variant for the homepage (chosen: G Červená); the others stay under /varianty/.
+  # The visual variant (chosen: G Červená); its CSS is assets/css/varianty/<name>.css.
   varianta = "cervena"
 
 [imaging]

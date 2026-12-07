@@ -401,23 +401,3 @@ button.tym__karta:hover .tym__prezdivka { text-decoration: underline; text-decor
 .paticka__logo { width: 4.5rem; }
 .paticka__skaut { display: block; padding: 0.5rem; background: #fff; border-radius: 1rem; }
 .paticka__skaut-logo { width: 7rem; }
-
-/* ---------- Variant switcher (preview pages only) ---------- */
-.prepinac {
-  position: fixed; left: 50%; bottom: 0.75rem; transform: translateX(-50%); z-index: 50;
-  display: flex; flex-wrap: nowrap; gap: 0.2rem;
-  max-width: calc(100% - 1rem); overflow-x: auto; scrollbar-width: none;
-  padding: 0.3rem; border-radius: 999px;
-  background: #1d1d1b; color: #fff; font: 700 0.85rem/1 system-ui, sans-serif;
-}
-.prepinac::-webkit-scrollbar { display: none; }
-.prepinac a { flex: none; padding: 0.55rem 0.8rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.prepinac a[aria-current] { background: #fff; color: #1d1d1b; }
-@media (max-width: 34rem) { .prepinac { font-size: 0.78rem; } .prepinac a { padding: 0.5rem 0.6rem; } }
-/* Keep the last content clear of the preview bar. */
-body:has(.prepinac) .paticka { padding-bottom: 5rem; }
-
-.prehled-variant__seznam { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-.prehled-variant__karta { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.5rem; border: 2px solid var(--linka); border-radius: var(--zaobleni); text-decoration: none; }
-.prehled-variant__karta:hover { border-color: var(--akcent); }
-.prehled-variant__nazev { font-family: var(--pismo-nadpis); text-transform: uppercase; font-size: 1.6rem; color: var(--nadpis); }

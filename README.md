@@ -3,7 +3,7 @@
 Website of VLK Corda (corda.skauting.cz): [Hugo](https://gohugo.io/) static site,
 [Sveltia CMS](https://sveltiacms.app/) editor at `/admin/`, built and deployed by GitHub Actions.
 
-- Preview: https://corda-cz.github.io/web/ (variant switcher at the bottom)
+- Preview: https://corda-cz.github.io/web/
 - Editor: https://corda-cz.github.io/web/admin/
 - **Working on the code (people or AI agents): read [`AGENTS.md`](AGENTS.md) first.**
 - Plan and decisions: [`PLAN.md`](PLAN.md)
@@ -30,7 +30,6 @@ scripts/install-hugo.sh        # downloads the pinned Hugo into .tools/
 .tools/hugo server             # http://localhost:1313/
 ```
 
-Variants: http://localhost:1313/varianty/
 
 ### Editor against local files
 
@@ -57,7 +56,7 @@ settings the secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and the variab
 
 ## Screenshots (optional)
 
-`scripts/nahledy.sh` builds the site and saves desktop and mobile screenshots of all variants to
+`scripts/nahledy.sh` builds the site and saves desktop and mobile screenshots of the homepage to
 `nahledy/`. Needs Playwright in `.tools/venv` and Chromium in `.tools/pw`:
 
 ```sh
