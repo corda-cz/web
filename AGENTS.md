@@ -82,7 +82,7 @@ scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
 
 ### Variant-specific block markup
 `bloky.html` uses `bloky-<varianta>/<typ>.html` when it exists, otherwise `bloky/<typ>.html`
-(variant B `ohen` replaces `uvod`; variant E `srdcari` replaces `uvod`, `rocnik`; variant G `cervena` replaces `uvod`, `fakta`, `rocnik`, `text_foto` (on red), `spojeni` (on white); variant F `mysak` replaces `uvod`, `fakta`, `rocnik` (reuses E's); variant D `stezka` replaces `uvod`, `zamereni`, `rocnik`, `tym`, `text_foto`). The data and the
+(variant B `ohen` replaces `uvod`; variant E `srdcari` replaces `uvod`, `rocnik`; variant G `cervena` replaces `uvod`, `fakta`, `rocnik` (renders nothing), `prihlaska` (dates + sign-up in one red section, no countdown), `text_foto` (on red), `spojeni` (on white); variant F `mysak` replaces `uvod`, `fakta`, `rocnik` (reuses E's); variant D `stezka` replaces `uvod`, `zamereni`, `rocnik`, `tym`, `text_foto`). The data and the
 CMS are the same for every variant, so a variant is a pure presentation choice. Use
 `templates.Exists "_partials/…"` (not `partials/…`) for such checks in Hugo ≥ 0.146.
 
@@ -148,8 +148,8 @@ Change the token when you change the header height.
   beige and ONE red (`#a21f16`) as backgrounds; dark red `#732813` for text. No logo for now (header/footer templates skip it
   for `mysak`; the sketch showed it, so ask before re-enabling), wavy edges between all sections.
   **G `cervena`** = F with a stricter rule: every photo on white, ONE red (`#a21f16`) as the only background
-  (facts band with gentle asymmetric waves, sign-up, Sursum corda, footer; the opening is all white; the Sursum photo gets a white frame); `#732813` only for text. Default for the homepage:
-  `hugo.toml` → `params.varianta`. The owner leans towards **A**, no final decision yet.
+  (facts band with gentle asymmetric waves, sign-up, Sursum corda, footer; the opening is all white and has no sign-up button (the header button and the red section carry it); the Sursum photo gets a white frame; "Termíny" is merged into the sign-up section – the `rocnik` block only supplies its heading/anchor); `#732813` only for text. Default for the homepage:
+  `hugo.toml` → `params.varianta`. **G `cervena` is now the homepage** (2026-12-07); the other variants stay under `/varianty/` for comparison.
 - Tokens (colours, radii, blob shapes) are CSS custom properties at the top of `base.css`;
   variant files override them and add layout tweaks. Team photo shape per card is `--tvar`.
 - The switcher bar shows on `/varianty/*` and on every page of non-production builds.

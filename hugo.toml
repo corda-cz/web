@@ -5,8 +5,8 @@ timeZone = "Europe/Prague"
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-  # Default visual variant for the homepage; see content/varianty/.
-  varianta = "les"
+  # Default visual variant for the homepage (chosen: G Červená); the others stay under /varianty/.
+  varianta = "cervena"
 
 [imaging]
   resampleFilter = "Lanczos"

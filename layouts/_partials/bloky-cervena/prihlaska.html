@@ -1,0 +1,66 @@
+{{- /* Variant G – Červená: "Termíny" and the sign-up in ONE red section, no countdown.
+  Data: dates and sign-up from data/rocnik.yaml; heading and anchor of the dates from the "rocnik" block. */ -}}
+{{- $b := .b -}}
+{{- $r := hugo.Data.rocnik -}}
+{{- $p := $r.prihlasovani -}}
+{{- $terminy := dict -}}
+{{- with where site.Home.Params.bloky "typ" "rocnik" }}{{ $terminy = index . 0 }}{{ end -}}
+<section class="blok blok--prihlaska" data-ton="tmave" id="{{ $b.kotva | default "prihlaska" }}">
+  <div class="kontejner">
+    {{- if not $terminy.skryt }}
+    <div class="prihl-terminy"{{ with $terminy.kotva }} id="{{ . }}"{{ end }}>
+      <header class="hlava-sekce">
+        <h2 class="nadpis-sekce">{{ $terminy.nadpis | default (printf "Termíny %d" $r.rok) }}</h2>
+        {{- with $terminy.text }}<p>{{ . }}</p>{{ end }}
+      </header>
+      <ol class="kal">
+        {{- range $c := $r.casti }}
+        {{- $dni := add (div (int ((time.AsTime $c.do).Sub (time.AsTime $c.od)).Hours) 24) 1 }}
+        <li class="kal__karta">
+          <h3 class="kal__nazev">{{ $c.nazev }}</h3>
+          <p class="kal__termin">{{ partial "termin.html" $c }}</p>
+          <p class="kal__misto">{{ $c.misto }} · {{ $dni }} {{ cond (lt $dni 5) "dny" "dní" }}</p>
+          {{- with $c.poznamka }}<p class="kal__poznamka">{{ . }}</p>{{ end }}
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+    <div class="prihlasovani">
+      <div data-kdyz="pred">
+        <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Spouštíme {{ partial "datum-cas.html" (dict "t" $p.od) }}</h2>
+        <p>Přihláška se podává přes skautIS na kurzy.skaut.cz.</p>
+        <a class="btn btn--hlavni" href="{{ $p.odkaz }}">Kurz na kurzy.skaut.cz</a>
+      </div>
+      <div data-kdyz="otevreno">
+        <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Přihlašování je otevřené</h2>
+        <p>Přihlas se přes skautIS na kurzy.skaut.cz.{{ with $p.do }} Přihlášky přijímáme do {{ partial "datum-cas.html" (dict "t" .) }}.{{ end }}</p>
+        <a class="btn btn--hlavni btn--velke" href="{{ $p.odkaz }}">Přihlas se ve skautISu</a>
+      </div>
+      <div data-kdyz="naplneno">
+        <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Kurz je plný</h2>
+        <p>Stále se můžeš přihlásit jako náhradník – místa se občas uvolní.</p>
+        <a class="btn btn--hlavni" href="{{ $p.odkaz }}">Přihlásit se jako náhradník</a>
+      </div>
+      <div data-kdyz="uzavreno">
+        <p class="nadtitul">{{ $r.nazev_akce }}</p>
+        <h2 class="nadpis-sekce">Přihlašování je uzavřené</h2>
+        <p>Novinky o dalším ročníku najdeš na Instagramu.</p>
+        <a class="btn btn--hlavni" href="{{ hugo.Data.nastaveni.instagram }}">Sleduj {{ hugo.Data.nastaveni.instagram_jmeno }}</a>
+      </div>
+    </div>
+    <div class="podminky">
+      <div class="podminky__sloupec">
+        <h3>Podmínky přijetí</h3>
+        <ul>{{ range $r.podminky_prijeti }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      <div class="podminky__sloupec">
+        <h3>Podmínky absolvování</h3>
+        <ul>{{ range $r.podminky_absolvovani }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+    </div>
+  </div>
+</section>

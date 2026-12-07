@@ -96,18 +96,16 @@
 .dlazdice { text-align: center; }
 
 .kal { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
-.kal__karta { overflow: hidden; text-align: center; background: #fff; border: 3px solid var(--cervena); border-radius: 1.75rem; color: var(--tmava); padding-bottom: 1.4rem; }
-.kal__nazev { margin: 0 0 1.1rem; padding: 0.8rem 1rem; background: var(--cervena); color: #fff; font-family: var(--pismo-nadpis); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; }
-.kal__termin { margin: 0; padding-inline: 1rem; font-family: var(--pismo-nadpis); text-transform: uppercase; color: var(--cervena); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); line-height: 1.1; white-space: nowrap; }
-.kal__misto { margin: 0.5rem 0 0; padding-inline: 1rem; }
-.kal__poznamka { margin: 0.6rem 0 0; padding-inline: 1rem; font-weight: 700; }
+.kal__karta { text-align: center; border: 3px solid #fff; border-radius: 1.75rem; color: #fff; padding: 1.4rem 1rem 1.5rem; }
+.kal__karta:nth-child(even) { border-radius: 1.5rem 2.5rem 1.5rem 2.5rem; }
+.kal__nazev { margin: 0 0 0.7rem; font-family: var(--pismo-nadpis); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; color: #fff; }
+.kal__termin { margin: 0; font-family: var(--pismo-nadpis); text-transform: uppercase; color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); line-height: 1.1; white-space: nowrap; }
+.kal__misto { margin: 0.5rem 0 0; }
+.kal__poznamka { margin: 0.6rem 0 0; font-weight: 700; }
+.prihl-terminy .hlava-sekce { margin-inline: auto; text-align: center; }
+.prihl-terminy + .prihlasovani { margin-top: clamp(3rem, 7vw, 5rem); }
 
-/* Sign-up on red: countdown as white tiles, conditions outlined in white. */
-.odpocet { gap: clamp(0.5rem, 2vw, 1rem); }
-.odpocet div { position: relative; min-width: clamp(3.6rem, 16vw, 5.5rem); padding: 0.6rem 0.4rem 0.5rem; background: #fff; border-radius: 0.9rem; }
-.odpocet div::after { content: ""; position: absolute; left: 0; right: 0; top: 42%; height: 2px; background: var(--cervena); opacity: 0.55; }
-.odpocet span { color: var(--cervena); font-size: clamp(2rem, 1.5rem + 3vw, 3.6rem); }
-.odpocet small { color: var(--cervena); margin-top: 0.3rem; font-weight: 700; }
+/* Sign-up on red (no countdown in this variant). */
 .blok[data-ton="tmave"] .podminky__sloupec { background: transparent; border: 3px solid #fff; }
 .podminky__sloupec h3 { color: #fff; }
 

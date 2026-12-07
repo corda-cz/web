@@ -1,4 +1,5 @@
-{{- /* Variant G – Červená: the whole opening is on white; the title is set in red. */ -}}
+{{- /* Variant G – Červená: the whole opening is on white; the title is set in red.
+  No sign-up button here: the sign-up has its own red section (and a button in the header). */ -}}
 {{- $b := .b -}}
 {{- $r := hugo.Data.rocnik -}}
 <section class="uvod" id="{{ $b.kotva | default "uvod" }}">
@@ -21,7 +22,6 @@
       <p class="uvod__heslo">{{ $b.nadpis }}</p>
       <p class="uvod__perex">{{ $b.text }}</p>
       <div class="uvod__akce">
-        {{ partial "tlacitko-prihlasky.html" (dict "trida" "btn--velke") }}
         {{- with $b.druhe_tlacitko }}
         <a class="btn btn--sekundarni btn--velke" href="{{ .odkaz }}">{{ .text }}</a>
         {{- end }}
