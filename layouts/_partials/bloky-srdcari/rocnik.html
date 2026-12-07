@@ -1,0 +1,23 @@
+{{- /* Variant E – Srdcař: the parts as white cards with a red header band
+  (simplified from the Instagram "ČLK Corda 2026" calendar post). */ -}}
+{{- $b := .b -}}
+{{- $r := hugo.Data.rocnik -}}
+<section class="blok blok--rocnik" data-ton="{{ .ton }}"{{ with $b.kotva }} id="{{ . }}"{{ end }}>
+  <div class="kontejner">
+    <header class="hlava-sekce">
+      <h2 class="nadpis-sekce">{{ $b.nadpis | default (printf "Termíny %d" $r.rok) }}</h2>
+      {{- with $b.text }}<p>{{ . }}</p>{{ end }}
+    </header>
+    <ol class="kal">
+      {{- range $c := $r.casti }}
+      {{- $dni := add (div (int ((time.AsTime $c.do).Sub (time.AsTime $c.od)).Hours) 24) 1 }}
+      <li class="kal__karta">
+        <h3 class="kal__nazev">{{ $c.nazev }}</h3>
+        <p class="kal__termin">{{ partial "termin.html" $c }}</p>
+        <p class="kal__misto">{{ $c.misto }} · {{ $dni }} {{ cond (lt $dni 5) "dny" "dní" }}</p>
+        {{- with $c.poznamka }}<p class="kal__poznamka">{{ . }}</p>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>

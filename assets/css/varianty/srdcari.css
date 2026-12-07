@@ -1,0 +1,123 @@
+/* Variant E – Srdcař: modelled on the Instagram visuals of @vlkcorda.
+   Brick red + white only, centred poster-like text in SKAUT Bold capitals, photos inside white
+   organic frames, rounded red/white section edges, dates as calendar cards with binder rings.
+   No text over photos. Red-on-white and white-on-red contrast is about 8:1. */
+:root {
+  --cervena: #a3201a;
+  --bg: #ffffff;
+  --bg-ton: #ffffff;
+  --bg-tma: var(--cervena);
+  --text: #2b1a18;
+  --text-slaby: #5e4a47;
+  --nadpis: var(--cervena);
+  --linka: #e9d3cf;
+  --text-tma: #ffffff;
+  --text-tma-slaby: #f6dcd6;
+  --nadpis-tma: #ffffff;
+  --linka-tma: rgb(255 255 255 / 0.35);
+  --akcent: var(--cervena);
+  --akcent-text: #ffffff;
+  --akcent-tma: #ffffff;
+  --akcent-tma-text: var(--cervena);
+  --zaobleni: 2rem;
+}
+
+.hlavicka { --linka: #e9d3cf; }
+.hlavicka__nazev { color: var(--cervena); }
+
+/* Rounded edges around every red section (except the opening, which touches the header). */
+.blok[data-ton="tmave"] { position: relative; z-index: 1; }
+.blok[data-ton="tmave"]::before,
+.blok[data-ton="tmave"]::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 2.5rem; background: var(--bg-tma);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V34C160 10 330 0 520 16s380 40 560 30 260-36 360-32v46z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V34C160 10 330 0 520 16s380 40 560 30 260-36 360-32v46z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.blok[data-ton="tmave"]::before { top: -2.45rem; }
+.blok[data-ton="tmave"]::after { bottom: -2.45rem; transform: scale(-1, -1); }
+.uvod::before { display: none; }
+.blok--fakta { padding-top: clamp(4rem, 8vw, 5.5rem); }
+
+/* ---------- Opening: a poster ---------- */
+.uvod { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); text-align: center; }
+.uvod__in { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.uvod__stitek { margin: 0 0 0.75rem; font-weight: 700; font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.25rem); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tma-slaby); }
+.uvod__nadpis { margin: 0 0 0.3em; font-size: clamp(2.8rem, 1rem + 7.5vw, 6rem); line-height: 0.95; color: #fff; }
+.uvod__rok { margin: 0 0 1rem; font-family: var(--pismo-nadpis); text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(1.1rem, 1rem + 0.8vw, 1.6rem); color: #fff; }
+.uvod__perex { max-width: 36rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); }
+.uvod__akce { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.5rem 0 clamp(2rem, 5vw, 3.5rem); }
+
+.uvod__pas { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; width: 100%; align-items: center; }
+.uvod__foto--1 { grid-column: 1 / -1; }
+@media (min-width: 48rem) {
+  .uvod__pas { grid-template-columns: 1fr 1.7fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); }
+  .uvod__foto--1 { grid-column: 2; grid-row: 1; }
+  .uvod__foto--2 { grid-column: 1; grid-row: 1; }
+  .uvod__foto--3 { grid-column: 3; grid-row: 1; }
+}
+/* White organic frame around each photo, like the poster with the photo in a white blob. */
+.uvod__foto { margin: 0; overflow: hidden; border: clamp(0.4rem, 1vw, 0.65rem) solid #fff; background: #fff; }
+.uvod__foto img { width: 100%; height: 100%; object-fit: cover; }
+.uvod__foto--1 { border-radius: var(--blob-1); }
+.uvod__foto--2 { border-radius: var(--blob-2); }
+.uvod__foto--3 { border-radius: var(--blob-3); }
+.uvod__foto:not(.uvod__foto--1) { display: block; }
+
+/* ---------- Facts: outlined cards, values on one line ---------- */
+.fakta { gap: 1rem; text-align: center; }
+.fakta li {
+  container-type: inline-size; align-items: center;
+  padding: 1rem 1rem 1.1rem; border: 3px solid var(--cervena); border-radius: 1.5rem;
+}
+.fakta li:nth-child(odd) { border-radius: 2.25rem 1rem 2.25rem 1rem; }
+.fakta strong { white-space: nowrap; font-size: clamp(1rem, 11.5cqi, 1.8rem); }
+
+/* ---------- Focus areas ---------- */
+.blok--zamereni .hlava-sekce, .blok--tym .hlava-sekce, .blok--rocnik .hlava-sekce { margin-inline: auto; text-align: center; }
+.dlazdice { text-align: center; }
+
+/* ---------- Dates: simple cards, red header band with the part's name ---------- */
+.kal { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.kal__karta { overflow: hidden; text-align: center; background: #fff; border: 3px solid var(--cervena); border-radius: 1.75rem; color: var(--text); padding-bottom: 1.4rem; }
+.kal__nazev { margin: 0 0 1.1rem; padding: 0.8rem 1rem; background: var(--cervena); color: #fff; font-family: var(--pismo-nadpis); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; }
+.kal__termin { margin: 0; padding-inline: 1rem; font-family: var(--pismo-nadpis); text-transform: uppercase; color: var(--cervena); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); line-height: 1.1; white-space: nowrap; }
+.kal__misto { margin: 0.5rem 0 0; padding-inline: 1rem; color: var(--text-slaby); }
+.kal__poznamka { margin: 0.6rem 0 0; padding-inline: 1rem; font-weight: 700; }
+
+/* ---------- Sign-up on red: countdown as flip tiles (like the "86400 minut" post) ---------- */
+.odpocet { gap: clamp(0.5rem, 2vw, 1rem); }
+.odpocet div {
+  position: relative; min-width: clamp(3.6rem, 16vw, 5.5rem); padding: 0.6rem 0.4rem 0.5rem;
+  background: #fff; border-radius: 0.9rem;
+}
+.odpocet div::after { content: ""; position: absolute; left: 0; right: 0; top: 42%; height: 2px; background: var(--cervena); opacity: 0.55; }
+.odpocet span { color: var(--cervena); font-size: clamp(2rem, 1.5rem + 3vw, 3.6rem); }
+.odpocet small { color: var(--cervena); margin-top: 0.3rem; font-weight: 700; }
+
+/* ---------- Team ---------- */
+.tym__clen:nth-child(n) { --tvar: var(--blob-1); }
+.tym__clen:nth-child(even) { --tvar: var(--blob-2); }
+.tym__foto img { outline: 3px solid var(--cervena); outline-offset: 3px; }
+.tym__prezdivka { color: var(--cervena); }
+
+/* ---------- Motto, contact, footer ---------- */
+.text-foto__foto { border-radius: var(--blob-2); }
+.instagram__fotky a { border-radius: var(--blob-1); }
+.instagram__fotky li:nth-child(2) a { border-radius: var(--blob-2); }
+.instagram__fotky li:nth-child(3) a { border-radius: var(--blob-3); }
+
+.hlavicka__logo, .paticka__logo { box-sizing: border-box; flex: none; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 50%; }
+.hlavicka__logo { background: none; }
+.paticka__logo { width: 5.25rem; height: 5.25rem; padding: 0.75rem; }
+.paticka { background: var(--cervena); color: #fff; border-top: 0; }
+.paticka p { color: var(--text-tma-slaby); }
+.paticka .paticka__nazev { color: #fff !important; }
+
+/* Conditions on the red section: outlined in white, same red as the background (no lighter tint). */
+.blok[data-ton="tmave"] .podminky__sloupec { background: transparent; border: 3px solid #fff; }
+.podminky__sloupec h3 { color: #fff; }
+
+/* Photos on a red background always get the white frame (same as the opening photos). */
+.blok[data-ton="tmave"] .instagram__fotky a:not(.instagram__dalsi) { border: clamp(0.3rem, 0.7vw, 0.45rem) solid #fff; background: #fff; }
+
+.tym__podnadpis { text-align: center; }

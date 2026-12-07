@@ -1,0 +1,25 @@
+{{- /* Variant E – Srdcař: a poster like the Instagram visuals. Red field, centred text, photos in
+  white organic frames. No text over photos; the logo lives in the header. */ -}}
+{{- $b := .b -}}
+{{- $r := hugo.Data.rocnik -}}
+<section class="blok uvod" data-ton="tmave" id="{{ $b.kotva | default "uvod" }}">
+  <div class="kontejner uvod__in">
+    <p class="uvod__stitek">{{ $r.typ }}</p>
+    <h1 class="uvod__nadpis">{{ $b.nadpis }}</h1>
+    <p class="uvod__rok">Rok {{ $r.rok }} | {{ $r.rocnik }}. ročník</p>
+    <p class="uvod__perex">{{ $b.text }}</p>
+    <div class="uvod__akce">
+      {{ partial "tlacitko-prihlasky.html" (dict "trida" "btn--velke") }}
+      {{- with $b.druhe_tlacitko }}
+      <a class="btn btn--sekundarni btn--velke" href="{{ .odkaz }}">{{ .text }}</a>
+      {{- end }}
+    </div>
+    <div class="uvod__pas">
+      {{- range $i, $f := first 3 $b.fotky }}
+      <figure class="uvod__foto uvod__foto--{{ add $i 1 }}">
+        {{ partial "obr.html" (dict "src" $f.src "alt" $f.alt "pomer" (cond (eq $i 0) "4:3" "1:1") "eager" (eq $i 0) "sirky" (slice 300 600 900) "sizes" (cond (eq $i 0) "(min-width: 48rem) 40vw, 90vw" "(min-width: 48rem) 22vw, 45vw")) }}
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>

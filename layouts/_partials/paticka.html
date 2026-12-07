@@ -1,8 +1,15 @@
 {{- $n := hugo.Data.nastaveni -}}
+{{- $varianta := .Params.varianta | default site.Params.varianta -}}
+{{- /* Variants "ohen" and "srdcari" put the logo on a round underlay: only the heart fits in a circle (the
+  full logo has text above it), and the name is printed right next to it anyway. */ -}}
+{{- /* Variants "mysak" and "cervena" show no logo for now (work in progress). */ -}}
+{{- $logo := cond (in (slice "ohen" "srdcari") $varianta) $n.logo_znak $n.logo -}}
 <footer class="paticka">
   <div class="kontejner paticka__in">
     <div class="paticka__corda">
-      {{ partial "obr.html" (dict "src" $n.logo "alt" "Logo VLK Corda" "sirky" (slice 96 192) "sizes" "96px" "class" "paticka__logo") }}
+      {{- if not (in (slice "mysak" "cervena") $varianta) }}
+      {{ partial "obr.html" (dict "src" $logo "alt" "Logo VLK Corda" "sirky" (slice 96 192) "sizes" "96px" "class" "paticka__logo") }}
+      {{- end }}
       <div>
         <p class="paticka__nazev">{{ $n.nazev }}</p>
         <p>{{ $n.podtitul }}</p>

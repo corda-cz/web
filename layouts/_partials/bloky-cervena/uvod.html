@@ -1,0 +1,31 @@
+{{- /* Variant G – Červená: the whole opening is on white; the title is set in red. */ -}}
+{{- $b := .b -}}
+{{- $r := hugo.Data.rocnik -}}
+<section class="uvod" id="{{ $b.kotva | default "uvod" }}">
+  <div class="uvod__cerv">
+    <div class="kontejner uvod__in">
+      <p class="uvod__typ">{{ $r.typ }}</p>
+      <h1 class="uvod__marka">Corda</h1>
+      <p class="uvod__rok">Rok {{ $r.rok }} | {{ $r.rocnik }}. ročník</p>
+    </div>
+  </div>
+  <div class="uvod__bily">
+    <div class="kontejner uvod__in">
+      <div class="uvod__pas">
+        {{- range $i, $f := first 4 $b.fotky }}
+        <figure class="uvod__foto uvod__foto--{{ add $i 1 }}">
+          {{ partial "obr.html" (dict "src" $f.src "alt" $f.alt "pomer" "1:1" "eager" (eq $i 0) "sirky" (slice 300 500 800) "sizes" "(min-width: 48rem) 22vw, 45vw") }}
+        </figure>
+        {{- end }}
+      </div>
+      <p class="uvod__heslo">{{ $b.nadpis }}</p>
+      <p class="uvod__perex">{{ $b.text }}</p>
+      <div class="uvod__akce">
+        {{ partial "tlacitko-prihlasky.html" (dict "trida" "btn--velke") }}
+        {{- with $b.druhe_tlacitko }}
+        <a class="btn btn--sekundarni btn--velke" href="{{ .odkaz }}">{{ .text }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

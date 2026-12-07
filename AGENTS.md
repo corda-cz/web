@@ -46,7 +46,7 @@ Read this file fully before editing. Keep it up to date when you change how thin
 ```
 hugo.toml                     site config (default variant: params.varianta)
 content/_index.md             homepage = ordered list of blocks (front matter `bloky`)
-content/varianty/*.md         one page per visual variant (A les, B ohen, C mozaika)
+content/varianty/*.md         one page per visual variant (A les, B ohen, C mozaika, D stezka, E srdcari, F mysak, G cervena)
 data/rocnik.yaml              current year: parts, sign-up, conditions, price…
 data/tym.yaml                 team (ordered list; `pribeh` = verbatim story)
 data/nastaveni.yaml           site settings: name, logos, contacts
@@ -57,7 +57,8 @@ layouts/baseof.html           page shell (fonts, CSS, sign-up data attributes, s
 layouts/home.html             homepage → partial bloky.html
 layouts/varianty/*.html       variant pages + overview
 layouts/_partials/bloky.html  renders the block list (see §3)
-layouts/_partials/bloky/*.html one template per block type
+layouts/_partials/bloky/*.html one template per block type (shared by all variants)
+layouts/_partials/bloky-<varianta>/*.html  optional per-variant replacement of a block template
 layouts/_partials/*.html      helpers: obr (images), termin/datum-cas (Czech dates),
                               stav-prihlasovani + skript (sign-up state), hlavicka, paticka,
                               tlacitko-prihlasky, prepinac-variant
@@ -78,6 +79,17 @@ scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
   only holds the heading/anchor.
 - Current block types: `uvod`, `fakta`, `zamereni`, `rocnik`, `prihlaska`, `tym`, `text_foto`,
   `faq` (currently hidden, no questions yet), `spojeni`.
+
+### Variant-specific block markup
+`bloky.html` uses `bloky-<varianta>/<typ>.html` when it exists, otherwise `bloky/<typ>.html`
+(variant B `ohen` replaces `uvod`; variant E `srdcari` replaces `uvod`, `rocnik`; variant G `cervena` replaces `uvod`, `fakta`, `rocnik`, `text_foto` (on red), `spojeni` (on white); variant F `mysak` replaces `uvod`, `fakta`, `rocnik` (reuses E's); variant D `stezka` replaces `uvod`, `zamereni`, `rocnik`, `tym`, `text_foto`). The data and the
+CMS are the same for every variant, so a variant is a pure presentation choice. Use
+`templates.Exists "_partials/…"` (not `partials/…`) for such checks in Hugo ≥ 0.146.
+
+### Anchors and the sticky header
+`html { scroll-padding-top: var(--hlavicka-v) }` (base.css) must equal the sticky header height, so a
+menu click lands flush under it. Variant D sets it to 0 on desktop (side rail, no top bar).
+Change the token when you change the header height.
 
 ### Adding or changing a block type (3 places, keep in sync)
 1. Template `layouts/_partials/bloky/<typ>.html` (use `.b` and `.ton`).
@@ -104,13 +116,39 @@ scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
   header/favicon), `vlk-corda-original.png` (as received). Final logo should be SVG.
 
 ### Team cards
+- Two groups in one list (`data/tym.yaml`): field `skupina` = `tym` (default, section "Kdo stojí za Cordou")
+  or `hoste` (second group, heading from the block field `nadpis_hoste`, "Koho také můžeš potkat") or `historie`
+  (people who appeared at the course in the past; kept in the data, never shown).
+  In the CMS it is a dropdown "Skupina", so moving a person = changing that one option; order inside a
+  group = order in the list. Shared template `layouts/_partials/tym-clen.html`; `bloky-stezka/tym.html`
+  has its own markup but the same grouping.
+- `role` is only for functions (vůdce kurzu, hospodář…); "instruktor"/"elév" are not written. `zamereni` ("oblast") is shown on every card.
+- Guest portraits come from the old WordPress media library (2019–2026 uploads), consent not verified; James has none (only 169 px).
+- Members without `foto` get a placeholder with the first letter of the nickname (new guests have no photos yet).
+- `pribeh` is rendered with `markdownify` (so `~~strike~~` and `*italic*` work; a literal asterisk is written `\*`).
 - Members with `pribeh` are `<button popovertarget>` cards opening a native `popover` dialog
   (no JS); a small "+" badge on the photo is the only hint. Others show `zamereni` instead.
 
 ## 4. Visual variants
 
 - A `les` (cream, green, brick red – closest to SVS and the new logo), B `ohen` (dark brown,
-  ochre, orange), C `mozaika` (white/blue, tilted tiles). Default for the homepage:
+  ochre, orange; headline across the page + row of four organic-shaped photos, terracotta-bar facts, photo-on-top
+  focus cards, team as a roster of rows), C `mozaika` (white/blue, tilted tiles). A and C share one
+  composition and differ in colours/shapes. **D `stezka`** differs in composition: fixed light side rail (logo, menu,
+  sign-up button; top bar on phones), typographic opening + staggered photo strip, focus areas as
+  large photos in a staggered two-column mosaic, dates as stops on a dotted trail, team as a "chronicle"
+  with every description printed in full (no popup). Palette 3, green dominant, ochre colour
+  blocks. Its layouts inside `<main>` use container queries (`container: strana`), because the
+  rail takes viewport width. **E `srdcari`** follows the Instagram visuals of @vlkcorda: brick red
+  `#a3201a` + white only, centred poster-style opening on red, photos in white organic frames,
+  wavy edges around red sections, facts as outlined cards, dates as white cards with a red header band.
+  **F `mysak`** = mix of A and E, following the team's sketch: beige opening (`#f6ebd8`, the light tone of A) in the order
+  small line "Pilotující vůdcovský lesní kurz" / big CORDA / "Rok 2027 | 30. ročník" / 4 photos / claim, then a red facts
+  band, white Co je Corda, beige Termíny, red sign-up, white team, beige Sursum, white contact, red footer. Only white,
+  beige and ONE red (`#a21f16`) as backgrounds; dark red `#732813` for text. No logo for now (header/footer templates skip it
+  for `mysak`; the sketch showed it, so ask before re-enabling), wavy edges between all sections.
+  **G `cervena`** = F with a stricter rule: every photo on white, ONE red (`#a21f16`) as the only background
+  (facts band with gentle asymmetric waves, sign-up, Sursum corda, footer; the opening is all white; the Sursum photo gets a white frame); `#732813` only for text. Default for the homepage:
   `hugo.toml` → `params.varianta`. The owner leans towards **A**, no final decision yet.
 - Tokens (colours, radii, blob shapes) are CSS custom properties at the top of `base.css`;
   variant files override them and add layout tweaks. Team photo shape per card is `--tvar`.
@@ -217,6 +255,9 @@ State on 2026-12-05:
 - [ ] Database backup (Lebeda admin), CI secrets/variables, cutover to `/www` (PLAN §15).
 - [ ] GitHub OAuth for the CMS login button (auth service); later possibly skautIS.
 - [ ] Vendor Sveltia into `static/admin/` instead of loading from unpkg.
+- [ ] Medailonky: `Instruktorské medailonky.md` (repo root, from the team) is the source of the guest stories. Pepe, Venda, Rys
+      differ there from the 2022/2023 texts in `tym.yaml` – not applied yet, ask which version is current. `gen. Blesk` and `Dominik`
+      have no text there (not added). Guests have no photos and no consent check yet.
 - [ ] Team for 2027: confirm members/roles (skautIS 2027 listing differs: no Frantáre, no
       zástupce, Vitouš = stálý instruktor), consent to publication, better photos (Vilda 169 px,
       Pepe/Jirásek < 500 px), stories for members without one (from the team only).

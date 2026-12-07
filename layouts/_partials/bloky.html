@@ -1,4 +1,7 @@
-{{- /* Renders homepage blocks. Backgrounds alternate automatically; a block can force "tmave". */ -}}
+{{- /* Renders homepage blocks. Backgrounds alternate automatically; a block can force "tmave".
+  A variant can replace the markup of any block by providing
+  layouts/_partials/bloky-<varianta>/<typ>.html; otherwise bloky/<typ>.html is used. */ -}}
+{{- $varianta := .Params.varianta | default site.Params.varianta -}}
 {{- $tony := slice "svetle" "tonovane" -}}
 {{- $k := 0 -}}
 {{- range site.Home.Params.bloky -}}
@@ -9,6 +12,9 @@
       {{- $k = add $k 1 -}}
     {{- end -}}
     {{- with .pozadi }}{{ $ton = . }}{{ end -}}
-    {{ partial (printf "bloky/%s.html" .typ) (dict "b" . "ton" $ton) }}
+    {{- $sablona := printf "bloky/%s.html" .typ -}}
+    {{- $vlastni := printf "bloky-%s/%s.html" $varianta .typ -}}
+    {{- if templates.Exists (printf "_partials/%s" $vlastni) }}{{ $sablona = $vlastni }}{{ end -}}
+    {{ partial $sablona (dict "b" . "ton" $ton) }}
   {{- end -}}
 {{- end -}}

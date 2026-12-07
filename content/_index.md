@@ -66,6 +66,7 @@ bloky:
     kotva: tym
     menu: Tým
     nadpis: Kdo stojí za Cordou
+    nadpis_hoste: Koho také můžeš potkat
 
   - typ: text_foto
     nadpis: Sursum corda – vzhůru srdce

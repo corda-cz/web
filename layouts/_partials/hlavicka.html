@@ -1,9 +1,13 @@
 {{- $n := hugo.Data.nastaveni -}}
+{{- /* Variants "mysak" and "cervena" have no logo for now (the logo is still work in progress). */ -}}
+{{- $logo := not (in (slice "mysak" "cervena") (.Params.varianta | default site.Params.varianta)) -}}
 {{- $polozky := where site.Home.Params.bloky "menu" "!=" nil -}}
 <header class="hlavicka">
   <div class="kontejner hlavicka__in">
     <a class="hlavicka__znacka" href="{{ .RelPermalink }}">
+      {{- if $logo }}
       {{ partial "obr.html" (dict "src" $n.logo_znak "alt" "" "sirky" (slice 56 112) "sizes" "56px" "eager" true "class" "hlavicka__logo") }}
+      {{- end }}
       <span class="hlavicka__nazev">{{ $n.nazev }}</span>
     </a>
     {{- $odkazy := slice -}}

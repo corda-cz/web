@@ -82,7 +82,7 @@ singletons:
         widget: object
         fields:
           - { name: vek, label: Věk, hint: 'Např. „17–22 let“.' }
-          - { name: kdo, label: Kdo, hint: 'Např. „jen kluci“.' }
+          - { name: kdo, label: Kdo, hint: 'Např. „jen chlapci“.' }
           - { name: kdo_popis, label: Upřesnění, hint: 'Např. „nekoedukovaný kurz“.' }
       - { name: cena, label: Účastnický poplatek (Kč), widget: number, value_type: int }
       - { name: kapacita, label: Počet míst, widget: number, value_type: int }
@@ -101,7 +101,7 @@ singletons:
       - name: podminky_prijeti
         label: Podmínky přijetí
         widget: list
-        hint: Věk a „jen kluci“ sem nepiš – zobrazují se v rychlých faktech.
+        hint: Věk a „jen chlapci“ sem nepiš – zobrazují se v rychlých faktech.
       - { name: podminky_absolvovani, label: Podmínky absolvování, widget: list }
 
   # ---------------------------------------------------------------- Tým
@@ -114,31 +114,43 @@ singletons:
         label: Členové týmu
         label_singular: Člen týmu
         widget: list
-        summary: '{{prezdivka}} – {{role}}'
+        summary: '{{prezdivka}} ({{skupina}})'
         thumbnail: foto
         collapsed: true
-        hint: Pořadí v seznamu = pořadí na webu. Přetáhni za úchyt.
+        hint: Pořadí v seznamu = pořadí na webu. Přetáhni za úchyt. Do které skupiny člověk patří, určuje políčko „Skupina“.
         fields:
           - { name: prezdivka, label: Přezdívka }
-          - { name: jmeno, label: Jméno a příjmení }
+          - name: skupina
+            label: Skupina
+            widget: select
+            default: tym
+            required: false
+            hint: 'Přesun člověka mezi skupinami = jen změň tuto volbu. „Tým kurzu“ je nahoře, „Hosté“ jsou v druhé skupině „Koho také můžeš potkat“. „Historie“ = kdo se na kurzu v minulosti objevil – na webu se nezobrazí, jen zůstane v seznamu.'
+            options:
+              - { label: Tým kurzu, value: tym }
+              - { label: Hosté – koho také můžeš potkat, value: hoste }
+              - { label: Historie – kdo se na kurzu objevil (na webu se nezobrazí), value: historie }
+          - { name: jmeno, label: Jméno a příjmení, required: false }
           - name: role
             label: Role na kurzu
-            hint: 'Např. „vůdce kurzu“, „instruktor“, „elév“, „hospodář“.'
+            required: false
+            hint: 'Jen funkce, např. „vůdce kurzu“, „hospodář“. „Instruktor“ ani „elév“ se nepíše – nezobrazuje se.'
           - name: foto
             label: Fotka
             widget: image
+            required: false
             media_folder: /assets/media/tym
             public_folder: /media/tym
-            hint: Portrét, ideálně čtvercový a aspoň 800 × 800 px. Obličej uprostřed.
+            hint: Portrét, ideálně čtvercový a aspoň 800 × 800 px. Obličej uprostřed. Bez fotky se zobrazí první písmeno přezdívky.
           - name: zamereni
-            label: Zaměření
+            label: Zaměření / oblast
             required: false
-            hint: Krátce, čím se na kurzu zabývá. Zobrazí se, když není vyplněný medailonek.
+            hint: 'Krátce, čím se na kurzu zabývá (např. „metodika, bezpečnost“). Zobrazí se na kartičce.'
           - name: pribeh
             label: Medailonek
             widget: text
             required: false
-            hint: Vtipný popis, který se otevře po kliknutí na kartičku.
+            hint: 'Vtipný popis, který se otevře po kliknutí na kartičku. Lze použít ~~přeškrtnutí~~ a *kurzívu*.'
           - name: zobrazit
             label: Zobrazit na webu
             widget: boolean
@@ -218,7 +230,13 @@ singletons:
               - *skryt
           - name: tym
             label: Tým (ze sekce Tým)
-            fields: [*kotva, *menu, *nadpis, { name: text, label: Úvodní text, required: false }, *skryt]
+            fields:
+              - *kotva
+              - *menu
+              - *nadpis
+              - { name: text, label: Úvodní text, required: false }
+              - { name: nadpis_hoste, label: Nadpis druhé skupiny, required: false, hint: 'Nadpis nad lidmi, které na kurzu můžeš potkat (např. „Koho také můžeš potkat“).' }
+              - *skryt
           - name: text_foto
             label: Text a fotka
             fields:

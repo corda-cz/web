@@ -64,12 +64,15 @@
   --blob-4: 39% 61% 55% 45% / 61% 39% 61% 39%;
   --zaobleni: 1.75rem;
 
+  /* Height of the sticky header (min-height 4.25rem + 1px border, minus 1px so the target
+     tucks just under it). Anchors then land flush: no sliver of the previous block shows. */
+  --hlavicka-v: 4.25rem;
   --sirka: 74rem;
   --mezera-sekce: clamp(3.5rem, 8vw, 6.5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--hlavicka-v); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--pismo-text);
@@ -302,6 +305,14 @@ button.tym__karta:focus-visible { outline-offset: 6px; }
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 /* Small "+" badge on the photo: the hint that the card opens more. */
+.tym__foto, .pribeh__foto, .clen__foto { container-type: inline-size; }
+.tym__iniciala {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: var(--tvar, var(--blob-1)); background: var(--bg-ton); color: var(--nadpis);
+  font-family: var(--pismo-nadpis); font-size: 45cqi; line-height: 1;
+}
+.pribeh__foto .tym__iniciala { border-radius: 0; }
+.tym__podnadpis { margin: clamp(2.5rem, 6vw, 4rem) 0 1.5rem; font-family: var(--pismo-nadpis); font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 1rem + 1.5vw, 2rem); line-height: 1.1; color: var(--nadpis); }
 .tym__odznak {
   position: absolute; right: 6%; bottom: 6%;
   display: grid; place-items: center;
@@ -338,7 +349,8 @@ button.tym__karta:hover .tym__prezdivka { text-decoration: underline; text-decor
 .pribeh__foto { aspect-ratio: 1; overflow: hidden; border-radius: var(--blob-1); }
 .pribeh__foto img { width: 100%; height: 100%; object-fit: cover; }
 .pribeh__jmeno { font-family: var(--pismo-nadpis); text-transform: uppercase; font-size: 2rem; line-height: 1; color: var(--nadpis); margin: 0 0 0.3rem; }
-.pribeh__role { font-weight: 700; color: var(--text-slaby); margin-bottom: 1rem; }
+.pribeh__role { font-weight: 700; color: var(--text-slaby); margin-bottom: 0.4rem; }
+.pribeh__zamereni { color: var(--text-slaby); font-size: 0.92rem; margin-bottom: 1rem; }
 .pribeh__zavrit {
   position: absolute; top: 0.75rem; right: 0.75rem;
   width: 2.5rem; height: 2.5rem; cursor: pointer;
@@ -392,13 +404,18 @@ button.tym__karta:hover .tym__prezdivka { text-decoration: underline; text-decor
 
 /* ---------- Variant switcher (preview pages only) ---------- */
 .prepinac {
-  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem;
-  padding: 0.35rem; border-radius: 999px;
+  position: fixed; left: 50%; bottom: 0.75rem; transform: translateX(-50%); z-index: 50;
+  display: flex; flex-wrap: nowrap; gap: 0.2rem;
+  max-width: calc(100% - 1rem); overflow-x: auto; scrollbar-width: none;
+  padding: 0.3rem; border-radius: 999px;
   background: #1d1d1b; color: #fff; font: 700 0.85rem/1 system-ui, sans-serif;
 }
-.prepinac a { padding: 0.55rem 0.9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.prepinac::-webkit-scrollbar { display: none; }
+.prepinac a { flex: none; padding: 0.55rem 0.8rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
 .prepinac a[aria-current] { background: #fff; color: #1d1d1b; }
+@media (max-width: 34rem) { .prepinac { font-size: 0.78rem; } .prepinac a { padding: 0.5rem 0.6rem; } }
+/* Keep the last content clear of the preview bar. */
+body:has(.prepinac) .paticka { padding-bottom: 5rem; }
 
 .prehled-variant__seznam { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .prehled-variant__karta { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.5rem; border: 2px solid var(--linka); border-radius: var(--zaobleni); text-decoration: none; }

@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 OUT = ROOT / "nahledy"
-VARIANTY = ["les", "ohen", "mozaika"]
+VARIANTY = ["les", "ohen", "mozaika", "stezka", "srdcari", "mysak", "cervena"]
 VIEWPORTS = {"desktop": (1440, 900), "mobil": (390, 844)}
 HIDE = ".prepinac { display: none !important; }"
 

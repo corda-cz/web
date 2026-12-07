@@ -1,0 +1,45 @@
+{{- /* One team member card (shared by all variants except "stezka").
+  Params: c = member, i = index in data/tym.yaml (keeps popup ids unique).
+  Members with a story ("pribeh") are clickable cards opening a native popover; a small "+" badge
+  on the photo signals it. Members without a photo get a placeholder with their initial. */ -}}
+{{- $c := .c -}}
+{{- $id := printf "pribeh-%d" .i -}}
+{{- $foto := "" -}}
+{{- if $c.foto }}
+  {{- $foto = partial "obr.html" (dict "src" $c.foto "alt" "" "pomer" "1:1" "sirky" (slice 240 480) "sizes" "(min-width: 64rem) 12rem, 45vw") -}}
+{{- else }}
+  {{- $foto = printf `<span class="tym__iniciala" aria-hidden="true">%s</span>` (substr $c.prezdivka 0 1 | upper) | safeHTML -}}
+{{- end }}
+{{- $popis := "" -}}
+{{- with $c.role }}{{ $popis = . }}{{ end -}}
+{{- with $c.jmeno }}{{ if $popis }}{{ $popis = printf "%s · %s" $popis . }}{{ else }}{{ $popis = . }}{{ end }}{{ end -}}
+<li class="tym__clen">
+  {{- if $c.pribeh }}
+  <button class="tym__karta" type="button" popovertarget="{{ $id }}" aria-haspopup="dialog">
+    <span class="tym__foto">{{ $foto }}<span class="tym__odznak" aria-hidden="true"></span></span>
+    <span class="tym__prezdivka">{{ $c.prezdivka }}</span>
+    {{- with $c.role }}<span class="tym__role">{{ . }}</span>{{ end }}
+    {{- with $c.jmeno }}<span class="tym__jmeno">{{ . }}</span>{{ end }}
+    {{- with $c.zamereni }}<span class="tym__zamereni">{{ . }}</span>{{ end }}
+    <span class="visually-hidden">– zobrazit medailonek</span>
+  </button>
+  <div class="pribeh" id="{{ $id }}" popover role="dialog" aria-label="{{ $c.prezdivka }}">
+    <figure class="pribeh__foto">{{ $foto }}</figure>
+    <div>
+      <p class="pribeh__jmeno">{{ $c.prezdivka }}</p>
+      {{- with $popis }}<p class="pribeh__role">{{ . }}</p>{{ end }}
+      {{- with $c.zamereni }}<p class="pribeh__zamereni">{{ . }}</p>{{ end }}
+      <p>{{ $c.pribeh | markdownify }}</p>
+    </div>
+    <button class="pribeh__zavrit" type="button" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Zavřít">×</button>
+  </div>
+  {{- else }}
+  <div class="tym__karta">
+    <span class="tym__foto">{{ $foto }}</span>
+    <span class="tym__prezdivka">{{ $c.prezdivka }}</span>
+    {{- with $c.role }}<span class="tym__role">{{ . }}</span>{{ end }}
+    {{- with $c.jmeno }}<span class="tym__jmeno">{{ . }}</span>{{ end }}
+    {{- with $c.zamereni }}<span class="tym__zamereni">{{ . }}</span>{{ end }}
+  </div>
+  {{- end }}
+</li>

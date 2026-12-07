@@ -1,6 +1,7 @@
-/* Variant B – Oheň: dark "evening by the fire". Deep brown derived from SGM palette 3,
-   ochre headings, orange buttons, full-width photo, big type, round photos. The emphasised
-   section is light (inverted). */
+/* Variant B – Oheň: dark "evening by the fire". Deep brown derived from SGM palette 3, ochre
+   headings, a muted terracotta accent from the same palette (not the bright orange of the skaut
+   logo palette). Photos always in organic shapes (SVS: no sharp rectangles), no gradients,
+   no text over photos. The emphasised section is light (inverted). */
 :root {
   --bg: #2a2216;
   --bg-ton: #362b1c;
@@ -13,48 +14,79 @@
   --text-tma-slaby: #5d4716;
   --nadpis-tma: #732813;
   --linka-tma: rgb(0 0 0 / 0.15);
-  --akcent: #ee8027;
+  --akcent: #d6764e;
   --akcent-text: #1f1a11;
   --akcent-tma: #732813;
   --akcent-tma-text: #fff;
-  --zaobleni: 1.25rem;
+  --zaobleni: 1.5rem;
 }
 
-/* Split hero: text left, photo pair right inside the page grid, warm "fire" glow behind.
-   No text over photos. The logo lives in the header here (red on dark needs an underlay). */
-.uvod {
-  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
-  background:
-    radial-gradient(ellipse 55% 60% at 78% 45%, rgb(238 128 39 / 0.22), transparent 70%),
-    var(--bg);
-}
-.uvod__logo { display: none; }
-.uvod__nadpis { font-size: clamp(2.8rem, 1.6rem + 4.5vw, 5.5rem); }
-.uvod__nadtitul { color: var(--akcent); }
-/* One photo, plain rounded rectangle – same corner radius as every other photo in this variant. */
-.uvod__foto--1 { aspect-ratio: 4 / 3; border-radius: var(--zaobleni); }
-.uvod__foto--1 img { object-position: 60% 50%; }
-@media (min-width: 64rem) {
-  .uvod__in { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 6vw, 6rem); }
-}
-@media (max-width: 40rem) {
-  .uvod__fotky { order: -1; }
-}
-.hlavicka__logo, .paticka__logo { background: #f6ebd8; border-radius: 50%; padding: 0.3rem; }
+/* Opening: headline across the page, then four photos in organic shapes.
+   The logo lives in the header (red on dark needs a light underlay with a clear zone). */
+.uvod { padding-block: clamp(2rem, 6vw, 4.5rem) 0; background: var(--bg); }
+.uvod__horni { display: grid; gap: 1rem 3rem; align-items: end; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+@media (min-width: 64rem) { .uvod__horni { grid-template-columns: 7fr 5fr; } .uvod__nadtitul { grid-column: 1 / -1; } }
+.uvod__nadtitul { color: var(--akcent); margin: 0; }
+.uvod__nadpis { font-size: clamp(2.8rem, 1.2rem + 6vw, 6.25rem); line-height: 0.95; margin: 0; }
+.uvod__perex { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); }
+.uvod__akce { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
+.uvod__pas {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+  width: min(100% - 2 * clamp(1rem, 4vw, 2rem), var(--sirka)); margin-inline: auto; padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+@media (min-width: 48rem) {
+  .uvod__pas { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; align-items: start; padding-bottom: calc(clamp(2rem, 5vw, 3.5rem) + 1.5rem); }
+  .uvod__foto--2, .uvod__foto--4 { transform: translateY(1.5rem); }
+}
+.uvod__foto { display: block !important; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.uvod__foto img { width: 100%; height: 100%; object-fit: cover; }
+.uvod__foto--1 { border-radius: var(--blob-1); }
+.uvod__foto--2 { border-radius: var(--blob-2); }
+.uvod__foto--3 { border-radius: var(--blob-3); }
+.uvod__foto--4 { border-radius: var(--blob-4); }
+
+/* Heart on a cream disc: a fixed square (never squashed by flex), the heart filling about
+   three quarters of it so its upper lobes stay inside the circle. */
+.hlavicka__logo, .paticka__logo {
+  box-sizing: border-box; flex: none; aspect-ratio: 1; object-fit: contain;
+  background: #f6ebd8; border-radius: 50%;
+}
+.hlavicka__logo { width: 3.6rem; height: 3.6rem; padding: 0.5rem; }
+.paticka__logo { width: 5.25rem; height: 5.25rem; padding: 0.75rem; }
 .hlavicka { --hlavicka-bg: #1f1910; }
 
-.fakta strong { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); }
+/* Facts: each with a terracotta bar on the left, big numbers, every value on one line. */
+.fakta { gap: 1.5rem 2rem; }
+.fakta li { container-type: inline-size; padding-left: 1rem; border-left: 4px solid var(--akcent); }
+.fakta strong { white-space: nowrap; font-size: clamp(1rem, 11cqi, 2rem); }
 
-.dlazdice { text-align: center; }
-.dlazdice__foto, .dlazdice__polozka:nth-child(n) .dlazdice__foto { border-radius: 50%; max-width: 15rem; margin-inline: auto; }
+/* Focus areas: four rounded cards, the photo in an organic shape inside, text below. */
+.dlazdice { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.25rem; }
+.dlazdice__polozka { padding: 0.9rem 0.9rem 1.5rem; border-radius: var(--zaobleni); background: var(--bg); }
+.blok[data-ton="svetle"] .dlazdice__polozka { background: var(--bg-ton); }
+.dlazdice__foto { margin: 0 0 1.25rem; }
+.dlazdice h3 { padding-inline: 0.5rem; color: var(--nadpis); }
+.dlazdice p { padding-inline: 0.5rem; margin: 0; }
+@media (max-width: 40rem) { .dlazdice__foto { aspect-ratio: 4 / 3; } }
 
-.tym__clen:nth-child(n) { --tvar: 50%; }
-.tym__foto { max-width: 10.5rem; }
-.tym__foto img { outline: 3px solid var(--nadpis); outline-offset: 5px; }
-.tym__odznak { box-shadow: 0 0 0 3px var(--bg); }
+/* Team: a roster of rows – small organic photo, nickname, role (cards with a story open the popup). */
+.tym { grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
+.tym__clen { text-align: left; }
+.tym__karta {
+  display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1.1rem; align-content: center; align-items: center;
+  height: 100%; padding: 0.9rem; border-radius: var(--zaobleni); text-align: left;
+  background: rgb(255 255 255 / 0.06);
+}
+.tym__karta > span { display: block; }
+.tym__foto { grid-row: 1 / span 4; width: 5.5rem; max-width: none; margin: 0; }
+.tym__prezdivka { font-size: 1.4rem; }
+.tym__jmeno { margin: 0; }
+.tym__odznak { right: -0.4rem; bottom: -0.4rem; width: 1.8rem; height: 1.8rem; box-shadow: 0 0 0 3px var(--bg); }
+.blok[data-ton="tonovane"] .tym__odznak { box-shadow: 0 0 0 3px var(--bg-ton); }
+button.tym__karta:hover { background: rgb(255 255 255 / 0.11); }
 
-.text-foto__foto { border-radius: var(--zaobleni); }
+.text-foto__foto { border-radius: var(--blob-2); }
 .casti__polozka { background: var(--bg-ton); border-color: transparent; }
 .blok[data-ton="tonovane"] .casti__polozka,
 .blok[data-ton="tonovane"] .podminky__sloupec { background: var(--bg); }
