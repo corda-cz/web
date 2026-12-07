@@ -83,6 +83,29 @@ jobs:
           name: public
           path: public/
 
+      # Workaround for "ECONNRESET (data socket)" on the first upload (FTP-Deploy-Action issues #489, #508, #153):
+      # when the server has no sync-state file, the action's failed download of it kills the next command.
+      # A valid state file with an EMPTY file list makes that download succeed, and nothing on the server is
+      # ever deleted by the first run (the action only deletes files that are listed in the state).
+      - name: Seed the sync state on the server (only if missing)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+        run: |
+          set -eu
+          host="${FTP_SERVER#ftp://}"; host="${host#ftps://}"; host="${host%%/*}"
+          url="ftp://${host}${FTP_DIR}.ftp-deploy-sync-state.json"
+          common="--silent --show-error --ssl-reqd --connect-timeout 30 --max-time 120 --user ${FTP_USERNAME}:${FTP_PASSWORD}"
+          if curl $common --head "$url" > /dev/null 2>&1; then
+            echo "Sync state already on the server, nothing to seed."
+          else
+            printf '{"description":"DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment.","version":"1.0.0","generatedTime":%s000,"data":[]}\n' "$(date +%s)" > seed.json
+            curl $common --upload-file seed.json "$url"
+            echo "Seeded an empty sync state."
+          fi
+
       - name: Upload to Lebeda (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
@@ -92,6 +115,7 @@ jobs:
           protocol: ftps
           local-dir: ./public/
           server-dir: ${{ vars.FTP_DIR }}
+          log-level: standard
 
       - name: Check the live site
         run: |
