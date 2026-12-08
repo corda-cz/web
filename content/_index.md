@@ -14,7 +14,7 @@ bloky:
         alt: Účastník leze po žebříku k lanové překážce v lese
       - src: media/foto/diskuse.jpg
         alt: Diskuse v kruhu pod stromem
-      - src: media/foto/prace.jpg
+      - src: /media/foto/prace.webp
         alt: Účastníci společně přerovnávají dřevo
     skryt: false
   - typ: fakta
@@ -87,7 +87,7 @@ bloky:
     fotky:
       - src: /media/mse2.webp
         alt: mše pod širým nebem
-      - src: /media/foto/prace.webp
+      - src: /media/foto/DSCF8590 (1).webp
         alt: Společná práce
       - src: /media/foto/ohen.webp
         alt: U ohně
