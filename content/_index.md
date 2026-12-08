@@ -89,7 +89,7 @@ bloky:
         alt: mše pod širým nebem
       - src: /media/foto/prace.webp
         alt: Společná práce
-      - src: /media/foto/DSCF8592.webp
+      - src: /media/foto/ohen.webp
         alt: U ohně
     skryt: false
     kotva: kontakt
