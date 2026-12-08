@@ -87,7 +87,7 @@ bloky:
     fotky:
       - src: /media/mse2.webp
         alt: mše pod širým nebem
-      - src: /media/foto/DSCF8590 (1).webp
+      - src: /media/foto/srdce.webp
         alt: Společná práce
       - src: /media/foto/ohen.webp
         alt: U ohně
