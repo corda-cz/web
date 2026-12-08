@@ -232,10 +232,13 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
   deployment.md step 4b) hands a **POST to the bare root** to the bridge. **`/www/.htaccess` may already exist**: read and
   merge, never replace; a bad rule is a site-wide 500 (delete the rule over FTP). Later it could live in `static/.htaccess`
   here, but not before it is proven on the server.
-- **Not yet verified on production** (2026-12-08): the bridge is tested with fakes and a browser test of this exact
-  Sveltia version, never against real skautIS, GitHub or Lebeda. Until the runbook (`docs/first-production-login.md`
-  of the bridge) has been completed, **do not merge changes to `static/admin/` to `main` without a way back**: the
-  way back is reverting the commit (the old "sign in with a personal access token" works only without `auth_type`).
+- **Live since 2026-12-08:** `/admin/` signs in with skautIS through the bridge (repo `corda-cz/skautis-sveltia-bridge`,
+  running in `/www/auth/` on Lebeda; its `docs/recovery.md` says what to do when something fails). Verified end to end:
+  real login, a real save by the GitHub App (commit `0b6f174`, verified, `Co-authored-by` the person) and the deploy.
+  Editors are the skautIS person IDs in `editors` of the **server's** `/www/auth/app/config/config.php` (not in this repo;
+  to add one: the person signs in once, sends the ID shown on the refusal page, the maintainer adds it). Saves are commits
+  by the app `corda-skautis-bridge[bot]`; editors can change any file except `.github/workflows` (no path rules possible on
+  a public free-plan repo). Do not merge changes to `static/admin/` without a way back: reverting restores the token login.
 - **The GitHub Pages preview editor** (`https://corda-cz.github.io/web/admin/`) no longer signs in: the bridge only
   accepts the `corda.skauting.cz` origin. Use the live `/admin/`.
 - **Token fallback:** delete the `auth_type`/`base_url` lines of `config.yml` (and the two `skautis-login.*` lines of
@@ -345,7 +348,7 @@ State on 2026-12-07 – **cutover done**:
 - [x] Cutover to `/www`, WordPress moved to `/www/wordpress-old/` (2026-12-07); CI secrets set (environment `github-pages`).
 - [ ] Database backup (optional, Lebeda admin → Zálohy; only needed to revive WordPress), HTTPS redirect, delete `/www/novy/`.
 - [x] CI → FTP upload works (sync-state seed, 2026-12-07); `DEPLOY_ENABLED` is `true`.
-- [ ] CMS login for people without GitHub accounts: the skautIS bridge is built and tested offline; **go live by following its `docs/first-production-login.md`** (stages 1–2 need no change here; stage 3 merges the `skautis-login` branch). Needs: PHP check on Lebeda, the root `.htaccess` rule (bridge `docs/deployment.md` step 4b), the user's real App ID in the server `config.php`. (GitHub App and ruleset are done.)
+- [x] CMS login for people without GitHub accounts: live 2026-12-08 (see §6). Open: add the other editors' skautIS IDs; watch a session refresh after the first hour.
 - [x] Vendor Sveltia into `static/admin/` (`scripts/vendor-sveltia.sh`, branch `skautis-login`).
 - [ ] Medailonky: `Instruktorské medailonky.md` (repo root, from the team) is the source of the guest stories. Pepe, Venda, Rys
       differ there from the 2022/2023 texts in `tym.yaml` – not applied yet, ask which version is current. `gen. Blesk` and `Dominik`
