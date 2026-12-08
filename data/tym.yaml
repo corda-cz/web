@@ -39,14 +39,6 @@ clenove:
     zamereni: tajemník, prevence a krize
     pribeh: Pražský hobit z obřího střediska, tělem i duší opravdový Smíšek, ranhojič, nejdřív se na vás usměje a pak vás vyfotí. Snaží se poznávat stromy a zeleň a být jejich ambasadorem mezi lidmi. Odborový předák z JUNshopu, cimrmanolog a bývalý šampion ve famfrpálu. Milovník všeho, co jezdí po kolejích, tvůrce corďáckých sociálních sítí, herní mág. Rád označí dlouhou túru po vrškách hor za malou procházku. Rád si hoví na chalupě v Brandejse nebo vášnivě sleduje fotbal, když hrají sešívaní.
     zobrazit: true
-  - prezdivka: Rys
-    skupina: hoste
-    jmeno: ''
-    role: ''
-    foto: media/tym/rys.jpg
-    zamereni: hospodář
-    pribeh: Chotěbořský gentleman. Znalec diplomacie, politiky a tajů časů minulých. Precizní tvůrce precizních materiálů. Synovec Balúa. Aktivní činovník, účastník Jamboree, člen řady organizačních týmů velkých skautských akcí a náčelnictva. Projektový manažer, střední záložník a chytač nápadů.
-    zobrazit: true
   - prezdivka: Vitouš
     skupina: tym
     jmeno: Vojtěch Baláš
@@ -95,13 +87,29 @@ clenove:
     zamereni: vedení družiny, skautská praxe
     pribeh: Je to střelec. Zbraně z jeho dílny, to jsou hotové zázraky. Obávaný a nečekaný. Umí zacílit šíp, vrhací nůž i perfektní vlčácký program. Kdo chce zažít potupu, vyzve ho na páku, kdo újmu na zdraví, vyzve ho k boji muže proti muži. Mnoho lidí se již spálilo při snaze ho přemoci. A víš jak…Očekávej ho na úsvitu pátého dne, za úsvitu, se dívej na východ.
     zobrazit: true
-  - prezdivka: Vašek
-    skupina: hoste
+  - prezdivka: Blesk
+    skupina: tym
     jmeno: ''
     role: ''
-    foto: media/tym/vasek.jpg
-    zamereni: rovering
-    pribeh: Dentista kurzu, organizátor skautských závodů, pokračovatel skautského rodu a Mikiho krajan. Cílevědomý dříč. Má velký rozhled a tah na branku. Na kurzu tě zasvětí do čarokrásného roverského dobrodružství, katapultuje mezi budoucí elitu národa a jako osobní kouč tě naučí, jak porazit depresi, vyhrát ve Sportce, nebo se dvořit krásné dámě.
+    foto: /media/tym/blesk.webp
+    zamereni: ''
+    pribeh: ''
+    zobrazit: true
+  - prezdivka: Šerpa
+    skupina: historie
+    jmeno: ''
+    role: ''
+    foto: ''
+    zamereni: ''
+    pribeh: ''
+    zobrazit: true
+  - prezdivka: Krkovička
+    skupina: historie
+    jmeno: ''
+    role: ''
+    foto: ''
+    zamereni: ''
+    pribeh: ''
     zobrazit: true
   - prezdivka: Miki
     skupina: hoste
@@ -110,6 +118,46 @@ clenove:
     foto: media/tym/miki.jpg
     zamereni: bratr zakladatel, výborný šéfkuchař
     pribeh: Po kuchařině si uvědomil, že bez titulu by to na tajemníka a vůdce Cordy dotáhl až za dlouho, a proto hopem vystudoval několik vysokých škol, prozatím ze zastavil na titulu doktora přírodních věd. Dokáže skloubit přípravu svíčkové pro 70 lidí s přednáškou o latentních makroekonomických souvislostech regionálního rozvoje a grantové politiky EU. Nerezový král, budoucí prezident ČR. Má mnohaleté zkušenosti s vedením koedukovaného oddílu, střediska, kraje a několika menších měst. A také ví, jak se za svobodna jmenovala sousedka prababičky Svojsíkova učitele tělocviku.
+    zobrazit: true
+  - prezdivka: Kim
+    skupina: hoste
+    jmeno: ''
+    role: ''
+    foto: media/tym/kim.jpg
+    zamereni: kněz
+    pribeh: Rodem horal z drsných Krkonoš, povoláním probošt v krásné Litomyšli, majitel páru zručných rukou, jež vykouzlí z kůže cokoliv chceš a na opravu polámaného sporáku mu stačí dřívko. Pečuje o své farníky se stejnou pečlivostí jako o svou zahrádku.
+    zobrazit: true
+  - prezdivka: Ježek
+    skupina: hoste
+    jmeno: ''
+    role: ''
+    foto: media/tym/jezek.jpg
+    zamereni: exvůdce kurzu, lana
+    pribeh: Hrdý Hanák z Olomouce, ochránce Komenského odkazu, účastník několika expedic, expert na skautskou praxi, muž z hor, lovec mamutů, ani jako Škarohlíd na svět škaredě nehledí, nikdy neodložil své ideály. Zakladatel funraisingu na Cordě. Při přípravě programu uplatňuje heslo objektivní nebezpečí minimální, subjektivní maximální..
+    zobrazit: true
+  - prezdivka: Mýval
+    skupina: hoste
+    jmeno: ''
+    role: ''
+    foto: media/tym/myval.jpg
+    zamereni: výborný šéfkuchař
+    pribeh: Polyhistor Cordy. Muž z hlavního stanu, tichá síla, šedá eminence. Odborník na skautskou formaci, reformaci a deformaci. Varhaník, malíř, kancléř, lékař, mudrc, pozorovatel dění vnitřního i vnějšího. Není z Prahy. Systematik, poctivý dříč, náhončí lenochodů. Má bohaté zkušenosti s vedením oddílu a také s výchovou kvalitních nástupců a nástupkyň, a taky s chovem pštrosů.
+    zobrazit: true
+  - prezdivka: Rys
+    skupina: hoste
+    jmeno: ''
+    role: ''
+    foto: media/tym/rys.jpg
+    zamereni: hospodář
+    pribeh: Chotěbořský gentleman. Znalec diplomacie, politiky a tajů časů minulých. Precizní tvůrce precizních materiálů. Synovec Balúa. Aktivní činovník, účastník Jamboree, člen řady organizačních týmů velkých skautských akcí a náčelnictva. Projektový manažer, střední záložník a chytač nápadů.
+    zobrazit: true
+  - prezdivka: Vašek
+    skupina: hoste
+    jmeno: ''
+    role: ''
+    foto: media/tym/vasek.jpg
+    zamereni: rovering
+    pribeh: Dentista kurzu, organizátor skautských závodů, pokračovatel skautského rodu a Mikiho krajan. Cílevědomý dříč. Má velký rozhled a tah na branku. Na kurzu tě zasvětí do čarokrásného roverského dobrodružství, katapultuje mezi budoucí elitu národa a jako osobní kouč tě naučí, jak porazit depresi, vyhrát ve Sportce, nebo se dvořit krásné dámě.
     zobrazit: true
   - prezdivka: Jiří
     skupina: hoste
@@ -127,21 +175,13 @@ clenove:
     zamereni: skauting
     pribeh: Hraničář, uprchlík, squatter, filosof, horal, hecař, znalec poměrů, čaje, i nebezpečných krajů. Bohém. Bojovník za spravedlnost, vzdělanec, milovník rodného Holešova. Skoro nic nevlastní a přece mu patří vše. Řidič svého osudu v rukou Božích.Produkt konzervativních proudů. Příběhy z uprchlických táborů prokládá vyprávěním ze slunné Francie i rozhovory s drogovými bossy. Miluje svůj cestovní pas a svobodnou mysl. V mžiku je schopen vyměnit spánek za dobrodružnou akci v horách. Žádná cesta není dost dlouhá, žádné nebezpečí příliš nebezpečné. Absolvent Mezinárodních rozvojových studií v Olomouci, pracující pro neziskové organizace především v uprchlických táborech na Balkáně. Na kurzu ho nejčastěji potkáte hovořícího o myšlenkových základech skautingu, nebo v kuchyni s šálkem dobrého čaje.
     zobrazit: true
-  - prezdivka: Kim
+  - prezdivka: Zaf
     skupina: hoste
     jmeno: ''
     role: ''
-    foto: media/tym/kim.jpg
-    zamereni: kněz
-    pribeh: Rodem horal z drsných Krkonoš, povoláním probošt v krásné Litomyšli, majitel páru zručných rukou, jež vykouzlí z kůže cokoliv chceš a na opravu polámaného sporáku mu stačí dřívko. Pečuje o své farníky se stejnou pečlivostí jako o svou zahrádku.
-    zobrazit: true
-  - prezdivka: Ježek
-    skupina: hoste
-    jmeno: ''
-    role: ''
-    foto: media/tym/jezek.jpg
-    zamereni: exvůdce kurzu, lana
-    pribeh: Hrdý Hanák z Olomouce, ochránce Komenského odkazu, účastník několika expedic, expert na skautskou praxi, muž z hor, lovec mamutů, ani jako Škarohlíd na svět škaredě nehledí, nikdy neodložil své ideály. Zakladatel funraisingu na Cordě. Při přípravě programu uplatňuje heslo objektivní nebezpečí minimální, subjektivní maximální..
+    foto: /media/tym/DSCF8533.webp
+    zamereni: ''
+    pribeh: ''
     zobrazit: true
   - prezdivka: James
     skupina: hoste
@@ -174,44 +214,4 @@ clenove:
     foto: media/tym/puding.jpg
     zamereni: ''
     pribeh: Bratr Kondice, Svojsíkův ideál, žádný béčko, sporťák, strojař, světoběžník, myslitel, klidná síla, autorita, rover tělem i duší,  zdolavatel výzev i studijních vzdáleností. Řidič formule.
-    zobrazit: true
-  - prezdivka: Mýval
-    skupina: hoste
-    jmeno: ''
-    role: ''
-    foto: media/tym/myval.jpg
-    zamereni: výborný šéfkuchař
-    pribeh: Polyhistor Cordy. Muž z hlavního stanu, tichá síla, šedá eminence. Odborník na skautskou formaci, reformaci a deformaci. Varhaník, malíř, kancléř, lékař, mudrc, pozorovatel dění vnitřního i vnějšího. Není z Prahy. Systematik, poctivý dříč, náhončí lenochodů. Má bohaté zkušenosti s vedením oddílu a také s výchovou kvalitních nástupců a nástupkyň, a taky s chovem pštrosů.
-    zobrazit: true
-  - prezdivka: Blesk
-    skupina: tym
-    jmeno: ''
-    role: ''
-    foto: /media/tym/blesk.webp
-    zamereni: ''
-    pribeh: ''
-    zobrazit: true
-  - prezdivka: Šerpa
-    skupina: historie
-    jmeno: ''
-    role: ''
-    foto: ''
-    zamereni: ''
-    pribeh: ''
-    zobrazit: true
-  - prezdivka: Krkovička
-    skupina: historie
-    jmeno: ''
-    role: ''
-    foto: ''
-    zamereni: ''
-    pribeh: ''
-    zobrazit: true
-  - prezdivka: Zaf
-    skupina: hoste
-    jmeno: ''
-    role: ''
-    foto: /media/tym/DSCF8533.webp
-    zamereni: ''
-    pribeh: ''
     zobrazit: true
