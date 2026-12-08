@@ -14,7 +14,7 @@ For how the code works and current TODOs see `AGENTS.md`; this file keeps the pl
 - **Team**: two groups (`tym`, `hoste` = "Koho také můžeš potkat", plus the hidden `historie`) via the dropdown
   "Skupina"; guest medallions from `Instruktorské medailonky.md`.
 - **Repo is public** (the "private repo" recommendation in §2 was not followed).
-- **CMS login**: token only for now; options for editors without GitHub accounts are in `AGENTS.md` §6.
+- **CMS login**: skautIS through a PHP bridge (separate repository `skautis-sveltia-bridge`; built 2026-12-08, not yet live: see `AGENTS.md` §6). The design in §10.2 below is superseded: the bridge no longer proxies GitHub, it hands the CMS a GitHub App token.
 
 ## 0. Decisions after review (2026-12-03)
 
@@ -332,6 +332,11 @@ The maintainer signs in to Sveltia with a fine-grained GitHub personal access to
 (Sveltia's "Sign in with token"). No extra infrastructure.
 
 ### 10.2 Phase B: skautIS bridge (phase 5)
+
+> **Superseded (2026-12-08).** The bridge was built as a separate repository, `skautis-sveltia-bridge`, with a
+> different design than the proxy described below: it implements the sign-in part of Sveltia's *Additions* protocol
+> (`auth_type: additions`), so no GitHub traffic passes through Lebeda and it uses no `skaut/Skautis` library. Why:
+> its `docs/decisions/0001-speak-the-additions-protocol.md`. The text below is kept as history.
 
 A small PHP application in `/www/auth/` using the official `skaut/Skautis` library
 (BSD-3, needs PHP 8.4+ with the SOAP extension; Lebeda offers PHP 8.4/8.5).

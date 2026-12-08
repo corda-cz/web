@@ -69,7 +69,7 @@ layouts/_partials/bloky-cervena/*.html  replacements of block templates for the 
 layouts/_partials/*.html      helpers: obr (images), termin/datum-cas (Czech dates),
                               stav-prihlasovani + skript (sign-up state), hlavicka, paticka,
                               tlacitko-prihlasky
-static/admin/                 Sveltia CMS (index.html + config.yml)
+static/admin/                 Sveltia CMS: index.html, config.yml, vendored bundle (scripts/vendor-sveltia.sh), skautis-login.*
 .github/workflows/web.yml     build + Pages + FTP
 scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
 ```
@@ -187,8 +187,19 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
 
 ## 6. CMS (Sveltia)
 
-- `static/admin/index.html` loads `@sveltia/cms@5.3.0` from unpkg (TODO: vendor the file).
-- `static/admin/config.yml`: backend `github`, repo `corda-cz/web`, branch `main`; singletons
+- `static/admin/index.html` loads the **vendored** `static/admin/sveltia-cms.js` (+ `chunks/`, 3.3 MB, from
+  `scripts/vendor-sveltia.sh`: pinned version, sha512-checked, no source maps). The admin page holds a GitHub write
+  token once someone is signed in, so it must not run a script from a CDN. Two small cosmetic files from the bridge
+  repository sit next to it: `skautis-login.css`/`.js` (one skautIS button, no password form, hidden panels the login
+  service does not provide; see the bridge's `docs/admin-ui.md`). They are copies: update them from the bridge repo.
+  **Not everything is vendored:** Sveltia lazy-loads some JavaScript modules from unpkg at runtime, with exact
+  versions in the URL (observed 2026-12-08: `@sindresorhus/transliterate`, because `slug.clean_accents` is on; the
+  WebP/image encoders on upload, `dayjs` locales, `immutable`, …), plus locale files and fonts from unpkg/jsDelivr.
+  Those scripts run on the admin page and could read the GitHub token, so a compromise of npm/unpkg is still a
+  (low-probability) path to write access. Accepted for now; the real mitigation is the GitHub ruleset below. A
+  stricter option would be a `Content-Security-Policy` that allows scripts only from `'self'` and `unpkg.com`.
+- `static/admin/config.yml`: backend `github`, repo `corda-cz/web`, branch `main`, `auth_type: additions`,
+  `base_url: https://corda.skauting.cz/auth`; singletons
   ordered by task (Ročník a přihlašování, Tým, Úvodní stránka, Nastavení webu); Czech labels and
   hints; uploads go to `assets/media/…`, resized in the browser to WebP ≤ 2400 px.
 - UI language follows the browser (Czech browser → Czech UI); it can't be forced in config.
@@ -196,26 +207,34 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
   headless browser and check the console for configuration warnings (an unquoted `:` inside a
   hint once broke the YAML). Snippet: see `scripts/nahledy.py` for the server setup, then
   `page.goto(".../admin/index.html")` and collect `console` messages of type warning/error.
-- **Login today: personal access token only.** On the login screen use "Přihlásit se pomocí přístupového tokenu".
-  The "Sign in with GitHub" button answers *Not Found* from `api.netlify.com`: without `base_url` Sveltia falls
-  back to Netlify's OAuth proxy, which only knows Netlify sites. It needs an auth service we don't have (below).
-- **Creating the token** (fine-grained, https://github.com/settings/personal-access-tokens/new): Resource owner
-  **`corda-cz`** (not the personal account – the usual mistake), only repository `web`, permission **Contents: Read
-  and write** (nothing else; Metadata read is automatic), short expiry when lending it. Revoke it afterwards on the
-  same page. The login itself and the "Skupina" dropdown were **not tested end to end** by an agent (the config
-  loads without warnings in a headless browser).
-- **Consequences of sharing a token:** every edit is committed under the token owner's name; it covers the whole repo
-  (templates and CSS too, but not workflow files); a save goes live on `corda.skauting.cz` within ~3 minutes.
-  Never put a token in the repo or in chat.
-- **Options for editors without GitHub accounts** (researched 2026-12-07, none set up yet):
-  1. *Sveltia CMS Additions* – free, username/password, roles, ~30 min setup, but needs a **Cloudflare** account (Worker)
-     and a GitHub App on `corda-cz/web`; config: `auth_type: additions` + `base_url`. Docs: sveltiacms.app/en/docs/additions/setup.
-     Sveltia's own authenticator is also a Cloudflare Worker (and needs GitHub accounts).
-  2. *skautIS bridge in PHP on Lebeda* (PLAN §10, the no-Cloudflare route): estimate 3–5 days after a 1-day spike
-     (proving Sveltia works through a proxied GitHub API), plus a skautIS App ID approved via `ws.skautis.cz`, plus
-     checking that Lebeda's PHP has SOAP and can reach GitHub. Unverified estimate.
-  3. Invite people as collaborators (Write) with their own GitHub account and token.
-- The CMS is pinned to 5.3.0 (5.6.6 existed on 2026-12-07; not upgraded).
+- **Login: skautIS, through the bridge.** Editors click **Přihlásit se přes skautIS**; no GitHub account is needed.
+  The bridge is a separate repository, **`skautis-sveltia-bridge`** (https://github.com/lachmanfrantisek/skautis-sveltia-bridge,
+  PHP, deployed by hand to `/www/auth/` on Lebeda; the Hugo deploy never touches that folder). It speaks the
+  sign-in part of Sveltia's *Additions* protocol (`auth_type: additions`), so Sveltia is unmodified. After a skautIS
+  login it hands the CMS a **GitHub App installation token** (repository `corda-cz/web` only, *Contents* permission only), and the CMS then reads and
+  saves to GitHub directly. Each commit is made by the app and credits the person with `Co-authored-by`.
+- **Who may edit** is an allowlist of skautIS person IDs (`editors` in the bridge's `config.php` on the server, with a
+  role `editor` or `viewer`), not a list in this repository. To add someone: have them try to sign in once; the page
+  they get shows their skautIS ID; add it to `config.php` and upload the file. Read the bridge's `docs/` before changing
+  anything there (`docs/deployment.md`, `docs/first-production-login.md`, `docs/security.md`).
+- **Consequences to know:** an editor's browser holds a token that can write to the **whole** repository for up to an
+  hour; the bridge cannot restrict paths. Protect `.github/**`, `static/admin/**` and `layouts/**` (and `main` against
+  force-push/deletion) with a **GitHub ruleset**; the app must not be on its bypass list. Every save still goes live in
+  ~3 minutes with no review. There are no entry locks (hidden warning) and no comments (hidden panel).
+- **Not yet verified on production** (2026-12-08): the bridge is tested with fakes and a browser test of this exact
+  Sveltia version, never against real skautIS, GitHub or Lebeda. Until the runbook (`docs/first-production-login.md`
+  of the bridge) has been completed, **do not merge changes to `static/admin/` to `main` without a way back**: the
+  way back is reverting the commit (the old "sign in with a personal access token" works only without `auth_type`).
+- **The GitHub Pages preview editor** (`https://corda-cz.github.io/web/admin/`) no longer signs in: the bridge only
+  accepts the `corda.skauting.cz` origin. Use the live `/admin/`.
+- **Token fallback:** delete the `auth_type`/`base_url` lines of `config.yml` (and the two `skautis-login.*` lines of
+  `index.html` are harmless) to get the personal-access-token login back; create the token as before (fine-grained,
+  resource owner **`corda-cz`**, only repository `web`, permission **Contents: Read and write**, short expiry,
+  revoke afterwards). Never put a token in the repo or in chat.
+- **Alternative that needs no code of ours:** *Sveltia CMS Additions* (Cloudflare Worker, username/password, no skautIS)
+  if the bridge ever has to be dropped.
+- The CMS is pinned to 5.3.0 (5.6.7 existed on 2026-12-08; not upgraded). **To upgrade:** change the version in the
+  bridge repository's `tests/e2e/run.py`, run its browser test, then change `scripts/vendor-sveltia.sh` here, run it, commit.
 - Conflicts: Sveltia re-checks the branch when an entry is opened, every minute and on save,
   warns when someone else changed the file, and GitHub rejects a commit if `main` moved. Unit of
   conflict = whole file (e.g. the whole team in `data/tym.yaml` – accepted by the owner).
@@ -315,8 +334,8 @@ State on 2026-12-07 – **cutover done**:
 - [x] Cutover to `/www`, WordPress moved to `/www/wordpress-old/` (2026-12-07); CI secrets set (environment `github-pages`).
 - [ ] Database backup (optional, Lebeda admin → Zálohy; only needed to revive WordPress), HTTPS redirect, delete `/www/novy/`.
 - [x] CI → FTP upload works (sync-state seed, 2026-12-07); `DEPLOY_ENABLED` is `true`.
-- [ ] CMS login for people without GitHub accounts: Cloudflare Additions *or* the skautIS bridge (see §6). Until then a short-lived token is lent by the owner.
-- [ ] Vendor Sveltia into `static/admin/` instead of loading from unpkg.
+- [ ] CMS login for people without GitHub accounts: the skautIS bridge is built and tested offline; **go live by following its `docs/first-production-login.md`** (stages 1–2 need no change here; stage 3 merges the `skautis-login` branch). Needs: GitHub App + ruleset, App ID allowed for the new return URL, PHP check on Lebeda.
+- [x] Vendor Sveltia into `static/admin/` (`scripts/vendor-sveltia.sh`, branch `skautis-login`).
 - [ ] Medailonky: `Instruktorské medailonky.md` (repo root, from the team) is the source of the guest stories. Pepe, Venda, Rys
       differ there from the 2022/2023 texts in `tym.yaml` – not applied yet, ask which version is current. `gen. Blesk` and `Dominik`
       have no text there (kept as `skupina: historie`). Guest portraits are from the old media library; no consent check.
@@ -329,5 +348,5 @@ State on 2026-12-07 – **cutover done**:
 - [ ] Organisation safety: second owner of `corda-cz`, require 2FA.
 - [ ] skautIS 2027 listing still links the gallery to the old `@clkcorda` Instagram (fix in skautIS).
 - [ ] Editor guide in Czech (`docs/navod-pro-editory.md`), PLAN §14 usability test.
-- [ ] Test the CMS end to end with a real token (login, move a person between groups, upload a photo) and watch the deploy.
+- [ ] Test the CMS end to end after the skautIS login is live (login, move a person between groups, upload a photo) and watch the deploy.
 - [ ] Optional later: Instagram feed (build-time, see `research/instagram.md`), Historie page.

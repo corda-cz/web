@@ -10,11 +10,11 @@ Website of VLK Corda (corda.skauting.cz): [Hugo](https://gohugo.io/) static site
 
 ## Editing content
 
-Open the editor, choose **Přihlásit se pomocí přístupového tokenu** (not the GitHub button – it ends with
-"Not Found") and paste a GitHub fine-grained token: resource owner **`corda-cz`**, repository `web`, permission
-*Contents: Read and write*, created at https://github.com/settings/personal-access-tokens/new. Each save is a
-commit to `main`; **the live site updates in about 3 minutes, without review**, and edits are credited to the
-token's owner. Details and options for people without GitHub accounts: `AGENTS.md` §6.
+Open https://corda.skauting.cz/admin/ and choose **Přihlásit se přes skautIS**. No GitHub account is needed, but
+your skautIS account has to be on the list of editors: if you get a page with your skautIS ID, send it to the
+maintainer. Each save is a commit to `main`; **the live site updates in about 3 minutes, without review**, and the
+commit credits you by name (the history is public). How the login works, and how to add people:
+`AGENTS.md` §6 and the `skautis-sveltia-bridge` repository.
 
 | What | Where in the editor | File |
 |---|---|---|
