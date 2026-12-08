@@ -68,7 +68,7 @@ bloky:
     skryt: false
     kotva: ''
     menu: ''
-    foto: media/foto/bohosluzba.jpg
+    foto: /media/mse1.webp
     alt: Účastníci v krojích při bohoslužbě pod širým nebem
     strana: vlevo
   - typ: faq
