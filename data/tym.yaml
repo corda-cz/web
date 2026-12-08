@@ -2,9 +2,9 @@ clenove:
   - prezdivka: Kubík
     skupina: tym
     jmeno: Jakub Regner
-    role: vůdce kurzu
+    role: ''
     foto: media/tym/kubik.jpg
-    zamereni: metodika, osobnost čekatele, hry, červená nit kurzu
+    zamereni: vůdce kurzu, metodika, osobnost čekatele
     pribeh: Červenokostelecká kvalita, která se vždy vyskytuje v okolí červenokostelecké legendy. Smíšek, druhý Mendělejev, akční, reakční, výbušný a nebezpěčný, laborant i kolaborant. Hvězda na stejdži, majitel basových rytmů, několika zjevených pravd, i Ježkovy největší obavy. Rozený bavič. Aspiruje na doktorát v oblasti chemie, rád si skočí na JUMP, zahrát s kapelou, zameditovat, obnovit jak duchovně, tak fyzicky. Podržtaška, která vždy s radostí podpoří svůj domovský oddíl (a Pepeho). Na kurzu prosazuje růžovou barvu, naštěstí zatím neúspěšně. Kubík nechybí při žádné zábavě a nepleše a potkáte ho na roverských a metodických programech.
     zobrazit: true
   - prezdivka: Vilda
@@ -12,7 +12,7 @@ clenove:
     jmeno: Jan Baláš
     role: ''
     foto: media/tym/vilda.jpg
-    zamereni: metodika, bezpečnost, hospodaření, myšlenkové základy skautingu
+    zamereni: metodika, hospodaření, myšlenkové základy skautingu
     pribeh: Mistr z Mistrovic. Mistr přes ruční práce, štípání, řezání, drcení a škrcení. Sportovec na olympiádě, voják, velitel, krizový manažer, přítel filosofů, vítaný komparzista dramaturgie kurzu, herní stratég, drakobijec, defender, postrach teoretiků a záchrana Sudet. Svůj život zasvětil bitvám. Umí velet vojsku, odzbrojit svého protivníka, útočníka na trávníku, i nejvyšší šajby v Junáku. Nebojí se ničeho. S prstem v nose navrhne výrobní linku na salámy, stejně jako odvede program pro světlušky. Po večerech vypráví matematické pohádky a ze spaní integruje. Umí slavit vítězství, vyrobit kroužkovku, hecovat a má velkou výdrž. Na hrotu při těžbě v dolu zahanbí i zkušené horníky. Okresní přeborník. Nestárne…
     zobrazit: true
   - prezdivka: Pepe
@@ -28,23 +28,23 @@ clenove:
     jmeno: František Lachman
     role: ''
     foto: media/tym/frantare.jpg
-    zamereni: pedagogika, vedení oddílu, metodika, lanové překážky
+    zamereni: pedagogika, vedení oddílu, metodika
     pribeh: Rudý gentleman z Olomouce. IT specialista. Tamtamuje, scriptuje, teepeeuje, hackuje, skalpuje v neuvěřitelném sledu. Ve světě bledých tváří denně odkládá svůj tomahawk, aby bojoval s klávesnicí proti nedozírné přesile jedniček a nul. Čistá duše a jasná mysl. Následovník Vinnetouův. Šlachovité paže mu zdobí jizvy z vlčáckých soubojů. Nezasvěcený nepozná jestli právě rozdělává oheň třením dřev nebo pořádá nadnárodní hackathon. S oblibou relaxuje alespoň 45 stop nad zemí, kde ho ve spleti lan od náruče Manitouovy často dělí jen 10,5 mm.
     zobrazit: true
   - prezdivka: Myšák
     skupina: tym
     jmeno: Jan Stárek
-    role: tajemník a zdravotník
+    role: ''
     foto: media/tym/mysak.jpg
-    zamereni: komunikace s účastníky, PR, hry
+    zamereni: tajemník, prevence a krize
     pribeh: Pražský hobit z obřího střediska, tělem i duší opravdový Smíšek, ranhojič, nejdřív se na vás usměje a pak vás vyfotí. Ambasador stromů a zeleně, odborový předák z JUNshopu, cimrmanolog a bývalý šampion ve famfrpálu. Milovník všeho, co jezdí po kolejích, tvůrce corďáckých sociálních sítí, herní mág. Rád si hoví na chalupě v Brandejse nebo vášnivě sleduje fotbal, když hrají sešívaní.
     zobrazit: true
   - prezdivka: Rys
-    skupina: tym
+    skupina: hoste
     jmeno: Jakub Hájek
-    role: hospodář
+    role: ''
     foto: media/tym/rys.jpg
-    zamereni: ''
+    zamereni: hospodář
     pribeh: Chotěbořský gentleman. Znalec diplomacie, politiky a tajů časů minulých. Precizní tvůrce precizních materiálů. Synovec Balúa. Aktivní činovník, účastník Jamboree, člen řady organizačních týmů velkých skautských akcí (z poslední doby například Intercamp a Mikulášský víkend). Projektový manažer, střední záložník a chytač nápadů.
     zobrazit: true
   - prezdivka: Vitouš
@@ -52,7 +52,7 @@ clenove:
     jmeno: Vojtěch Baláš
     role: ''
     foto: media/tym/vitous.jpg
-    zamereni: vedení, zážitkové programy, sporty
+    zamereni: vedení
     pribeh: Další Mistr z Mistrovic, hravý jako vlče a svobodomyslný jako správný rover, strůjce nelehkých výzev, znalec práva a vykonavatel spravedlnosti, žádný párátko, dobrosrdečný chlap, překypuje důvtipem a ochotou, zdolal množství hor a skal a procestoval stopem půl Evropy, studnice mouder, následovatel nejednoho Ježka, energický vůdce a ekonom jen tak mimochodem, veselou mysl udržuje přes všechny nesnáze, spolubratr do nepohody, zažene jakoukoliv nudu (a u toho vás porazí v Buláncích nebo vám napadne vesnici v Divokých kmenech). Na první pohled možná vypadá jako surfař, který zabloudil z pláže, ale když promluví, poznáte, že je to pravý intelektuál.
     zobrazit: true
   - prezdivka: Jirásek
@@ -60,7 +60,7 @@ clenove:
     jmeno: Martin Baumann
     role: ''
     foto: media/tym/jirasek.jpg
-    zamereni: komunikace s frekventanty, vedení skautů
+    zamereni: vedení skautů, myšlenkové základy skautingu
     pribeh: Rodák z České, syn velké rodiny i velkého oddílu, ~~kandidát na hejtmana~~, moderátor a mediátor, pisálek a staromilec, frekventant zásadně chlapeckých kurzů, šedá eminence a podržtaška, odpůrce luxusních kluboven, srdcař s lehkou myslí, obíhač nepřátelských řad na mnoha bojištích. Rád mlátí do věcí, ať už rukama do cajonu nebo sekyrou do dřeva, neustále si prozpěvuje nebo cituje hlášky z filmů, jakmile si nezpívá, usne, vyspí se kdekoliv – na lavičce i pod lafetou děla. Neubrání se smíchu, když se vám stane nějaká nehoda, a taky rád se dojímá.
     zobrazit: true
   - prezdivka: Bery
@@ -68,7 +68,7 @@ clenove:
     jmeno: David Beran
     role: ''
     foto: media/tym/bery.jpg
-    zamereni: plánování, metodika vlčat, bezpečnost, hry
+    zamereni: plánování, metodika vlčat, prevence a krize
     pribeh: Fešák letňanský, muž kultury, multiinstrumentalista, pedagog - hudebkář a chemikář, žádnej páprda, dirigent, pěvec, poradce prezidenta, mistr v discgolfu, nezastavitelný nadšenec s prořízlou pusou, rád okolí zahrnuje úsměvy, tráví večery a noci dlouhými rozmluvami s ostatními bratry, komediant, ale dokáže ztvárnit i Hamleta, je možné ho spatřit kdykoliv se koná nějaká politická kampaň a když se budete chtít v Praze někde najíst, dost možná to bude právě on, kdo vás obslouží. Odpovědnost je jeho druhý jméno, zakladatel nových oddílů, zastánce léty ověřených metod, všestranně zběhlý, všudypřítomný, člen týmů mnoha kurzů. Budoucí evropský komisař, vítěz Eurovize nebo laureát Zlatého Ámose (Bludišťáka už má).
     zobrazit: true
   - prezdivka: Strejda
@@ -92,7 +92,7 @@ clenove:
     jmeno: Václav Spudil
     role: ''
     foto: media/tym/venda.jpg
-    zamereni: vedení družiny, skautská praxe, hry
+    zamereni: vedení družiny, skautská praxe
     pribeh: Je to střelec. Zbraně z jeho dílny, to jsou hotové zázraky. Obávaný a nečekaný. Umí zacílit šíp, vrhací nůž i perfektní vlčácký program. Kdo chce zažít potupu, vyzve ho na páku, kdo újmu na zdraví, vyzve ho k boji muže proti muži. Mnoho lidí se již spálilo při snaze ho přemoci. A víš jak…Očekávej ho na úsvitu pátého dne, za úsvitu, se dívej na východ.
     zobrazit: true
   - prezdivka: Vašek
@@ -100,15 +100,15 @@ clenove:
     jmeno: ''
     role: ''
     foto: media/tym/vasek.jpg
-    zamereni: rovering, prevence a krize
+    zamereni: rovering
     pribeh: Dentista kurzu, organizátor skautských závodů, pokračovatel skautského rodu a Mikiho krajan. Cílevědomý dříč. Má velký rozhled a tah na branku. Na kurzu tě zasvětí do čarokrásného roverského dobrodružství, katapultuje mezi budoucí elitu národa a jako osobní kouč tě naučí, jak porazit depresi, vyhrát ve Sportce, nebo se dvořit krásné dámě.
     zobrazit: true
   - prezdivka: Miki
     skupina: hoste
     jmeno: ''
-    role: bratr zakladatel
+    role: ''
     foto: media/tym/miki.jpg
-    zamereni: výborný šéfkuchař
+    zamereni: bratr zakladatel, výborný šéfkuchař
     pribeh: Po kuchařině si uvědomil, že bez titulu by to na tajemníka a vůdce Cordy dotáhl až za dlouho, a proto hopem vystudoval několik vysokých škol, prozatím ze zastavil na titulu doktora přírodních věd. Dokáže skloubit přípravu svíčkové pro 70 lidí s přednáškou o latentních makroekonomických souvislostech regionálního rozvoje a grantové politiky EU. Nerezový král, budoucí prezident ČR. Má mnohaleté zkušenosti s vedením koedukovaného oddílu, střediska, kraje a několika menších měst. A také ví, jak se za svobodna jmenovala sousedka prababičky Svojsíkova učitele tělocviku.
     zobrazit: true
   - prezdivka: Jiří
@@ -116,7 +116,7 @@ clenove:
     jmeno: ''
     role: ''
     foto: media/tym/jiri.jpg
-    zamereni: advokát, organizace a právo
+    zamereni: organizace a právo
     pribeh: Bodrý chasník ze Staříče, mistr právník, milovník dobrých filmů, dobré zábavy a dobrých mravů. Byl navržen na vysoké posty ve skautské i občanské politické sféře, ale zatím pevně odolává. Tým Cordy s ním klesl nejhlouběji ve své historii\*. Přednášky doplňuje řadou příhodných historek ze své advokátní praxe. Má za sebou množství uměleckých výrobků z kůže, vytvořil svérázný taneční styl, při kterém briskně využívá práce nohou a řadu let se také aktivně věnuje zvláštnímu stylu rytmické spánkové hudební produkce. V současné době je aktivním činovníkem střediska, má letité zkušenosti s vedením oddílu a byl součástí mnoha přípravných týmů velkých skautských akcí (nejrůznější národní jamboree, Obrok, apod.). \* až na dno uhelného dolu ve Staříči.
     zobrazit: true
   - prezdivka: Stopař
@@ -130,17 +130,17 @@ clenove:
   - prezdivka: Kim
     skupina: hoste
     jmeno: ''
-    role: farář a opravář kurzu
+    role: ''
     foto: media/tym/kim.jpg
-    zamereni: ''
+    zamereni: kněz
     pribeh: Rodem horal z drsných Krkonoš, povoláním probošt v krásné Litomyšli, majitel páru zručných rukou, jež vykouzlí z kůže cokoliv chceš a na opravu polámaného sporáku mu stačí dřívko. Pečuje o své farníky se stejnou pečlivostí jako o svou zahrádku.
     zobrazit: true
   - prezdivka: Ježek
     skupina: hoste
     jmeno: ''
-    role: exvůdce kurzu
+    role: ''
     foto: media/tym/jezek.jpg
-    zamereni: lana
+    zamereni: exvůdce kurzu, lana
     pribeh: Hrdý Hanák z Olomouce, ochránce Komenského odkazu, účastník několika expedic, expert na skautskou praxi, muž z hor, lovec mamutů, ani jako Škarohlíd na svět škaredě nehledí, nikdy neodložil své ideály. Zakladatel funraisingu na Cordě. Při přípravě programu uplatňuje heslo objektivní nebezpečí minimální, subjektivní maximální..
     zobrazit: true
   - prezdivka: James
@@ -148,7 +148,7 @@ clenove:
     jmeno: ''
     role: ''
     foto: ''
-    zamereni: psycholog, psychologie, komunikace
+    zamereni: psychologie, komunikace
     pribeh: Kytarový mág z Hulína, následník Adlera, Junga či Piageta, dokonalý znalec vědomí, podvědomí i nevědomí. Expert na stavy spojené se smrtí. Koncertní star, kterou znají dámy a dívky po cele republice i mimo ni; čestný člen několika známých kapel. Mistr scének, rolí a mystifikací. Dokáže přivítat Aleše z Ústředí, Arnošta Švancara i zastoupit těhotnou střediskovou vůdkyni. Šiřitel dobré nálady a optimismu.
     zobrazit: true
   - prezdivka: Olda
@@ -156,11 +156,11 @@ clenove:
     jmeno: ''
     role: ''
     foto: media/tym/olda.jpg
-    zamereni: ''
+    zamereni: exvůdce kurzu
     pribeh: Rodák z Polabí, následovník Ježkův, bratr mezi bratry. Ranař, střelec, tahoun a srdce Cordy. Milovník lesů. Studnice nápadů, duší vlče, myslí mudrc. Šťastný je na laně, skály mu jsou domovem. Studován v dřevě. Podle čichu pozná vejmutovku od pinie. Podnícen touhou, prošlapal ve sněhu a šusťákách od maminky místní velehory. Boží velikost hledá na hřebenech, v lavinovém poli tě obrátí na víru. Pokud ho na Cordě zrovna nevidíte, stejně stojí za vším, co se děje. Rád debatuje o vizích otců zakladatelů, vlčáckých programech a smyslu světa. Plechovky Salka pije na počkání, dejte si závod!
     zobrazit: true
   - prezdivka: Konrád
-    skupina: hoste
+    skupina: historie
     jmeno: ''
     role: ''
     foto: media/tym/konrad.jpg
@@ -168,7 +168,7 @@ clenove:
     pribeh: Pán světla, tmy i stínů, držitel pravdy, závěrka, můž na druhé straně,  střihač, vážený u politiků, celebrit i fajnšmekrů, kteří nemají hluboko do kapsy. Tyká si s Tarantinem. Student fotografie a filmu ve Zlíně. Skautsky zakotven v rodné Olomouci.
     zobrazit: true
   - prezdivka: Puding
-    skupina: hoste
+    skupina: historie
     jmeno: ''
     role: ''
     foto: media/tym/puding.jpg
@@ -180,19 +180,27 @@ clenove:
     jmeno: ''
     role: ''
     foto: media/tym/myval.jpg
-    zamereni: ''
+    zamereni: výborný šéfkuchař
     pribeh: Polyhistor Cordy. Muž z hlavního stanu, tichá síla, šedá eminence. Odborník na skautskou formaci, reformaci a deformaci. Varhaník, malíř, kancléř, lékař, mudrc, pozorovatel dění vnitřního i vnějšího. Není z Prahy. Systematik, poctivý dříč, náhončí lenochodů. Má bohaté zkušenosti s vedením oddílu a také s výchovou kvalitních nástupců a nástupkyň, a taky s chovem pštrosů.
     zobrazit: true
-  - prezdivka: gen. Blesk
-    skupina: historie
+  - prezdivka: Blesk
+    skupina: tym
     jmeno: ''
     role: ''
     foto: ''
     zamereni: ''
     pribeh: ''
     zobrazit: true
-  - prezdivka: Dominik
-    skupina: historie
+  - prezdivka: Šerpa
+    skupina: tym
+    jmeno: ''
+    role: ''
+    foto: ''
+    zamereni: ''
+    pribeh: ''
+    zobrazit: true
+  - prezdivka: Krkovička
+    skupina: tym
     jmeno: ''
     role: ''
     foto: ''
