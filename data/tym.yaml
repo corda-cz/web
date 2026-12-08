@@ -11,7 +11,7 @@ clenove:
     skupina: tym
     jmeno: Jan Baláš
     role: ''
-    foto: media/tym/vilda.jpg
+    foto: /media/vilda.webp
     zamereni: metodika, hospodaření, myšlenkové základy skautingu
     pribeh: Mistr z Mistrovic. Mistr přes ruční práce, štípání, řezání, drcení a škrcení. Sportovec na olympiádě, voják, velitel, krizový manažer, přítel filosofů, vítaný komparzista dramaturgie kurzu, herní stratég, drakobijec, defender, postrach teoretiků a záchrana Sudet. Svůj život zasvětil bitvám. Umí velet vojsku, odzbrojit svého protivníka, útočníka na trávníku i nejvyšší šajby v Junáku. Nebojí se ničeho. S prstem v nose navrhne výrobní linku na salámy, stejně jako odvede program pro světlušky. Po večerech vypráví matematické pohádky a ze spaní integruje. Umí slavit vítězství, vyrobit kroužkovku, hecovat a má velkou výdrž. Na hrotu při těžbě v dolu zahanbí i zkušené horníky. Okresní přeborník. Nestárne…
     zobrazit: true
@@ -35,7 +35,7 @@ clenove:
     skupina: tym
     jmeno: Jan Stárek
     role: ''
-    foto: /media/tym/mysak1.webp
+    foto: /media/mysak.webp
     zamereni: tajemník, prevence a krize
     pribeh: Pražský hobit z obřího střediska, tělem i duší opravdový Smíšek, ranhojič, nejdřív se na vás usměje a pak vás vyfotí. Snaží se poznávat stromy a zeleň a být jejich ambasadorem mezi lidmi. Odborový předák z JUNshopu, cimrmanolog a bývalý šampion ve famfrpálu. Milovník všeho, co jezdí po kolejích, tvůrce corďáckých sociálních sítí, herní mág. Rád označí dlouhou túru po vrškách hor za malou procházku. Rád si hoví na chalupě v Brandejse nebo vášnivě sleduje fotbal, když hrají sešívaní.
     zobrazit: true
@@ -51,7 +51,7 @@ clenove:
     skupina: tym
     jmeno: Martin Baumann
     role: ''
-    foto: media/tym/jirasek.jpg
+    foto: /media/jirasek.webp
     zamereni: vedení skautů, myšlenkové základy skautingu
     pribeh: Rodák z České, syn velké rodiny i velkého oddílu, ~~kandidát na hejtmana~~, moderátor a mediátor, pisálek a staromilec, frekventant zásadně chlapeckých kurzů, šedá eminence a podržtaška, odpůrce luxusních kluboven, srdcař s lehkou myslí, obíhač nepřátelských řad na mnoha bojištích. Rád mlátí do věcí, ať už rukama do cajonu nebo sekyrou do dřeva, neustále si prozpěvuje nebo cituje hlášky z filmů, jakmile si nezpívá, usne, vyspí se kdekoliv – na lavičce i pod lafetou děla. Neubrání se smíchu, když se vám stane nějaká nehoda, a taky rád se dojímá.
     zobrazit: true
@@ -83,7 +83,7 @@ clenove:
     skupina: tym
     jmeno: Václav Spudil
     role: ''
-    foto: media/tym/venda.jpg
+    foto: /media/venda.webp
     zamereni: vedení družiny, skautská praxe
     pribeh: Je to střelec. Zbraně z jeho dílny, to jsou hotové zázraky. Obávaný a nečekaný. Umí zacílit šíp, vrhací nůž i perfektní vlčácký program. Kdo chce zažít potupu, vyzve ho na páku, kdo újmu na zdraví, vyzve ho k boji muže proti muži. Mnoho lidí se již spálilo při snaze ho přemoci. A víš jak…Očekávej ho na úsvitu pátého dne, za úsvitu, se dívej na východ.
     zobrazit: true
@@ -96,18 +96,18 @@ clenove:
     pribeh: ''
     zobrazit: true
   - prezdivka: Šerpa
-    skupina: historie
-    jmeno: ''
+    skupina: tym
+    jmeno: Jan Kubeš
     role: ''
-    foto: ''
+    foto: /media/serpa.webp
     zamereni: ''
     pribeh: ''
     zobrazit: true
   - prezdivka: Krkovička
-    skupina: historie
-    jmeno: ''
+    skupina: tym
+    jmeno: Dominik Panáček
     role: ''
-    foto: ''
+    foto: /media/krkovicka.webp
     zamereni: ''
     pribeh: ''
     zobrazit: true
@@ -123,7 +123,7 @@ clenove:
     skupina: hoste
     jmeno: ''
     role: ''
-    foto: media/tym/kim.jpg
+    foto: /media/kim.webp
     zamereni: kněz
     pribeh: Rodem horal z drsných Krkonoš, povoláním probošt v krásné Litomyšli, majitel páru zručných rukou, jež vykouzlí z kůže cokoliv chceš a na opravu polámaného sporáku mu stačí dřívko. Pečuje o své farníky se stejnou pečlivostí jako o svou zahrádku.
     zobrazit: true
