@@ -68,8 +68,8 @@ bloky:
     skryt: false
     kotva: ''
     menu: ''
-    foto: /media/mse1.webp
-    alt: Účastníci v krojích při bohoslužbě pod širým nebem
+    foto: /media/spolecenstvi1.webp
+    alt: Účastníci při programu
     strana: vlevo
   - typ: faq
     nadpis: Časté otázky
@@ -85,12 +85,12 @@ bloky:
       Novinky, fotky a připomínky termínů dáváme
       na Instagram. S čímkoli dalším nám napiš, Myšák ti odpoví.
     fotky:
-      - src: media/foto/lanove.jpg
-        alt: Lanová překážka
-      - src: media/foto/prace.jpg
+      - src: /media/mse2.webp
+        alt: mše pod širým nebem
+      - src: /media/foto/2026-11-14_Corda29_012.webp
         alt: Společná práce
-      - src: media/foto/beh.jpg
-        alt: Závod v běhu
+      - src: /media/foto/DSCF8592.webp
+        alt: U ohně
     skryt: false
     kotva: kontakt
     menu: Kontakt
