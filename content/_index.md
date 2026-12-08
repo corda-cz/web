@@ -81,7 +81,10 @@ bloky:
         odpoved: xy
   - typ: spojeni
     nadpis: Zůstaň v kontaktu
-    text: Novinky, fotky a připomínky termínů dáváme&nbsp;na Instagram. S čímkoli dalším nám napiš,&nbsp;Myšák ti odpoví.
+    text: |-
+      Novinky, fotky a připomínky termínů dáváme
+      na Instagram. S čímkoli dalším nám napiš
+      Myšák ti odpoví.
     fotky:
       - src: media/foto/lanove.jpg
         alt: Lanová překážka
