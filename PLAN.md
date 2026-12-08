@@ -1,8 +1,20 @@
 # ČLK Corda – new website: implementation plan
 
-Status: preview live at https://corda-cz.github.io/web/ (repo corda-cz/web) · Last updated: 2026-12-04
+Status: **live at https://corda.skauting.cz/** since 2026-12-07 (repo corda-cz/web) · Last updated: 2026-12-07 (this plan is historical; `AGENTS.md` is current)
 
 For how the code works and current TODOs see `AGENTS.md`; this file keeps the plan and decisions.
+
+## 0a. Updates after 2026-12-07 (these override §0 and the rest)
+
+- **One visual variant** (G Červená: white + one red, wavy edges, no logo for now); the other six were removed
+  (git history, commit `1d36b53`). Dates are merged into the sign-up section, no countdown, no big opening button.
+- **Cutover done**: the old WordPress is in `/www/wordpress-old/` (blocked from the web), the static site is in
+  `/www/`. The database was not touched and is not needed for the new site.
+- **Deploy**: GitHub Actions uploads to Lebeda over FTPS on every push to `main` (sync-state seed workaround).
+- **Team**: two groups (`tym`, `hoste` = "Koho také můžeš potkat", plus the hidden `historie`) via the dropdown
+  "Skupina"; guest medallions from `Instruktorské medailonky.md`.
+- **Repo is public** (the "private repo" recommendation in §2 was not followed).
+- **CMS login**: token only for now; options for editors without GitHub accounts are in `AGENTS.md` §6.
 
 ## 0. Decisions after review (2026-12-03)
 

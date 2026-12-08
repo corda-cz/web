@@ -2,12 +2,18 @@
 
 Website of **VLK Corda** (vůdcovský lesní kurz, Junák – český skaut), to be served at
 `corda.skauting.cz`. Static site: **Hugo** + **Sveltia CMS** (`/admin/`) + **GitHub Actions**
-(GitHub Pages preview now, FTP to Lebeda Hosting later).
+(GitHub Pages preview + automatic FTP upload to Lebeda Hosting; **the site is live** since 2026-12-07).
 
 - Repo: https://github.com/corda-cz/web (public, branch `main`)
 - Preview: https://corda-cz.github.io/web/ (not indexed)
 - Editor: https://corda-cz.github.io/web/admin/
-- Plan and decision history: `PLAN.md` (§0 has the current decisions; the rest is the original plan)
+- Live: https://corda.skauting.cz/ (static files in `/www/` on Lebeda; every push to `main` – including a CMS
+  save – is built and uploaded by GitHub Actions in about 3 minutes, with **no review step**)
+- Plan and decision history: `PLAN.md` (§0 has the decisions; the rest is the original plan, partly outdated –
+  this file wins where they differ)
+- **Local-only material (not in the repo):** `research/` (old site extracts, team data, Lebeda notes), `nahledy/`
+  (screenshots), `.tools/` (Hugo, Playwright, parked drafts) and the file backup of the old site in
+  `~/Projects/corda-zaloha/`. On another machine these are missing – ask the owner instead of guessing.
 
 Read this file fully before editing. Keep it up to date when you change how things work.
 
@@ -21,12 +27,15 @@ Read this file fully before editing. Keep it up to date when you change how thin
    claiming instructors are graduates were already removed once.)
 2. **Each fact has exactly one home on the page** (the owner asked for no duplication):
    - numbers (age, boys only, price, capacity, year) → block `fakta` (data from `rocnik.yaml`)
-   - dates of the course parts → block `rocnik`
-   - sign-up state, countdown, conditions → block `prihlaska`
+   - dates of the course parts → block `rocnik` (in the current variant they are drawn inside the red
+     sign-up section; the `rocnik` block only supplies the heading and the menu anchor "Termíny")
+   - sign-up state and conditions → block `prihlaska` (no countdown in the current variant)
    - e-mail, Instagram, Facebook, photo strip → block `spojeni`
    - footer → logos only
-3. **Instructor stories (`pribeh` in `data/tym.yaml`) are verbatim** from the 2022/2023 site.
-   Do not edit, shorten or "fix" them. New stories come only from the team.
+3. **Instructor stories (`pribeh` in `data/tym.yaml`) are verbatim** from the team (2022/2023 site, and
+   `Instruktorské medailonky.md` in the repo root for the newer ones). Do not edit, shorten or "fix" them.
+   New stories come only from the team. Open question: Pepe, Venda and Rys differ between the two sources
+   (see TODOs) – the older text is still used for them.
 4. **Czech copy must sound human.** Short, concrete, no marketing filler or AI-ish phrases
    (e.g. "Připrav si přístup a buď u toho hned na začátku" was rejected). No urgency claims
    ("places fill up fast") unless the team confirms them. Corda is a course with a long tradition
@@ -98,7 +107,7 @@ Change the token when you change the header height.
 - `data/rocnik.yaml` → `prihlasovani`: `rezim` (`auto` | `otevreno` | `naplneno` | `uzavreno`),
   `od`, `do` (ISO date-time with offset, Europe/Prague), `odkaz` (kurzy.skaut.cz link, used everywhere).
 - `stav-prihlasovani.html` computes the state at build time; `skript.html` recomputes it every
-  second in the browser and runs the countdown. Elements with `data-kdyz="<state>"` are shown only
+  second in the browser and runs the countdown (if a variant renders one; the current one doesn't). Elements with `data-kdyz="<state>"` are shown only
   in that state (CSS in `base.css`). Manual `rezim` wins over dates.
 - The daily scheduled build keeps the build-time state current.
 
@@ -120,10 +129,11 @@ Change the token when you change the header height.
   has its own markup but the same grouping.
 - `role` is only for functions (vůdce kurzu, hospodář…); "instruktor"/"elév" are not written. `zamereni` ("oblast") is shown on every card.
 - Guest portraits come from the old WordPress media library (2019–2026 uploads), consent not verified; James has none (only 169 px).
+- People listed with `skupina: historie` (gen. Blesk, Dominik) are just a record; add a `pribeh`/`foto` and switch the group to show them.
 - Members without `foto` get a placeholder with the first letter of the nickname (new guests have no photos yet).
 - `pribeh` is rendered with `markdownify` (so `~~strike~~` and `*italic*` work; a literal asterisk is written `\*`).
 - Members with `pribeh` are `<button popovertarget>` cards opening a native `popover` dialog
-  (no JS); a small "+" badge on the photo is the only hint. Others show `zamereni` instead.
+  (no JS); a small "+" badge on the photo is the only hint. `zamereni` is printed on the card for everyone.
 
 ## 4. Visual variant
 
@@ -134,7 +144,7 @@ other visual variants". They are recoverable from git history (commit `1d36b53` 
 - Palette: ONE red `#a21f16` as the only background colour (facts band with gentle asymmetric waves, sign-up,
   Sursum corda, footer), white elsewhere, beige never; dark red `#732813` only for text; photos on white (the
   Sursum photo on red gets a white frame). Opening: all white, "Vůdcovský lesní kurz" / big CORDA / "Rok 2027 | 30.
-  ročník" / 4 photos / claim; no sign-up button there (header button + red section). "Termíny" is merged into the
+  ročník" / 4 photos / claim; no sign-up button there or in the header (the menu item "Přihláška" and the red section carry it). "Termíny" is merged into the
   sign-up section (the `rocnik` block renders nothing, its heading/anchor feed the section), no countdown. No logo for
   now (`hlavicka.html`: `$logo := false`; the footer shows only the skaut logo).
 - Tokens (colours, radii, blob shapes) are CSS custom properties at the top of `base.css`;
@@ -175,9 +185,26 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
   headless browser and check the console for configuration warnings (an unquoted `:` inside a
   hint once broke the YAML). Snippet: see `scripts/nahledy.py` for the server setup, then
   `page.goto(".../admin/index.html")` and collect `console` messages of type warning/error.
-- Login today: **personal access token** only ("Přihlásit se pomocí přístupového tokenu";
-  fine-grained token for `corda-cz/web`, Contents read/write). The GitHub OAuth button needs an
-  auth service – TODO. skautIS login is postponed (see PLAN §10).
+- **Login today: personal access token only.** On the login screen use "Přihlásit se pomocí přístupového tokenu".
+  The "Sign in with GitHub" button answers *Not Found* from `api.netlify.com`: without `base_url` Sveltia falls
+  back to Netlify's OAuth proxy, which only knows Netlify sites. It needs an auth service we don't have (below).
+- **Creating the token** (fine-grained, https://github.com/settings/personal-access-tokens/new): Resource owner
+  **`corda-cz`** (not the personal account – the usual mistake), only repository `web`, permission **Contents: Read
+  and write** (nothing else; Metadata read is automatic), short expiry when lending it. Revoke it afterwards on the
+  same page. The login itself and the "Skupina" dropdown were **not tested end to end** by an agent (the config
+  loads without warnings in a headless browser).
+- **Consequences of sharing a token:** every edit is committed under the token owner's name; it covers the whole repo
+  (templates and CSS too, but not workflow files); a save goes live on `corda.skauting.cz` within ~3 minutes.
+  Never put a token in the repo or in chat.
+- **Options for editors without GitHub accounts** (researched 2026-12-07, none set up yet):
+  1. *Sveltia CMS Additions* – free, username/password, roles, ~30 min setup, but needs a **Cloudflare** account (Worker)
+     and a GitHub App on `corda-cz/web`; config: `auth_type: additions` + `base_url`. Docs: sveltiacms.app/en/docs/additions/setup.
+     Sveltia's own authenticator is also a Cloudflare Worker (and needs GitHub accounts).
+  2. *skautIS bridge in PHP on Lebeda* (PLAN §10, the no-Cloudflare route): estimate 3–5 days after a 1-day spike
+     (proving Sveltia works through a proxied GitHub API), plus a skautIS App ID approved via `ws.skautis.cz`, plus
+     checking that Lebeda's PHP has SOAP and can reach GitHub. Unverified estimate.
+  3. Invite people as collaborators (Write) with their own GitHub account and token.
+- The CMS is pinned to 5.3.0 (5.6.6 existed on 2026-12-07; not upgraded).
 - Conflicts: Sveltia re-checks the branch when an entry is opened, every minute and on save,
   warns when someone else changed the file, and GitHub rejects a commit if `main` moved. Unit of
   conflict = whole file (e.g. the whole team in `data/tym.yaml` – accepted by the owner).
@@ -206,7 +233,7 @@ Lebeda (see `research/lebeda-ftp.md`, local only): FTP host `lebedahosting.cz`, 
 user `corda`, web root `/www` (the static site; the old WordPress is in `/www/wordpress-old/`). FTP credentials are (re)generated by
 the hosting "správce" in the Lebeda admin (skautIS login), not in WordPress.
 
-State on 2026-12-05:
+State on 2026-12-05 (historical):
 - The owner mounts the FTP via GVFS at `/run/user/1000/gvfs/ftps:host=lebedahosting.cz,user=corda`.
 - Full file backup of the FTP account (WordPress, logs; 12 366 files, verified) is in
   `~/Projects/corda-zaloha/2026-12-05-ftp/` – outside the repo, contains `wp-config.php` secrets.
@@ -236,6 +263,12 @@ State on 2026-12-07 – **cutover done**:
   the live check returned 200. The action only deletes files that are listed in its state file, i.e. files it
   uploaded itself – `wordpress-old/`, `novy/` and anything else on the server are never touched. Deleting the
   state file on the server just causes a full re-upload.
+- Unknown state: a write of `/www/.htaccess` (HTTPS redirect draft, `.tools/pending/htaccess-https-redirect.txt`) hung
+  while the laptop was blocked. Check whether `/www/.htaccess` exists and what it contains before adding another
+  one; test any redirect rule on a phone, because a wrong rule makes a redirect loop. The deploy never touches it.
+- Deploy debugging recipe: `gh run list --repo corda-cz/web`, `gh run view <id> --log` (the `ftp` job log lists every
+  Create/Upload/Replace/Delete). Deleting files from the repo deletes them on the server too (verified 2026-12-07,
+  91 files), but only files the action itself uploaded.
 - Historie page: rebuildable from `research/wp/pages/historie.md` + the file backup (not done).
 
 ## 8. Data sources
@@ -255,7 +288,14 @@ State on 2026-12-07 – **cutover done**:
   token lives in the system keyring over D-Bus). Ask the user before pushing.
 - `/tmp` is cleared between terminal calls; `~/.cache` is read-only → export
   `HUGO_CACHEDIR=$PWD/.tools/hugo_cache` (the screenshot script does this).
-- The GitHub MCP server is also authorised (user `lachmanfrantisek`, admin of org `corda-cz`).
+- The GitHub MCP server is also authorised (user `lachmanfrantisek`, admin of org `corda-cz`); its session expires –
+  `gh` (unsandboxed) is the reliable alternative.
+- Headless Chromium for screenshots/checks: run with `LD_LIBRARY_PATH=$PWD/.tools/sysroot/usr/lib64
+  PLAYWRIGHT_BROWSERS_PATH=$PWD/.tools/pw .tools/venv/bin/python …`. The page loads fonts from `cdn.skauting.cz`;
+  when that host is unreachable (e.g. the IP ban in §7) `page.goto` times out – abort those requests with
+  `page.route("**/cdn.skauting.cz/**", lambda r: r.abort())`. The image viewer caches by file name: use a new name.
+- FTP via the GVFS mount works for small manual fixes, but a stuck write leaves processes in state `D`
+  (kill `gvfsd-ftp`). Prefer the CI upload; never ask for or handle the FTP password.
 
 ## 10. Open TODOs
 
@@ -264,11 +304,11 @@ State on 2026-12-07 – **cutover done**:
 - [x] Cutover to `/www`, WordPress moved to `/www/wordpress-old/` (2026-12-07); CI secrets set (environment `github-pages`).
 - [ ] Database backup (optional, Lebeda admin → Zálohy; only needed to revive WordPress), HTTPS redirect, delete `/www/novy/`.
 - [x] CI → FTP upload works (sync-state seed, 2026-12-07); `DEPLOY_ENABLED` is `true`.
-- [ ] GitHub OAuth for the CMS login button (auth service); later possibly skautIS.
+- [ ] CMS login for people without GitHub accounts: Cloudflare Additions *or* the skautIS bridge (see §6). Until then a short-lived token is lent by the owner.
 - [ ] Vendor Sveltia into `static/admin/` instead of loading from unpkg.
 - [ ] Medailonky: `Instruktorské medailonky.md` (repo root, from the team) is the source of the guest stories. Pepe, Venda, Rys
       differ there from the 2022/2023 texts in `tym.yaml` – not applied yet, ask which version is current. `gen. Blesk` and `Dominik`
-      have no text there (not added). Guests have no photos and no consent check yet.
+      have no text there (kept as `skupina: historie`). Guest portraits are from the old media library; no consent check.
 - [ ] Team for 2027: confirm members/roles (skautIS 2027 listing differs: no Frantáre, no
       zástupce, Vitouš = stálý instruktor), consent to publication, better photos (Vilda 169 px,
       Pepe/Jirásek < 500 px), stories for members without one (from the team only).
@@ -278,4 +318,5 @@ State on 2026-12-07 – **cutover done**:
 - [ ] Organisation safety: second owner of `corda-cz`, require 2FA.
 - [ ] skautIS 2027 listing still links the gallery to the old `@clkcorda` Instagram (fix in skautIS).
 - [ ] Editor guide in Czech (`docs/navod-pro-editory.md`), PLAN §14 usability test.
+- [ ] Test the CMS end to end with a real token (login, move a person between groups, upload a photo) and watch the deploy.
 - [ ] Optional later: Instagram feed (build-time, see `research/instagram.md`), Historie page.
