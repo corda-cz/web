@@ -196,7 +196,7 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
   versions in the URL (observed 2026-12-08: `@sindresorhus/transliterate`, because `slug.clean_accents` is on; the
   WebP/image encoders on upload, `dayjs` locales, `immutable`, …), plus locale files and fonts from unpkg/jsDelivr.
   Those scripts run on the admin page and could read the GitHub token, so a compromise of npm/unpkg is still a
-  (low-probability) path to write access. Accepted for now; the real mitigation is the GitHub ruleset below. A
+  (low-probability) path to write access. Accepted for now; the real mitigation is the ruleset and the trust in editors (below). A
   stricter option would be a `Content-Security-Policy` that allows scripts only from `'self'` and `unpkg.com`.
 - `static/admin/config.yml`: backend `github`, repo `corda-cz/web`, branch `main`, `auth_type: additions`,
   `base_url: https://corda.skauting.cz/auth`; singletons
@@ -208,7 +208,7 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
   hint once broke the YAML). Snippet: see `scripts/nahledy.py` for the server setup, then
   `page.goto(".../admin/index.html")` and collect `console` messages of type warning/error.
 - **Login: skautIS, through the bridge.** Editors click **Přihlásit se přes skautIS**; no GitHub account is needed.
-  The bridge is a separate repository, **`skautis-sveltia-bridge`** (https://github.com/lachmanfrantisek/skautis-sveltia-bridge,
+  The bridge is a separate repository, **`skautis-sveltia-bridge`** (https://github.com/corda-cz/skautis-sveltia-bridge,
   PHP, deployed by hand to `/www/auth/` on Lebeda; the Hugo deploy never touches that folder). It speaks the
   sign-in part of Sveltia's *Additions* protocol (`auth_type: additions`), so Sveltia is unmodified. After a skautIS
   login it hands the CMS a **GitHub App installation token** (repository `corda-cz/web` only, *Contents* permission only), and the CMS then reads and
@@ -218,8 +218,11 @@ minimal container the missing system libraries are extracted to `.tools/sysroot`
   they get shows their skautIS ID; add it to `config.php` and upload the file. Read the bridge's `docs/` before changing
   anything there (`docs/deployment.md`, `docs/first-production-login.md`, `docs/security.md`).
 - **Consequences to know:** an editor's browser holds a token that can write to the **whole** repository for up to an
-  hour; the bridge cannot restrict paths. Protect `.github/**`, `static/admin/**` and `layouts/**` (and `main` against
-  force-push/deletion) with a **GitHub ruleset**; the app must not be on its bypass list. Every save still goes live in
+  hour; the bridge cannot restrict paths. `main` is protected against force-push/deletion by the ruleset `protect-main`
+  (only repository admins bypass it; the app does not). **Path rulesets for `.github/**`, `static/admin/**`, `layouts/**`
+  are impossible on a public repo on the free plan** (GitHub: "Source public repos cannot have push rules"); the app has
+  no *Workflows* permission, so `.github/workflows/**` is safe, but `layouts/**` and `static/admin/**` are not: editors are
+  trusted like committers (bridge `docs/deployment.md` step 2 lists options, e.g. a deploy gate). Every save still goes live in
   ~3 minutes with no review. There are no entry locks (hidden warning) and no comments (hidden panel).
 - **Not yet verified on production** (2026-12-08): the bridge is tested with fakes and a browser test of this exact
   Sveltia version, never against real skautIS, GitHub or Lebeda. Until the runbook (`docs/first-production-login.md`
