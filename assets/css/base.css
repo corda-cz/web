@@ -177,6 +177,9 @@ html[data-prihlasovani="uzavreno"] [data-kdyz]:not([data-kdyz~="uzavreno"]) { di
   .menu__seznam--siroke { display: none; }
   .menu__rozbalit { display: block; }
 }
+@media (max-width: 34rem) {
+  .hlavicka__akce { display: none; }
+}
 
 /* ---------- Sections ---------- */
 .blok { padding-block: var(--mezera-sekce); background: var(--bg); }
