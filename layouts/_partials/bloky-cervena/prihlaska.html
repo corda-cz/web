@@ -5,10 +5,12 @@
 {{- $p := $r.prihlasovani -}}
 {{- $terminy := dict -}}
 {{- with where site.Home.Params.bloky "typ" "rocnik" }}{{ $terminy = index . 0 }}{{ end -}}
-<section class="blok blok--prihlaska" data-ton="tmave" id="{{ $b.kotva | default "prihlaska" }}">
+{{- /* Anchors: the section itself is "Termíny" (menu item Termíny lands on its top edge, the wave above is
+  hidden under the header); the sign-up part inside gets the id of this block ("Přihláška"). */ -}}
+<section class="blok blok--prihlaska" data-ton="tmave"{{ if and $terminy.kotva (not $terminy.skryt) }} id="{{ $terminy.kotva }}"{{ end }}>
   <div class="kontejner">
     {{- if not $terminy.skryt }}
-    <div class="prihl-terminy"{{ with $terminy.kotva }} id="{{ . }}"{{ end }}>
+    <div class="prihl-terminy">
       <header class="hlava-sekce">
         <h2 class="nadpis-sekce">{{ $terminy.nadpis | default (printf "Termíny %d" $r.rok) }}</h2>
         {{- with $terminy.text }}<p>{{ . }}</p>{{ end }}
@@ -26,7 +28,7 @@
       </ol>
     </div>
     {{- end }}
-    <div class="prihlasovani">
+    <div class="prihlasovani" id="{{ $b.kotva | default "prihlaska" }}">
       <div data-kdyz="pred">
         <p class="nadtitul">Přihláška na {{ $r.nazev_akce }}</p>
         <h2 class="nadpis-sekce">Spouštíme {{ partial "datum-cas.html" (dict "t" $p.od) }}</h2>

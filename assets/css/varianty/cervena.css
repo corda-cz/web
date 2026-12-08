@@ -104,6 +104,8 @@
 .kal__poznamka { margin: 0.6rem 0 0; font-weight: 700; }
 .prihl-terminy .hlava-sekce { margin-inline: auto; text-align: center; }
 .prihl-terminy + .prihlasovani { margin-top: clamp(3rem, 7vw, 5rem); }
+/* The menu item "Přihláška" lands here: leave room under the sticky header. */
+.blok--prihlaska .prihlasovani { scroll-margin-top: clamp(1.5rem, 4vw, 2.5rem); }
 
 /* Sign-up on red (no countdown in this variant). */
 .blok[data-ton="tmave"] .podminky__sloupec { background: transparent; border: 3px solid #fff; }

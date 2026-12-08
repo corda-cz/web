@@ -91,6 +91,11 @@ scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
 `bloky.html` uses `bloky-cervena/<typ>.html` when it exists, otherwise `bloky/<typ>.html`. Use
 `templates.Exists "_partials/…"` (not `partials/…`) for such checks in Hugo ≥ 0.146.
 
+### Anchors in the merged Termíny + Přihláška section (variant G)
+The section carries the id of the `rocnik` block (`#terminy`, menu "Termíny" lands on its top edge); the sign-up
+part inside it (`.prihlasovani`) carries the id of the `prihlaska` block (`#prihlaska`, menu "Přihláška" and the
+sign-up button land there). Both ids come from the blocks' `kotva` fields, so keep them in sync with the menu.
+
 ### Anchors and the sticky header
 `html { scroll-padding-top: var(--hlavicka-v) }` (base.css) must equal the sticky header height, so a
 menu click lands flush under it.
