@@ -144,7 +144,7 @@ other visual variants". They are recoverable from git history (commit `1d36b53` 
 - Palette: ONE red `#a21f16` as the only background colour (facts band with gentle asymmetric waves, sign-up,
   Sursum corda, footer), white elsewhere, beige never; dark red `#732813` only for text; photos on white (the
   Sursum photo on red gets a white frame). Opening: all white, "Vůdcovský lesní kurz" / big CORDA / "Rok 2027 | 30.
-  ročník" / 4 photos / claim; no sign-up button in the opening (the header button – hidden on narrow phones – and the red section carry it). "Termíny" is merged into the
+  ročník" / 4 photos / claim; the sign-up button sits in the opening next to "Co tě čeká"; the header (main menu) has no button. "Termíny" is merged into the
   sign-up section (the `rocnik` block renders nothing, its heading/anchor feed the section), no countdown. No logo for
   now (`hlavicka.html`: `$logo := false`; the footer shows only the skaut logo).
 - Tokens (colours, radii, blob shapes) are CSS custom properties at the top of `base.css`;
