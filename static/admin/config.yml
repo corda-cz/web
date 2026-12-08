@@ -5,6 +5,11 @@ backend:
   name: github
   repo: corda-cz/web
   branch: main
+  # Sign-in with skautIS through the bridge at /auth/ (repository skautis-sveltia-bridge). `additions` makes
+  # the CMS sign in at `base_url` and receive a GitHub token for this repository; the old "sign in with a
+  # personal access token" no longer exists. To go back, delete these two lines.
+  auth_type: additions
+  base_url: https://corda.skauting.cz/auth
   commit_messages:
     create: 'Nové: {{collection}} „{{slug}}“ ({{author-name}})'
     update: 'Úprava: {{collection}} „{{slug}}“ ({{author-name}})'

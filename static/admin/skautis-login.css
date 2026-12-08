@@ -1,0 +1,20 @@
+/*
+ * Cosmetic only: tidies the Sveltia CMS admin for people who sign in with skautIS.
+ * If Sveltia changes its markup, a rule simply stops applying; login and saving keep working.
+ * See docs/admin-ui.md.
+ */
+
+/* Username/password form and "Use admin secret": nothing sits behind them in this bridge. */
+form.additions {
+  display: none !important;
+}
+
+/*
+ * The "Conversation" (comments) sidebar panel needs the comments API of the Sveltia CMS Additions
+ * service, which this bridge does not have; the panel would only show an error.
+ */
+button[aria-label="Konverzace"],
+button[aria-label="Conversation"],
+button[aria-label="Conversations"] {
+  display: none !important;
+}
