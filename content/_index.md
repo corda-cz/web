@@ -1,19 +1,12 @@
 ---
 title: VLK Corda
-# Úvodní stránka = seznam bloků. Pořadí, skrytí a texty upravují editoři v CMS.
-# Každá informace má na stránce jedno místo:
-#   čísla (věk, cena, kapacita)  → blok "fakta" (data z Ročníku)
-#   termíny                       → blok "rocnik"
-#   přihlašování a podmínky       → blok "prihlaska"
-#   kontakty a sítě               → blok "spojeni"
-# Pozadí se střídá automaticky; "pozadi: tmave" blok zvýrazní.
 bloky:
   - typ: uvod
     nadpis: Staň se srdcařem i ty!
     text: Pro rovery, kteří hledají zážitky, inspiraci, trochu duchovna i hranice svých možností.
     druhe_tlacitko:
       text: Co tě čeká
-      odkaz: "#o-kurzu"
+      odkaz: '#o-kurzu'
     fotky:
       - src: media/foto/beh.jpg
         alt: Start závodu v běhu na letním táboře Cordy
@@ -23,17 +16,15 @@ bloky:
         alt: Diskuse v kruhu pod stromem
       - src: media/foto/prace.jpg
         alt: Účastníci společně přerovnávají dřevo
-
+    skryt: false
   - typ: fakta
-
+    skryt: false
   - typ: zamereni
+    nadpis: Co je Corda
+    text: Lesní kurz s dlouhou tradicí, který od roku 2027 pořádáme jako vůdcovský podle nového modelu skautského vzdělávání. Připravíme tě na průvodcovskou i vůdcovskou zkoušku, ale hlavně ti dáme zážitky, kamarády a odvahu vést druhé.
+    skryt: false
     kotva: o-kurzu
     menu: O kurzu
-    nadpis: Co je Corda
-    text: >-
-      Lesní kurz s dlouhou tradicí, který od ročníku 2027 pořádáme jako vůdcovský
-      podle nového modelu skautského vzdělávání. Připravíme tě na průvodcovskou
-      i vůdcovskou zkoušku – a hlavně ti dáme zážitky, kamarády a odvahu vést druhé.
     dlazdice:
       - nazev: Zážitek
         text: Táboření v lesích, hry, výpravy i lanové překážky. Zjistíš, kde jsou tvoje hranice.
@@ -51,46 +42,46 @@ bloky:
         text: Parta roverů z celé republiky a tým, který tě podrží.
         foto: media/foto/diskuse.jpg
         alt: Skupina při diskusi v lese
-
   - typ: rocnik
+    nadpis: Termíny 2027
+    skryt: false
     kotva: terminy
     menu: Termíny
-    nadpis: Termíny 2027
-
   - typ: prihlaska
+    skryt: false
     kotva: prihlaska
     menu: Přihláška
     pozadi: tmave
-
   - typ: tym
+    nadpis: Kdo stojí za Cordou
+    text: ''
+    skryt: false
     kotva: tym
     menu: Tým
-    nadpis: Kdo stojí za Cordou
     nadpis_hoste: Koho také můžeš potkat
-
   - typ: text_foto
     nadpis: Sursum corda – vzhůru srdce
-    text: |
+    text: |-
       Corda vznikla v roce 1998 jako lesní kurz pro mladší rovery, sesterský ke&nbsp;kurzu Sursum.
-      Jméno pochází z latinského hesla *sursum corda – vzhůru srdce*: mladé rovery chceme
-      chytit za srdce, aby se vydali na cestu služby.
+      Jméno pochází z latinského hesla _sursum corda – vzhůru srdce_: rovery chceme
+      chytit za srdce, aby se vydali na další skautskou cestu.
+    skryt: false
+    kotva: ''
+    menu: ''
     foto: media/foto/bohosluzba.jpg
     alt: Účastníci v krojích při bohoslužbě pod širým nebem
     strana: vlevo
-
-  # Skryto, dokud tým nedodá otázky a odpovědi, které nejsou jinde na stránce
-  # (např. proč nekoedukovaný kurz, duchovní program, práce mezi částmi, co s sebou).
   - typ: faq
+    nadpis: Časté otázky
     skryt: true
     kotva: otazky
-    nadpis: Časté otázky
-    otazky: []
-
+    menu: ''
+    otazky:
+      - otazka: xy
+        odpoved: xy
   - typ: spojeni
-    kotva: kontakt
-    menu: Kontakt
     nadpis: Zůstaň v kontaktu
-    text: Novinky, fotky a připomínky termínů dáváme na Instagram. S čímkoli dalším nám napiš.
+    text: Novinky, fotky a připomínky termínů dáváme na Instagram. S čímkoli dalším nám napiš, Myšák ti odpoví.
     fotky:
       - src: media/foto/lanove.jpg
         alt: Lanová překážka
@@ -98,4 +89,7 @@ bloky:
         alt: Společná práce
       - src: media/foto/beh.jpg
         alt: Závod v běhu
+    skryt: false
+    kotva: kontakt
+    menu: Kontakt
 ---
