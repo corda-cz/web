@@ -10,7 +10,7 @@ prihlasovani:
   odkaz: https://kurzy.skaut.cz/event-educations/3672
 pro_koho:
   vek: 17–22 let
-  kdo: jen chlapci
+  kdo: jen muži
   kdo_popis: nekoedukovaný kurz
 cena: 4200
 kapacita: 28
@@ -32,11 +32,14 @@ casti:
     misto: Lanškroun
     poznamka: ''
 podminky_prijeti:
-  - odevzdání předkurzovních úkolů
+  - doporučení oddílového a střediskového vedoucího
+  - zaplacení zálohy
   - max. 2 účastníci z jednoho oddílu
   - nepřijímáme absolventy ČLK Corda
   - dále dle Řádu pro vzdělávání činovníků a činovnic
 podminky_absolvovani:
-  - 100% účast na všech částech kurzu (výjimky v odůvodněných případech uděluje vůdce kurzu)
+  - 100% účast na všech částech kurzu
   - příprava a realizace projektu a úkolů
+  - aktivní zapojení do programů
+  - součinnost s instruktory při přípravě úkolů
   - úspěšné složení zkoušky
