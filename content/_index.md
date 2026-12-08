@@ -87,7 +87,7 @@ bloky:
     fotky:
       - src: /media/mse2.webp
         alt: mše pod širým nebem
-      - src: /media/foto/2026-11-14_Corda29_012.webp
+      - src: /media/foto/prace.webp
         alt: Společná práce
       - src: /media/foto/DSCF8592.webp
         alt: U ohně
