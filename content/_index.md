@@ -10,7 +10,7 @@ bloky:
     fotky:
       - src: media/foto/beh.jpg
         alt: Start závodu v běhu na letním táboře Cordy
-      - src: media/foto/lanove.jpg
+      - src: /media/foto/lano.webp
         alt: Účastník leze po žebříku k lanové překážce v lese
       - src: media/foto/diskuse.jpg
         alt: Diskuse v kruhu pod stromem
@@ -36,11 +36,11 @@ bloky:
         alt: Svíčky na trávě při večerním programu
       - nazev: Praktičnost
         text: Metodika, bezpečnost, hospodaření i vedení oddílu. Všechno si hned vyzkoušíš v praxi.
-        foto: media/foto/prakticnost.jpg
+        foto: /media/foto/praktično.webp
         alt: Ruce vážou uzel na dřevěné tyči
       - nazev: Společenství
         text: Parta roverů z celé republiky a tým, který tě podrží.
-        foto: media/foto/diskuse.jpg
+        foto: /media/foto/spolecenstvi3.webp
         alt: Skupina při diskusi v lese
   - typ: rocnik
     nadpis: Termíny 2027
