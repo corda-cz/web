@@ -72,6 +72,7 @@ layouts/_partials/*.html      helpers: obr (images), termin/datum-cas (Czech dat
 static/admin/                 Sveltia CMS: index.html, config.yml, vendored bundle (scripts/vendor-sveltia.sh), skautis-login.*
 .github/workflows/web.yml     build + Pages + FTP
 scripts/                      install-hugo.sh, nahledy.sh/.py (screenshots)
+branding/                     repository social preview (1280x640, upload by hand: Settings > Social preview) and its source
 ```
 
 ## 3. How the homepage works
