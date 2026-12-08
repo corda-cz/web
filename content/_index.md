@@ -27,7 +27,7 @@ bloky:
     menu: O kurzu
     dlazdice:
       - nazev: Zážitek
-        text: Táboření v lesích, hry, výpravy i lanové překážky. Zjistíš, kde jsou tvoje hranice.
+        text: Přednášky pod širým nebem, vymakané hry i lanové překážky. Zjistíš, kde jsou tvoje hranice.
         foto: media/foto/zazitek.png
         alt: Účastník na lanové překážce
       - nazev: Duchovno
