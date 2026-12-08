@@ -2,7 +2,7 @@
 title: VLK Corda
 bloky:
   - typ: uvod
-    nadpis: Staň se srdcařem i ty!
+    nadpis: Staň se srdcařem i Ty!
     text: Pro rovery, kteří hledají zážitky, inspiraci, trochu duchovna i hranice svých možností.
     druhe_tlacitko:
       text: Co tě čeká
