@@ -89,9 +89,17 @@ clenove:
     zobrazit: true
   - prezdivka: Blesk
     skupina: tym
-    jmeno: ''
+    jmeno: Adam Šauša
     role: ''
     foto: /media/tym/blesk.webp
+    zamereni: ''
+    pribeh: Relativně nový člen instruktorského týmu. Zámecký pán z vesnice v Plzeňském kraji. Dobrovolný hasič, student práv, vášniví jezdec a opravář motocyklových veteránů a samozvaný filozof. Občas se místo právnických přednášek zatoulá i do truhlářské dílny za bratrem Strejdou. Člen týmu, který je rád po ruce všem, kteří chtějí pomoct jak už v zázemí, tak na programech.
+    zobrazit: true
+  - prezdivka: Krkovička
+    skupina: tym
+    jmeno: Dominik Panáček
+    role: ''
+    foto: /media/krkovicka.webp
     zamereni: ''
     pribeh: ''
     zobrazit: true
@@ -100,14 +108,6 @@ clenove:
     jmeno: Jan Kubeš
     role: ''
     foto: /media/serpa.webp
-    zamereni: ''
-    pribeh: ''
-    zobrazit: true
-  - prezdivka: Krkovička
-    skupina: tym
-    jmeno: Dominik Panáček
-    role: ''
-    foto: /media/krkovicka.webp
     zamereni: ''
     pribeh: ''
     zobrazit: true
