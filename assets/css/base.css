@@ -279,11 +279,18 @@ html[data-prihlasovani="uzavreno"] [data-kdyz]:not([data-kdyz~="uzavreno"]) { di
 .podminky li + li { margin-top: 0.35rem; }
 
 /* ---------- Team ---------- */
+/* Team grid. Flex (not grid) so that an incomplete last row is centred. The column count --n mirrors
+   what auto-fill gave before: 2 on phones, 3 / 4 / 5 / 6 on wider screens. */
 .tym {
+  --n: 2;
   list-style: none; margin: 0; padding: 0;
-  display: grid; gap: 2rem 1rem; align-items: start;
-  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 40vw), 1fr));
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 1rem; align-items: flex-start;
 }
+.tym > li { flex: 0 0 calc((100% - (var(--n) - 1) * 1rem) / var(--n)); min-width: 0; }
+@media (min-width: 39rem) { .tym { --n: 3; } }
+@media (min-width: 51rem) { .tym { --n: 4; } }
+@media (min-width: 63rem) { .tym { --n: 5; } }
+@media (min-width: 75rem) { .tym { --n: 6; } }
 .tym__clen { text-align: center; --tvar: var(--blob-1); }
 .tym__clen:nth-child(4n+2) { --tvar: var(--blob-2); }
 .tym__clen:nth-child(4n+3) { --tvar: var(--blob-3); }

@@ -11,7 +11,8 @@
       <span class="hlavicka__nazev">{{ $n.nazev }}</span>
     </a>
     {{- $odkazy := slice -}}
-    {{- range $polozky }}{{ if not .skryt }}{{ $odkazy = $odkazy | append (dict "kotva" .kotva "text" .menu) }}{{ end }}{{ end }}
+    {{- /* The CMS saves an empty string (not a missing field) for blocks without a menu text, so test for a non-empty text. */ -}}
+    {{- range $polozky }}{{ if and .menu .kotva (not .skryt) }}{{ $odkazy = $odkazy | append (dict "kotva" .kotva "text" .menu) }}{{ end }}{{ end }}
     <nav class="menu" aria-label="Hlavní menu">
       <ul class="menu__seznam menu__seznam--siroke">
         {{- range $odkazy }}

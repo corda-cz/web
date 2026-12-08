@@ -96,6 +96,11 @@ The section carries the id of the `rocnik` block (`#terminy`, menu "Termíny" la
 part inside it (`.prihlasovani`) carries the id of the `prihlaska` block (`#prihlaska`, menu "Přihláška" and the
 sign-up button land there). Both ids come from the blocks' `kotva` fields, so keep them in sync with the menu.
 
+### CMS gotcha: empty strings
+Sveltia saves optional fields it has no value for as `''` (empty string), not as missing. Templates must therefore
+test for non-empty values (`{{ if .menu }}`), never for `nil` – an empty `menu` once produced an empty main-menu
+item (a stray gap before "Kontakt"). Same for `role`, `foto`, `zamereni`.
+
 ### Anchors and the sticky header
 `html { scroll-padding-top: var(--hlavicka-v) }` (base.css) must equal the sticky header height, so a
 menu click lands flush under it.
@@ -136,6 +141,7 @@ Change the token when you change the header height.
 - Guest portraits come from the old WordPress media library (2019–2026 uploads), consent not verified; James has none (only 169 px).
 - People listed with `skupina: historie` (gen. Blesk, Dominik) are just a record; add a `pribeh`/`foto` and switch the group to show them.
 - Members without `foto` get a placeholder with the first letter of the nickname (new guests have no photos yet).
+- The grid is flex (`.tym`, column count `--n` per breakpoint), so an incomplete last row of a group is centred.
 - `pribeh` is rendered with `markdownify` (so `~~strike~~` and `*italic*` work; a literal asterisk is written `\*`).
 - Members with `pribeh` are `<button popovertarget>` cards opening a native `popover` dialog
   (no JS); a small "+" badge on the photo is the only hint. `zamereni` is printed on the card for everyone.
